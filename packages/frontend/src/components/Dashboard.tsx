@@ -1,6 +1,7 @@
 import React from "react";
 import { COURSE_DATA } from "@pm-academy/shared";
 import type { PersonalizedContent } from "@pm-academy/shared";
+import { T, MODULE_COLORS } from "../theme";
 
 type ViewState =
   | "onboarding"
@@ -18,6 +19,8 @@ interface DashboardProps {
   onChangeDomain: () => void;
 }
 
+const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];
+
 export default function Dashboard({
   profile,
   progress,
@@ -33,245 +36,294 @@ export default function Dashboard({
   const completionPct = Math.round((completedLessons / totalLessons) * 100);
   const personalizing = profile?.domain && personalizingCount < totalLessons;
 
+  // Count quizzes done
+  const quizzesDone = COURSE_DATA.filter(
+    (mod) => progress[`quiz-${mod.id}`]?.quizScore != null
+  ).length;
+
   return (
     <div
       style={{
-        maxWidth: 800,
-        margin: "0 auto",
-        padding: "48px 32px",
-        fontFamily: "'DM Sans', sans-serif",
+        background: T.paperAlt,
+        minHeight: "100vh",
+        padding: "40px 24px",
       }}
     >
-      {/* Header */}
+      {/* Content card */}
       <div
         style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginBottom: 40,
+          maxWidth: 720,
+          margin: "0 auto",
+          background: T.paper,
+          border: `0.5px solid ${T.paperRule}`,
+          borderRadius: 12,
+          padding: "48px 40px 48px 100px",
+          position: "relative",
         }}
       >
+        {/* Margin line */}
         <div
+          className="margin-line"
           style={{
-            fontFamily: "'Playfair Display', serif",
-            fontWeight: 600,
-            color: "#E07A5F",
-            letterSpacing: 4,
-            fontSize: 16,
+            position: "absolute",
+            left: 72,
+            top: 0,
+            bottom: 0,
+            width: 1.5,
+            background: T.marginLine,
+            opacity: 0.6,
           }}
-        >
-          ◈ PM ACADEMY
-        </div>
-        <div style={{ color: "#888", fontSize: 14 }}>
-          Welcome back{profile?.domain ? ` — ${profile.domain.slice(0, 50)}` : ""}
-        </div>
-      </div>
+        />
 
-      {/* Domain card */}
-      {profile && (
-        <div
-          style={{
-            background: "#1a1a2e",
-            borderRadius: 14,
-            padding: 20,
-            marginBottom: 24,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <div>
-            <div style={{ color: "#666", fontSize: 12, marginBottom: 4 }}>
-              YOUR DOMAIN
-            </div>
-            <div style={{ color: "#eee", fontSize: 15 }}>
-              {profile.domain || "Generic (no domain set)"}
-            </div>
-          </div>
-          <button
-            onClick={onChangeDomain}
-            style={{
-              background: "transparent",
-              border: "1px solid rgba(255,255,255,0.1)",
-              color: "#888",
-              borderRadius: 8,
-              padding: "8px 16px",
-              fontSize: 13,
-              cursor: "pointer",
-              fontFamily: "'DM Sans', sans-serif",
-            }}
-          >
-            Change
-          </button>
-        </div>
-      )}
-
-      {/* Personalizing progress */}
-      {personalizing && (
-        <div
-          style={{
-            background: "#1a1a2e",
-            borderRadius: 14,
-            padding: 20,
-            marginBottom: 24,
-          }}
-        >
+        {/* Header */}
+        <div style={{ marginBottom: 32 }}>
           <div
             style={{
-              color: "#6A85B6",
-              fontSize: 14,
-              marginBottom: 10,
+              fontFamily: T.fontSans,
+              fontSize: 11,
+              letterSpacing: 2,
+              color: T.inkMuted,
+              textTransform: "uppercase" as const,
+              marginBottom: 8,
+            }}
+          >
+            PM ACADEMY
+          </div>
+          <h1
+            style={{
+              fontFamily: T.fontSerif,
+              fontSize: 28,
               fontWeight: 500,
+              color: T.ink,
+              margin: "0 0 6px",
             }}
           >
-            Personalizing your course content — {personalizingCount}/{totalLessons}
-          </div>
+            Product Management Foundations
+          </h1>
           <div
             style={{
-              height: 6,
-              background: "rgba(255,255,255,0.06)",
-              borderRadius: 3,
+              fontFamily: T.fontSerif,
+              fontSize: 14,
+              fontStyle: "italic",
+              color: T.inkMuted,
+            }}
+          >
+            A self-paced syllabus in five modules
+          </div>
+        </div>
+
+        {/* Domain card */}
+        {profile && profile.domain && (
+          <div
+            style={{
+              background: T.paperAlt,
+              border: `0.5px solid ${T.paperRule}`,
+              borderRadius: 8,
+              padding: 16,
+              marginBottom: 24,
             }}
           >
             <div
               style={{
-                height: "100%",
-                width: `${(personalizingCount / totalLessons) * 100}%`,
-                background: "#6A85B6",
-                borderRadius: 3,
-                transition: "width 0.5s",
+                fontFamily: T.fontSans,
+                fontSize: 10,
+                letterSpacing: 1.5,
+                color: T.inkMuted,
+                textTransform: "uppercase" as const,
+                marginBottom: 4,
               }}
-            />
-          </div>
-        </div>
-      )}
-
-      {/* Overall progress */}
-      <div style={{ marginBottom: 32 }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginBottom: 8,
-          }}
-        >
-          <span style={{ color: "#888", fontSize: 14 }}>
-            {completedLessons} of {totalLessons} lessons completed
-          </span>
-          <span style={{ color: "#888", fontSize: 14 }}>{completionPct}%</span>
-        </div>
-        <div
-          style={{
-            height: 6,
-            background: "rgba(255,255,255,0.06)",
-            borderRadius: 3,
-          }}
-        >
-          <div
-            style={{
-              height: "100%",
-              width: `${completionPct}%`,
-              background: "#E07A5F",
-              borderRadius: 3,
-              transition: "width 0.5s",
-            }}
-          />
-        </div>
-      </div>
-
-      {/* Module cards */}
-      {COURSE_DATA.map((mod) => {
-        const moduleLessons = mod.lessons;
-        const completedInModule = moduleLessons.filter(
-          (l) => progress[l.id]?.completed
-        ).length;
-        const quizKey = `quiz-${mod.id}`;
-        const quizProgress = progress[quizKey];
-
-        return (
-          <div
-            key={mod.id}
-            onClick={() => onNavigate({ module: mod.id })}
-            style={{
-              background: "#1a1a2e",
-              borderRadius: 14,
-              padding: 24,
-              marginBottom: 16,
-              borderLeft: `4px solid ${mod.color}`,
-              cursor: "pointer",
-              transition: "transform 0.2s, border-color 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.transform = "translateY(-2px)";
-              e.currentTarget.style.borderLeftColor = mod.color;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.transform = "translateY(0)";
-            }}
-          >
+            >
+              TAILORED FOR
+            </div>
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                marginBottom: 8,
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <span
-                  style={{
-                    color: mod.color,
-                    fontSize: 13,
-                    fontWeight: 600,
-                    letterSpacing: 1,
-                  }}
-                >
-                  MODULE {mod.id}
-                </span>
-                <h3
-                  style={{
-                    fontFamily: "'Playfair Display', serif",
-                    fontSize: 18,
-                    fontWeight: 600,
-                    color: "#eee",
-                    margin: 0,
-                  }}
-                >
-                  {mod.title}
-                </h3>
+              <div
+                style={{
+                  fontFamily: T.fontSerif,
+                  fontSize: 13,
+                  color: T.inkLight,
+                }}
+              >
+                {profile.domain}
               </div>
-            </div>
-            <p
-              style={{
-                color: "#888",
-                fontSize: 14,
-                lineHeight: 1.5,
-                margin: "0 0 12px",
-              }}
-            >
-              {mod.description}
-            </p>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 16,
-                fontSize: 13,
-                color: "#666",
-              }}
-            >
-              <span>
-                {completedInModule}/{moduleLessons.length} lessons
+              <span
+                onClick={onChangeDomain}
+                style={{
+                  fontFamily: T.fontSans,
+                  fontSize: 13,
+                  color: T.accentDark,
+                  cursor: "pointer",
+                  textDecoration: "none",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.textDecoration = "underline";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.textDecoration = "none";
+                }}
+              >
+                Change
               </span>
-              {quizProgress?.quizScore != null && (
-                <span>
-                  Quiz: {quizProgress.quizScore}/{quizProgress.quizTotal}
-                </span>
-              )}
             </div>
           </div>
-        );
-      })}
+        )}
+
+        {/* Personalizing progress */}
+        {personalizing && (
+          <div style={{ marginBottom: 20 }}>
+            <div
+              style={{
+                fontFamily: T.fontSerif,
+                fontSize: 13,
+                fontStyle: "italic",
+                color: T.inkMuted,
+              }}
+            >
+              Tailoring your syllabus — {personalizingCount} of {totalLessons} sections prepared
+            </div>
+          </div>
+        )}
+
+        {/* Overall progress */}
+        <div style={{ marginBottom: 32 }}>
+          <div
+            style={{
+              fontFamily: T.fontSerif,
+              fontSize: 13,
+              fontStyle: "italic",
+              color: T.inkMuted,
+            }}
+          >
+            {completedLessons} of {totalLessons} sections reviewed
+            {quizzesDone > 0 && ` · ${quizzesDone} exam${quizzesDone !== 1 ? "s" : ""} taken`}
+          </div>
+        </div>
+
+        {/* Module list */}
+        {COURSE_DATA.map((mod, i) => {
+          const moduleLessons = mod.lessons;
+          const completedInModule = moduleLessons.filter(
+            (l) => progress[l.id]?.completed
+          ).length;
+          const quizKey = `quiz-${mod.id}`;
+          const quizProgress = progress[quizKey];
+
+          const statusText =
+            completedInModule === 0
+              ? "not yet started"
+              : `${completedInModule} of ${moduleLessons.length} reviewed`;
+          const examText =
+            quizProgress?.quizScore != null
+              ? ` · exam ${quizProgress.quizScore}/${quizProgress.quizTotal}`
+              : "";
+
+          return (
+            <div key={mod.id}>
+              {i > 0 && (
+                <div
+                  style={{
+                    height: 0.5,
+                    background: T.paperRule,
+                  }}
+                />
+              )}
+              <div
+                onClick={() => onNavigate({ module: mod.id })}
+                style={{
+                  position: "relative",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "20px 0",
+                  cursor: "pointer",
+                  transition: "background 150ms ease",
+                  borderRadius: 6,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = T.paperAlt;
+                  const numEl = e.currentTarget.querySelector("[data-margin-num]") as HTMLElement | null;
+                  if (numEl) numEl.style.opacity = "1";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "transparent";
+                  const numEl = e.currentTarget.querySelector("[data-margin-num]") as HTMLElement | null;
+                  if (numEl) numEl.style.opacity = "0.45";
+                }}
+              >
+                {/* Module number in margin */}
+                <div
+                  data-margin-num
+                  style={{
+                    position: "absolute",
+                    left: -44,
+                    fontFamily: T.fontSerif,
+                    fontSize: 20,
+                    fontWeight: 500,
+                    textAlign: "right" as const,
+                    width: 28,
+                    color: MODULE_COLORS[i],
+                    opacity: 0.45,
+                    transition: "opacity 150ms ease",
+                  }}
+                >
+                  {mod.id}
+                </div>
+
+                {/* Module info */}
+                <div>
+                  <div
+                    style={{
+                      fontFamily: T.fontSans,
+                      fontSize: 10,
+                      letterSpacing: 1.5,
+                      color: T.inkMuted,
+                      textTransform: "uppercase" as const,
+                      marginBottom: 4,
+                    }}
+                  >
+                    MODULE {MODULE_WORDS[i]}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 20,
+                      fontWeight: 500,
+                      color: T.ink,
+                    }}
+                  >
+                    {mod.title}
+                  </div>
+                </div>
+
+                {/* Completion status */}
+                <div
+                  style={{
+                    fontFamily: T.fontSerif,
+                    fontSize: 13,
+                    fontStyle: "italic",
+                    color: T.inkMuted,
+                    whiteSpace: "nowrap",
+                    marginLeft: 16,
+                  }}
+                >
+                  {statusText}{examText}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <style>{`
+        @media (max-width: 600px) {
+          .margin-line { display: none !important; }
+        }
+      `}</style>
     </div>
   );
 }
