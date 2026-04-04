@@ -1,0 +1,20 @@
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY packages/shared/package.json packages/shared/
+COPY packages/api/package.json packages/api/
+RUN npm ci --workspace=@pm-academy/api --workspace=@pm-academy/shared
+COPY packages/shared/ packages/shared/
+COPY packages/api/ packages/api/
+RUN npm run build --workspace=@pm-academy/api
+
+FROM node:20-alpine
+WORKDIR /app
+COPY --from=build /app/package.json /app/package-lock.json ./
+COPY --from=build /app/packages/shared/package.json packages/shared/
+COPY --from=build /app/packages/api/package.json packages/api/
+RUN npm ci --workspace=@pm-academy/api --workspace=@pm-academy/shared --omit=dev
+COPY --from=build /app/packages/shared/src/ packages/shared/src/
+COPY --from=build /app/packages/api/dist/ packages/api/dist/
+EXPOSE 3001
+CMD ["node", "packages/api/dist/index.js"]

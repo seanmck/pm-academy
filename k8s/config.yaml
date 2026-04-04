@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pm-academy-config
+data:
+  azure-tenant-id: "REPLACE_WITH_YOUR_TENANT_ID"
+  azure-client-id: "REPLACE_WITH_YOUR_CLIENT_ID"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pm-academy-secrets
+type: Opaque
+stringData:
+  database-url: "REPLACE_WITH_YOUR_DATABASE_URL"
+  anthropic-api-key: "REPLACE_WITH_YOUR_ANTHROPIC_API_KEY"
