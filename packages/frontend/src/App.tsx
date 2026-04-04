@@ -29,53 +29,224 @@ type ViewState =
   | { lesson: string }
   | { quiz: number };
 
+const MODULE_COLORS = ["#C4816E", "#7B7F8E", "#8DAF96", "#C4A860", "#8295AD"];
+
 function LoginPage() {
   const { instance } = useMsal();
 
   return (
-    <div
-      style={{
-        background: "#0f0f1a",
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontFamily: "'DM Sans', sans-serif",
-      }}
-    >
-      <div style={{ textAlign: "center" }}>
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      {/* Top zone — Welcome + Sign-in */}
+      <div
+        style={{
+          background: "#FFFEF9",
+          textAlign: "center",
+          padding: "64px 24px 56px",
+          borderBottom: "1.5px solid #EBD5D0",
+        }}
+      >
         <div
           style={{
-            fontFamily: "'Playfair Display', serif",
-            fontWeight: 600,
-            color: "#E07A5F",
-            letterSpacing: 4,
-            fontSize: 22,
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: 11,
+            letterSpacing: 2,
+            color: "#B8A89A",
+            textTransform: "uppercase",
             marginBottom: 16,
           }}
         >
-          ◈ PM ACADEMY
+          PM Academy
         </div>
-        <p style={{ color: "#888", fontSize: 16, marginBottom: 40 }}>
-          Product management training, personalized to your domain.
+        <h1
+          style={{
+            fontFamily: "'Lora', serif",
+            fontSize: 28,
+            fontWeight: 500,
+            color: "#3D3530",
+            lineHeight: 1.3,
+            marginBottom: 12,
+          }}
+        >
+          Product Management
+          <br />
+          Foundations
+        </h1>
+        <p
+          style={{
+            fontFamily: "'Lora', serif",
+            fontStyle: "italic",
+            fontSize: 14,
+            color: "#B8A89A",
+            marginBottom: 36,
+          }}
+        >
+          A self-paced syllabus in five modules, tailored to your role
         </p>
         <button
           onClick={() => instance.loginRedirect(loginRequest)}
           style={{
-            background: "#E07A5F",
-            color: "white",
-            border: "none",
-            borderRadius: 8,
-            padding: "14px 32px",
-            fontWeight: 600,
-            fontSize: 16,
-            cursor: "pointer",
             fontFamily: "'DM Sans', sans-serif",
+            fontSize: 14,
+            fontWeight: 500,
+            color: "#FFFEF9",
+            background: "#8B6F5E",
+            border: "none",
+            borderRadius: 6,
+            padding: "12px 28px",
+            cursor: "pointer",
+            letterSpacing: 0.3,
           }}
         >
-          Sign in with Microsoft
+          Sign in with Microsoft →
         </button>
       </div>
+
+      {/* Bottom zone — Syllabus preview */}
+      <div
+        style={{
+          background: "#F9F5EC",
+          flex: 1,
+          position: "relative",
+          padding: "32px 24px 40px",
+        }}
+      >
+        {/* Margin line — hidden on narrow screens via max-width container */}
+        <div
+          style={{
+            maxWidth: 720,
+            margin: "0 auto",
+            position: "relative",
+            paddingLeft: 80,
+          }}
+        >
+          <div
+            className="margin-line"
+            style={{
+              position: "absolute",
+              left: 52,
+              top: 0,
+              bottom: 0,
+              width: 1.5,
+              background: "#EBD5D0",
+              opacity: 0.6,
+            }}
+          />
+          <div
+            style={{
+              fontFamily: "'DM Sans', sans-serif",
+              fontSize: 10,
+              letterSpacing: 1.5,
+              color: "#B8A89A",
+              textTransform: "uppercase",
+              marginBottom: 20,
+            }}
+          >
+            Syllabus overview
+          </div>
+
+          {COURSE_DATA.map((mod, i) => (
+            <div key={mod.id}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  position: "relative",
+                  marginBottom: 16,
+                }}
+              >
+                <div
+                  style={{
+                    position: "absolute",
+                    left: -44,
+                    fontFamily: "'Lora', serif",
+                    fontSize: 18,
+                    fontWeight: 500,
+                    textAlign: "right",
+                    width: 28,
+                    color: MODULE_COLORS[i],
+                    opacity: 0.45,
+                  }}
+                >
+                  {mod.id}
+                </div>
+                <div>
+                  <div
+                    style={{
+                      fontFamily: "'Lora', serif",
+                      fontSize: 14,
+                      fontWeight: 500,
+                      color: "#3D3530",
+                      marginBottom: 2,
+                    }}
+                  >
+                    {mod.title}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "'Lora', serif",
+                      fontStyle: "italic",
+                      fontSize: 12,
+                      color: "#B8A89A",
+                    }}
+                  >
+                    {mod.description}
+                  </div>
+                </div>
+              </div>
+              {i < COURSE_DATA.length - 1 && (
+                <div
+                  style={{
+                    height: 0.5,
+                    background: "#F0EBE3",
+                    marginBottom: 16,
+                  }}
+                />
+              )}
+            </div>
+          ))}
+
+          <div style={{ marginTop: 28 }}>
+            <div
+              style={{
+                fontFamily: "'Lora', serif",
+                fontStyle: "italic",
+                fontSize: 12,
+                color: "#B8A89A",
+                marginBottom: 4,
+              }}
+            >
+              Exercises and examples tailored to your role
+            </div>
+            <div
+              style={{
+                fontFamily: "'Lora', serif",
+                fontStyle: "italic",
+                fontSize: 12,
+                color: "#B8A89A",
+                marginBottom: 16,
+              }}
+            >
+              AI tutor available throughout
+            </div>
+            <div
+              style={{
+                fontFamily: "'Lora', serif",
+                fontStyle: "italic",
+                fontSize: 12,
+                color: "#B8A89A",
+              }}
+            >
+              15 sections · 5 module exams
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 600px) {
+          .margin-line { display: none !important; }
+        }
+      `}</style>
     </div>
   );
 }
