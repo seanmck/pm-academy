@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { COURSE_DATA } from "@pm-academy/shared";
+import { T, MODULE_COLORS } from "../theme";
 
 type ViewState =
   | "onboarding"
@@ -23,7 +24,6 @@ export default function QuizView({
 }: QuizViewProps) {
   const mod = COURSE_DATA.find((m) => m.id === moduleId)!;
   const questions = mod.quiz.questions;
-  const moduleColor = mod.color;
 
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<(number | null)[]>(
@@ -64,80 +64,142 @@ export default function QuizView({
     setShowResults(false);
   };
 
+  const moduleColor = MODULE_COLORS[mod.id - 1];
+
+  const outerStyle: React.CSSProperties = {
+    background: T.paperAlt,
+    minHeight: "100vh",
+    padding: "40px 24px",
+  };
+
+  const cardStyle: React.CSSProperties = {
+    maxWidth: 720,
+    margin: "0 auto",
+    background: T.paper,
+    border: `0.5px solid ${T.paperRule}`,
+    borderRadius: 12,
+    padding: "40px 40px 40px 100px",
+    position: "relative",
+  };
+
+  const marginLineStyle: React.CSSProperties = {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 72,
+    width: "1px",
+    background: T.marginLine,
+  };
+
   if (showResults) {
     const score = selectedAnswers.reduce<number>((acc, ans, i) => {
       return acc + (ans === questions[i].correctIndex ? 1 : 0);
     }, 0);
 
+    const feedbackText =
+      score === questions.length
+        ? "Perfect score!"
+        : score >= Math.ceil(questions.length / 2)
+        ? "Good work! Review the lessons for topics you missed."
+        : "Consider reviewing the module lessons and trying again.";
+
     return (
-      <div
-        style={{
-          maxWidth: 800,
-          margin: "0 auto",
-          padding: "48px 32px",
-          fontFamily: "'DM Sans', sans-serif",
-        }}
-      >
-        <div style={{ textAlign: "center", marginTop: 64 }}>
+      <div style={outerStyle}>
+        <style>{`
+          @media (max-width: 600px) {
+            .margin-line { display: none !important; }
+          }
+        `}</style>
+        <div style={cardStyle}>
+          <div className="margin-line" style={marginLineStyle} />
+
           <h1
             style={{
-              fontFamily: "'Playfair Display', serif",
-              fontSize: 32,
-              color: "#eee",
+              fontFamily: T.fontSerif,
+              fontSize: 22,
+              color: T.ink,
               marginBottom: 16,
+              marginTop: 0,
             }}
           >
-            Quiz Complete
+            Exam complete
           </h1>
-          <div
+
+          <p
             style={{
-              fontSize: 64,
-              fontWeight: 700,
-              color: moduleColor,
-              margin: "32px 0",
+              fontFamily: T.fontSerif,
+              fontSize: 16,
+              color: T.inkLight,
+              marginBottom: 12,
             }}
           >
-            {score}/{questions.length}
-          </div>
-          <p style={{ color: "#888", fontSize: 16, marginBottom: 40 }}>
-            {score === questions.length
-              ? "Perfect score!"
-              : score >= Math.ceil(questions.length / 2)
-              ? "Good work! Review the lessons for topics you missed."
-              : "Consider reviewing the module lessons and trying again."}
+            You answered {score} of {questions.length} correctly
           </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center" }}>
+
+          <p
+            style={{
+              fontFamily: T.fontSerif,
+              fontSize: 15,
+              fontStyle: "italic",
+              color: T.inkMuted,
+              marginBottom: 32,
+            }}
+          >
+            {feedbackText}
+          </p>
+
+          <div style={{ display: "flex", gap: 0, alignItems: "center" }}>
             <button
               onClick={handleRetake}
               style={{
-                background: "transparent",
-                color: moduleColor,
-                border: `1px solid ${moduleColor}`,
-                borderRadius: 8,
-                padding: "12px 28px",
-                fontWeight: 600,
+                background: "none",
+                border: "none",
+                padding: 0,
+                fontFamily: T.fontSerif,
                 fontSize: 15,
+                color: T.accentDark,
                 cursor: "pointer",
-                fontFamily: "'DM Sans', sans-serif",
+                textDecoration: "none",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.textDecoration = "underline";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.textDecoration = "none";
               }}
             >
-              Retake Quiz
+              Retake
             </button>
+            <span
+              style={{
+                fontFamily: T.fontSerif,
+                fontSize: 15,
+                color: T.inkMuted,
+                margin: "0 8px",
+              }}
+            >
+              ·
+            </span>
             <button
               onClick={() => onNavigate({ module: moduleId })}
               style={{
-                background: moduleColor,
-                color: "white",
+                background: "none",
                 border: "none",
-                borderRadius: 8,
-                padding: "12px 28px",
-                fontWeight: 600,
+                padding: 0,
+                fontFamily: T.fontSerif,
                 fontSize: 15,
+                color: T.accentDark,
                 cursor: "pointer",
-                fontFamily: "'DM Sans', sans-serif",
+                textDecoration: "none",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.textDecoration = "underline";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.textDecoration = "none";
               }}
             >
-              Back to Module
+              Return to module
             </button>
           </div>
         </div>
@@ -149,157 +211,172 @@ export default function QuizView({
   const selected = selectedAnswers[currentQuestion];
 
   return (
-    <div
-      style={{
-        maxWidth: 800,
-        margin: "0 auto",
-        padding: "48px 32px",
-        fontFamily: "'DM Sans', sans-serif",
-      }}
-    >
-      {/* Back */}
-      <div
-        onClick={() => onNavigate({ module: moduleId })}
-        style={{
-          color: "#888",
-          cursor: "pointer",
-          fontSize: 14,
-          marginBottom: 32,
-        }}
-      >
-        ← Back to Module {moduleId}
-      </div>
+    <div style={outerStyle}>
+      <style>{`
+        @media (max-width: 600px) {
+          .margin-line { display: none !important; }
+        }
+      `}</style>
+      <div style={cardStyle}>
+        <div className="margin-line" style={marginLineStyle} />
 
-      {/* Progress */}
-      <div style={{ color: "#666", fontSize: 13, marginBottom: 8 }}>
-        Question {currentQuestion + 1} of {questions.length}
-      </div>
-      <div
-        style={{
-          height: 3,
-          background: "rgba(255,255,255,0.06)",
-          borderRadius: 2,
-          marginBottom: 40,
-        }}
-      >
+        {/* Breadcrumb */}
+        <div
+          onClick={() => onNavigate({ module: moduleId })}
+          style={{
+            fontFamily: T.fontSerif,
+            fontSize: 14,
+            color: T.accentDark,
+            cursor: "pointer",
+            marginBottom: 32,
+            display: "inline-block",
+            textDecoration: "none",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLDivElement).style.textDecoration = "underline";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLDivElement).style.textDecoration = "none";
+          }}
+        >
+          ← Module {moduleId}: {mod.title}
+        </div>
+
+        {/* Progress */}
         <div
           style={{
-            height: "100%",
-            width: `${((currentQuestion + 1) / questions.length) * 100}%`,
-            background: moduleColor,
-            borderRadius: 2,
-            transition: "width 0.3s",
+            fontFamily: T.fontSerif,
+            fontSize: 14,
+            fontStyle: "italic",
+            color: T.inkMuted,
+            marginBottom: 24,
           }}
-        />
-      </div>
+        >
+          Question {currentQuestion + 1} of {questions.length}
+        </div>
 
-      {/* Question */}
-      <h2
-        style={{
-          fontFamily: "'Playfair Display', serif",
-          fontSize: 20,
-          color: "#eee",
-          marginBottom: 28,
-          lineHeight: 1.4,
-        }}
-      >
-        {q.question}
-      </h2>
+        {/* Question */}
+        <h2
+          style={{
+            fontFamily: T.fontSerif,
+            fontSize: 18,
+            color: T.ink,
+            marginBottom: 28,
+            marginTop: 0,
+            lineHeight: 1.5,
+          }}
+        >
+          {q.question}
+        </h2>
 
-      {/* Choices */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        {q.choices.map((choice, i) => {
-          let bg = "#1a1a2e";
-          let borderColor = "rgba(255,255,255,0.06)";
+        {/* Choices */}
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          {q.choices.map((choice, i) => {
+            let bg = "transparent";
+            let borderLeft = "none";
 
-          if (submitted) {
-            if (i === q.correctIndex) {
-              bg = "rgba(129,178,154,0.2)";
-              borderColor = "#81B29A";
-            } else if (i === selected && i !== q.correctIndex) {
-              bg = "rgba(224,122,95,0.2)";
-              borderColor = "#E07A5F";
+            if (submitted) {
+              if (i === q.correctIndex) {
+                bg = T.successLight;
+                borderLeft = `3px solid ${T.success}`;
+              } else if (i === selected && i !== q.correctIndex) {
+                bg = "rgba(212,168,154,0.1)";
+                borderLeft = `3px solid ${T.accent}`;
+              }
+            } else if (i === selected) {
+              bg = T.paperAlt;
+              borderLeft = `3px solid ${moduleColor}`;
             }
-          } else if (i === selected) {
-            borderColor = moduleColor;
-            bg = `${moduleColor}15`;
-          }
 
-          return (
+            return (
+              <button
+                key={i}
+                onClick={() => handleSelect(i)}
+                style={{
+                  background: bg,
+                  borderBottom: `0.5px solid ${T.paperRule}`,
+                  borderTop: "none",
+                  borderRight: "none",
+                  borderLeft: borderLeft,
+                  borderRadius: 0,
+                  padding: 16,
+                  width: "100%",
+                  textAlign: "left",
+                  fontFamily: T.fontSerif,
+                  fontSize: 14,
+                  color: T.inkLight,
+                  cursor: submitted ? "default" : "pointer",
+                  transition: "background 0.15s",
+                  lineHeight: 1.5,
+                }}
+                onMouseEnter={(e) => {
+                  if (!submitted && i !== selected) {
+                    e.currentTarget.style.background = T.paperAlt;
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!submitted && i !== selected) {
+                    e.currentTarget.style.background = "transparent";
+                  }
+                }}
+              >
+                {choice}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Action link */}
+        <div style={{ marginTop: 32, display: "flex", justifyContent: "flex-end" }}>
+          {!submitted ? (
             <button
-              key={i}
-              onClick={() => handleSelect(i)}
+              onClick={handleSubmitAnswer}
+              disabled={selected === null}
               style={{
-                background: bg,
-                border: `1px solid ${borderColor}`,
-                borderRadius: 10,
-                padding: 16,
-                width: "100%",
-                textAlign: "left",
-                color: "#eee",
+                background: "none",
+                border: "none",
+                padding: 0,
+                fontFamily: T.fontSerif,
                 fontSize: 15,
-                fontFamily: "'DM Sans', sans-serif",
-                cursor: submitted ? "default" : "pointer",
-                transition: "border-color 0.2s, background 0.2s",
+                color: selected !== null ? T.accentDark : T.inkMuted,
+                cursor: selected !== null ? "pointer" : "default",
+                textDecoration: "none",
               }}
               onMouseEnter={(e) => {
-                if (!submitted && i !== selected) {
-                  e.currentTarget.style.borderColor = moduleColor;
+                if (selected !== null) {
+                  e.currentTarget.style.textDecoration = "underline";
                 }
               }}
               onMouseLeave={(e) => {
-                if (!submitted && i !== selected) {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-                }
+                e.currentTarget.style.textDecoration = "none";
               }}
             >
-              {choice}
+              Submit answer
             </button>
-          );
-        })}
-      </div>
-
-      {/* Action button */}
-      <div style={{ marginTop: 32, display: "flex", justifyContent: "flex-end" }}>
-        {!submitted ? (
-          <button
-            onClick={handleSubmitAnswer}
-            disabled={selected === null}
-            style={{
-              background: moduleColor,
-              color: "white",
-              border: "none",
-              borderRadius: 8,
-              padding: "12px 28px",
-              fontWeight: 600,
-              fontSize: 15,
-              cursor: selected !== null ? "pointer" : "default",
-              opacity: selected !== null ? 1 : 0.5,
-              fontFamily: "'DM Sans', sans-serif",
-            }}
-          >
-            Submit Answer
-          </button>
-        ) : (
-          <button
-            onClick={handleNext}
-            style={{
-              background: moduleColor,
-              color: "white",
-              border: "none",
-              borderRadius: 8,
-              padding: "12px 28px",
-              fontWeight: 600,
-              fontSize: 15,
-              cursor: "pointer",
-              fontFamily: "'DM Sans', sans-serif",
-            }}
-          >
-            {currentQuestion < questions.length - 1
-              ? "Next Question"
-              : "See Results"}
-          </button>
-        )}
+          ) : (
+            <button
+              onClick={handleNext}
+              style={{
+                background: "none",
+                border: "none",
+                padding: 0,
+                fontFamily: T.fontSerif,
+                fontSize: 15,
+                color: T.accentDark,
+                cursor: "pointer",
+                textDecoration: "none",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.textDecoration = "underline";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.textDecoration = "none";
+              }}
+            >
+              {currentQuestion < questions.length - 1 ? "Next question →" : "See results →"}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
