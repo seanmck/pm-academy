@@ -6,6 +6,7 @@ COPY packages/api/package.json packages/api/
 RUN npm ci --workspace=@pm-academy/api --workspace=@pm-academy/shared
 COPY packages/shared/ packages/shared/
 COPY packages/api/ packages/api/
+RUN npm run build --workspace=@pm-academy/shared
 RUN npm run build --workspace=@pm-academy/api
 
 FROM node:20-alpine
@@ -14,7 +15,9 @@ COPY --from=build /app/package.json /app/package-lock.json ./
 COPY --from=build /app/packages/shared/package.json packages/shared/
 COPY --from=build /app/packages/api/package.json packages/api/
 RUN npm ci --workspace=@pm-academy/api --workspace=@pm-academy/shared --omit=dev
-COPY --from=build /app/packages/shared/src/ packages/shared/src/
+COPY --from=build /app/packages/shared/dist/ packages/shared/dist/
 COPY --from=build /app/packages/api/dist/ packages/api/dist/
+# Point shared package at compiled JS for runtime
+RUN sed -i 's|./src/index.ts|./dist/index.js|g' packages/shared/package.json
 EXPOSE 3001
 CMD ["node", "packages/api/dist/index.js"]
