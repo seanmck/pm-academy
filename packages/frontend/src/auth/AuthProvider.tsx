@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { PublicClientApplication } from "@azure/msal-browser";
 import { MsalProvider } from "@azure/msal-react";
 import { msalConfig } from "./msalConfig";
@@ -10,8 +10,16 @@ export const msalInstance = authDisabled
   : new PublicClientApplication(msalConfig);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  if (authDisabled) {
-    return <>{children}</>;
-  }
+  const [ready, setReady] = useState(authDisabled);
+
+  useEffect(() => {
+    if (authDisabled) return;
+    msalInstance.initialize().then(() => {
+      msalInstance.handleRedirectPromise().then(() => setReady(true));
+    });
+  }, []);
+
+  if (!ready) return null;
+  if (authDisabled) return <>{children}</>;
   return <MsalProvider instance={msalInstance}>{children}</MsalProvider>;
 }
