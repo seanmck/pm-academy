@@ -2,6 +2,7 @@ import React from "react";
 import { COURSE_DATA, VIDEOS } from "@pm-academy/shared";
 import type { PersonalizedContent } from "@pm-academy/shared";
 import { DIAGRAMS } from "../diagrams/index";
+import { T, MODULE_COLORS } from "../theme";
 
 type ViewState =
   | "onboarding"
@@ -19,6 +20,9 @@ interface LessonViewProps {
   onOpenCoach: (context?: { topic?: string; exercise?: string }) => void;
 }
 
+const ROMAN_UPPER = ["I", "II", "III", "IV", "V"];
+const ROMAN_LOWER = ["i", "ii", "iii", "iv", "v"];
+
 export default function LessonView({
   lessonId,
   progress,
@@ -27,7 +31,7 @@ export default function LessonView({
   onMarkComplete,
   onOpenCoach,
 }: LessonViewProps) {
-  const [moduleIdStr, lessonNumStr] = lessonId.split("-");
+  const [moduleIdStr] = lessonId.split("-");
   const moduleId = parseInt(moduleIdStr, 10);
   const mod = COURSE_DATA.find((m) => m.id === moduleId)!;
   const lesson = mod.lessons.find((l) => l.id === lessonId)!;
@@ -45,281 +49,370 @@ export default function LessonView({
   const exerciseText = personalized?.exercise ?? lesson.exercise;
 
   return (
-    <div
-      style={{
-        maxWidth: 800,
-        margin: "0 auto",
-        padding: "48px 32px",
-        fontFamily: "'DM Sans', sans-serif",
-      }}
-    >
-      {/* Back */}
+    <div style={{ background: T.paperAlt, minHeight: "100vh", padding: "40px 24px" }}>
+      {/* Responsive margin line hiding */}
+      <style>{`
+        @media (max-width: 600px) {
+          .margin-line { display: none !important; }
+        }
+      `}</style>
+
+      {/* Content card */}
       <div
-        onClick={() => onNavigate({ module: moduleId })}
         style={{
-          color: "#888",
-          cursor: "pointer",
-          fontSize: 14,
-          marginBottom: 32,
+          maxWidth: 720,
+          margin: "0 auto",
+          background: T.paper,
+          border: `0.5px solid ${T.paperRule}`,
+          borderRadius: 12,
+          padding: "40px 40px 40px 100px",
+          position: "relative",
         }}
       >
-        ← Back to Module {moduleId}
-      </div>
-
-      {/* Header */}
-      <div style={{ marginBottom: 32 }}>
-        <div style={{ color: mod.color, fontSize: 13, fontWeight: 600, letterSpacing: 1, marginBottom: 8 }}>
-          MODULE {moduleId} — LESSON {lessonId}
-        </div>
-        <h1
+        {/* Margin line */}
+        <div
+          className="margin-line"
           style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 28,
-            fontWeight: 600,
-            color: "#eee",
-            margin: "0 0 12px",
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: 72,
+            width: 1,
+            background: T.marginLine,
+          }}
+        />
+
+        {/* Breadcrumb */}
+        <div
+          onClick={() => onNavigate({ module: moduleId })}
+          style={{
+            color: T.accentDark,
+            fontFamily: T.fontSerif,
+            fontSize: 14,
+            cursor: "pointer",
+            marginBottom: 32,
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.textDecoration = "underline";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.textDecoration = "none";
           }}
         >
-          {lesson.title}
-        </h1>
-        <div style={{ display: "flex", gap: 8 }}>
-          {isCompleted && (
-            <span
-              style={{
-                background: "rgba(129,178,154,0.15)",
-                color: "#81B29A",
-                fontSize: 11,
-                fontWeight: 600,
-                padding: "4px 10px",
-                borderRadius: 6,
-              }}
-            >
-              COMPLETED
-            </span>
-          )}
-          {isPersonalized && (
-            <span
-              style={{
-                background: "rgba(106,133,182,0.15)",
-                color: "#6A85B6",
-                fontSize: 11,
-                fontWeight: 600,
-                padding: "4px 10px",
-                borderRadius: 6,
-              }}
-            >
-              PERSONALIZED
-            </span>
-          )}
+          {"\u2190"} Module {moduleId}: {mod.title}
         </div>
-      </div>
 
-      {/* Diagram */}
-      {DiagramComponent && (
-        <div style={{ marginBottom: 32, borderRadius: 14, overflow: "hidden" }}>
-          <DiagramComponent />
-        </div>
-      )}
-
-      {/* Content */}
-      <div
-        style={{
-          background: "#1a1a2e",
-          borderRadius: 14,
-          padding: 28,
-          marginBottom: 24,
-          lineHeight: 1.7,
-          fontSize: 15,
-          color: "#ddd",
-        }}
-      >
-        {!isPersonalized && !personalized && (
+        {/* Header */}
+        <div style={{ marginBottom: 32 }}>
           <div
             style={{
-              color: "#666",
-              fontSize: 12,
-              fontStyle: "italic",
+              fontFamily: T.fontSans,
+              fontSize: 10,
+              letterSpacing: 1.5,
+              textTransform: "uppercase",
+              fontVariant: "small-caps",
+              color: MODULE_COLORS[moduleId - 1],
+              marginBottom: 8,
+            }}
+          >
+            MODULE {ROMAN_UPPER[moduleId - 1]} {"\u00B7"} SECTION {ROMAN_LOWER[lessonIndex]}
+          </div>
+          <h1
+            style={{
+              fontFamily: T.fontSerif,
+              fontSize: 24,
+              fontWeight: 500,
+              color: T.ink,
+              margin: "0 0 12px",
+            }}
+          >
+            {lesson.title}
+          </h1>
+          <div style={{ display: "flex", gap: 12 }}>
+            {isCompleted && (
+              <span
+                style={{
+                  fontFamily: T.fontSerif,
+                  fontStyle: "italic",
+                  color: T.success,
+                  fontSize: 14,
+                }}
+              >
+                reviewed {"\u2713"}
+              </span>
+            )}
+            {isPersonalized && (
+              <span
+                style={{
+                  fontFamily: T.fontSerif,
+                  fontStyle: "italic",
+                  color: T.accentWarm,
+                  fontSize: 14,
+                }}
+              >
+                tailored
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Diagram */}
+        {DiagramComponent && (
+          <div
+            style={{
+              borderRadius: 8,
+              overflow: "hidden",
+              border: `0.5px solid ${T.paperRule}`,
+              marginBottom: 28,
+            }}
+          >
+            <DiagramComponent />
+          </div>
+        )}
+
+        {/* Content */}
+        <div
+          style={{
+            fontFamily: T.fontSerif,
+            fontSize: 15,
+            lineHeight: 1.8,
+            color: T.inkLight,
+            marginBottom: 28,
+          }}
+        >
+          {!isPersonalized && !personalized && (
+            <div
+              style={{
+                fontFamily: T.fontSerif,
+                fontStyle: "italic",
+                color: T.inkMuted,
+                fontSize: 14,
+                marginBottom: 16,
+              }}
+            >
+              Tailored content may be preparing. This is the standard version.
+            </div>
+          )}
+          {contentText.split("\n").map((paragraph, i) => (
+            <p key={i} style={{ marginBottom: "1.5em" }}>
+              {paragraph}
+            </p>
+          ))}
+        </div>
+
+        {/* Video */}
+        {video && (
+          <a
+            href={`https://www.youtube.com/watch?v=${video.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ textDecoration: "none" }}
+          >
+            <div
+              style={{
+                border: `0.5px solid ${T.paperRule}`,
+                borderRadius: 8,
+                overflow: "hidden",
+                marginBottom: 28,
+                cursor: "pointer",
+                transition: "border-color 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = T.accent;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = T.paperRule;
+              }}
+            >
+              <img
+                src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
+                alt={video.title}
+                style={{
+                  width: "100%",
+                  display: "block",
+                  height: 240,
+                  objectFit: "cover",
+                }}
+              />
+              <div style={{ padding: 20 }}>
+                <div
+                  style={{
+                    fontFamily: T.fontSans,
+                    fontSize: 10,
+                    letterSpacing: 1.5,
+                    textTransform: "uppercase",
+                    color: T.inkMuted,
+                    marginBottom: 6,
+                  }}
+                >
+                  Recommended viewing
+                </div>
+                <div
+                  style={{
+                    fontFamily: T.fontSerif,
+                    color: T.ink,
+                    fontSize: 16,
+                    fontWeight: 500,
+                    marginBottom: 4,
+                  }}
+                >
+                  {video.title}
+                </div>
+                <div
+                  style={{
+                    fontFamily: T.fontSerif,
+                    fontStyle: "italic",
+                    color: T.inkMuted,
+                    fontSize: 13,
+                    marginBottom: 10,
+                  }}
+                >
+                  {video.source}
+                </div>
+                <span style={{ color: T.accentDark, fontFamily: T.fontSerif, fontSize: 14 }}>
+                  Watch on YouTube {"\u2197"}
+                </span>
+              </div>
+            </div>
+          </a>
+        )}
+
+        {/* Exercise */}
+        <div
+          style={{
+            borderLeft: `2px solid ${T.accent}`,
+            paddingLeft: 20,
+            marginBottom: 32,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: T.fontSans,
+              fontSize: 11,
+              letterSpacing: 1,
+              textTransform: "uppercase",
+              color: T.accent,
+              marginBottom: 12,
+            }}
+          >
+            Exercise
+          </div>
+          <p
+            style={{
+              fontFamily: T.fontSerif,
+              color: T.inkLight,
+              fontSize: 14,
+              lineHeight: 1.7,
               marginBottom: 16,
             }}
           >
-            Personalized content may be generating. This is the standard version.
-          </div>
-        )}
-        {contentText.split("\n").map((paragraph, i) => (
-          <p key={i} style={{ marginBottom: 12 }}>
-            {paragraph}
+            {exerciseText}
           </p>
-        ))}
-      </div>
-
-      {/* Video */}
-      {video && (
-        <a
-          href={`https://www.youtube.com/watch?v=${video.id}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ textDecoration: "none" }}
-        >
-          <div
+          <span
+            onClick={() =>
+              onOpenCoach({ topic: lesson.title, exercise: exerciseText })
+            }
             style={{
-              background: "#1a1a2e",
-              borderRadius: 14,
-              overflow: "hidden",
-              marginBottom: 24,
+              fontFamily: T.fontSerif,
+              color: T.accentDark,
+              fontSize: 14,
               cursor: "pointer",
-              border: "1px solid rgba(255,255,255,0.06)",
-              transition: "border-color 0.2s, transform 0.2s",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = mod.color;
-              e.currentTarget.style.transform = "translateY(-2px)";
+              e.currentTarget.style.textDecoration = "underline";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.textDecoration = "none";
             }}
           >
-            <img
-              src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
-              alt={video.title}
-              style={{
-                width: "100%",
-                display: "block",
-                height: 240,
-                objectFit: "cover",
-              }}
-            />
-            <div style={{ padding: 20 }}>
-              <div style={{ color: "#eee", fontSize: 16, fontWeight: 500, marginBottom: 4 }}>
-                {video.title}
-              </div>
-              <div style={{ color: "#888", fontSize: 13, marginBottom: 8 }}>
-                {video.source}
-              </div>
-              <span
-                style={{
-                  background: "rgba(255,255,255,0.06)",
-                  color: "#888",
-                  fontSize: 11,
-                  padding: "4px 10px",
-                  borderRadius: 6,
-                }}
-              >
-                Opens on YouTube ↗
-              </span>
-            </div>
-          </div>
-        </a>
-      )}
+            Discuss with your tutor {"\u2192"}
+          </span>
+        </div>
 
-      {/* Exercise */}
-      <div
-        style={{
-          background: "#1a1a2e",
-          borderRadius: 14,
-          padding: 28,
-          marginBottom: 32,
-          borderLeft: `4px solid ${mod.color}`,
-        }}
-      >
+        {/* Bottom navigation */}
         <div
           style={{
-            color: mod.color,
-            fontSize: 13,
-            fontWeight: 600,
-            letterSpacing: 1,
-            marginBottom: 12,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
           }}
         >
-          EXERCISE
-        </div>
-        <p style={{ color: "#ddd", fontSize: 15, lineHeight: 1.6, marginBottom: 20 }}>
-          {exerciseText}
-        </p>
-        <button
-          onClick={() =>
-            onOpenCoach({ topic: lesson.title, exercise: exerciseText })
-          }
-          style={{
-            background: "transparent",
-            color: "#6A85B6",
-            border: "1px solid #6A85B6",
-            borderRadius: 8,
-            padding: "10px 20px",
-            fontWeight: 600,
-            fontSize: 14,
-            cursor: "pointer",
-            fontFamily: "'DM Sans', sans-serif",
-          }}
-        >
-          Discuss with AI Coach →
-        </button>
-      </div>
-
-      {/* Bottom nav */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <div>
-          {!isCompleted && (
-            <button
-              onClick={() => onMarkComplete(lessonId)}
-              style={{
-                background: "#81B29A",
-                color: "white",
-                border: "none",
-                borderRadius: 8,
-                padding: "12px 24px",
-                fontWeight: 600,
-                fontSize: 15,
-                cursor: "pointer",
-                fontFamily: "'DM Sans', sans-serif",
-              }}
-            >
-              Mark Complete ✓
-            </button>
-          )}
-        </div>
-        <div>
-          {nextLesson ? (
-            <button
-              onClick={() => onNavigate({ lesson: nextLesson.id })}
-              style={{
-                background: mod.color,
-                color: "white",
-                border: "none",
-                borderRadius: 8,
-                padding: "12px 24px",
-                fontWeight: 600,
-                fontSize: 15,
-                cursor: "pointer",
-                fontFamily: "'DM Sans', sans-serif",
-              }}
-            >
-              Next Lesson →
-            </button>
-          ) : (
-            <button
-              onClick={() => onNavigate({ module: moduleId })}
-              style={{
-                background: mod.color,
-                color: "white",
-                border: "none",
-                borderRadius: 8,
-                padding: "12px 24px",
-                fontWeight: 600,
-                fontSize: 15,
-                cursor: "pointer",
-                fontFamily: "'DM Sans', sans-serif",
-              }}
-            >
-              Back to Module →
-            </button>
-          )}
+          <div>
+            {isCompleted ? (
+              <span
+                style={{
+                  fontFamily: T.fontSerif,
+                  fontStyle: "italic",
+                  color: T.success,
+                  fontSize: 14,
+                }}
+              >
+                reviewed {"\u2713"}
+              </span>
+            ) : (
+              <button
+                onClick={() => onMarkComplete(lessonId)}
+                style={{
+                  background: T.paperAlt,
+                  border: `0.5px solid ${T.paperRule}`,
+                  borderRadius: 8,
+                  padding: "10px 20px",
+                  fontFamily: T.fontSerif,
+                  color: T.inkLight,
+                  fontSize: 14,
+                  cursor: "pointer",
+                  transition: "border-color 0.2s",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = T.accent;
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = T.paperRule;
+                }}
+              >
+                Mark as reviewed
+              </button>
+            )}
+          </div>
+          <div>
+            {nextLesson ? (
+              <span
+                onClick={() => onNavigate({ lesson: nextLesson.id })}
+                style={{
+                  fontFamily: T.fontSerif,
+                  color: T.accentDark,
+                  fontSize: 14,
+                  cursor: "pointer",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.textDecoration = "underline";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.textDecoration = "none";
+                }}
+              >
+                Next section {"\u2192"}
+              </span>
+            ) : (
+              <span
+                onClick={() => onNavigate({ module: moduleId })}
+                style={{
+                  fontFamily: T.fontSerif,
+                  color: T.accentDark,
+                  fontSize: 14,
+                  cursor: "pointer",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.textDecoration = "underline";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.textDecoration = "none";
+                }}
+              >
+                Back to module {"\u2192"}
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </div>
