@@ -15,6 +15,7 @@ import {
 } from "./services/api";
 import type { PersonalizedContent, ProgressEntry } from "@pm-academy/shared";
 import { COURSE_DATA } from "@pm-academy/shared";
+import { T, MODULE_COLORS } from "./theme";
 import Onboarding from "./components/Onboarding";
 import Dashboard from "./components/Dashboard";
 import ModuleView from "./components/ModuleView";
@@ -28,8 +29,6 @@ type ViewState =
   | { module: number }
   | { lesson: string }
   | { quiz: number };
-
-const MODULE_COLORS = ["#C4816E", "#7B7F8E", "#8DAF96", "#C4A860", "#8295AD"];
 
 function LoginPage() {
   const { instance } = useMsal();
@@ -377,11 +376,12 @@ function MainApp() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "#888",
-          fontFamily: "'DM Sans', sans-serif",
+          color: "#B8A89A",
+          fontFamily: "'Lora', serif",
+          fontStyle: "italic",
         }}
       >
-        Loading...
+        preparing...
       </div>
     );
   }
