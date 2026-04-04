@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { updateProfile } from "../services/api";
+import { T } from "../theme";
 
 interface OnboardingProps {
   onComplete: () => void;
@@ -34,7 +35,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
   return (
     <div
       style={{
-        background: "#0f0f1a",
+        background: T.paper,
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
@@ -42,26 +43,26 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
         padding: 24,
       }}
     >
-      <div style={{ maxWidth: 600, width: "100%", textAlign: "center" }}>
+      <div style={{ maxWidth: 480, width: "100%", textAlign: "center" }}>
         <div
           style={{
-            fontFamily: "'Playfair Display', serif",
-            fontWeight: 600,
-            color: "#E07A5F",
-            letterSpacing: 4,
-            fontSize: 18,
+            fontFamily: T.fontSans,
+            fontSize: 11,
+            letterSpacing: 2,
+            color: T.inkMuted,
+            textTransform: "uppercase",
             marginBottom: 48,
           }}
         >
-          ◈ PM ACADEMY
+          PM Academy
         </div>
 
         <h1
           style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 36,
-            fontWeight: 600,
-            color: "#eee",
+            fontFamily: T.fontSerif,
+            fontSize: 28,
+            fontWeight: 500,
+            color: T.ink,
             marginBottom: 16,
           }}
         >
@@ -70,19 +71,33 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
 
         <p
           style={{
-            fontFamily: "'DM Sans', sans-serif",
-            color: "#888",
-            fontSize: 16,
-            lineHeight: 1.6,
+            fontFamily: T.fontSerif,
+            color: T.inkLight,
+            fontSize: 14,
+            lineHeight: 1.8,
             marginBottom: 32,
             maxWidth: 480,
             marginLeft: "auto",
             marginRight: "auto",
           }}
         >
-          Tell us about your product domain and we'll personalize every lesson,
-          exercise, and example to your world.
+          To tailor this syllabus to your work, describe your role. We'll adapt
+          all examples, exercises, and tutoring to your context.
         </p>
+
+        <div
+          style={{
+            fontFamily: T.fontSans,
+            fontSize: 10,
+            letterSpacing: 1.5,
+            color: T.inkMuted,
+            textTransform: "uppercase",
+            textAlign: "left",
+            marginBottom: 8,
+          }}
+        >
+          Your role, industry, or company context
+        </div>
 
         <textarea
           value={domain}
@@ -91,50 +106,48 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
           rows={4}
           style={{
             width: "100%",
-            background: "#1a1a2e",
-            border: "1px solid rgba(255,255,255,0.06)",
-            borderRadius: 10,
+            background: T.paper,
+            border: `0.5px solid ${T.paperRule}`,
+            borderRadius: 8,
             padding: 16,
-            color: "#eee",
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: 15,
+            color: T.ink,
+            fontFamily: T.fontSerif,
+            fontSize: 14,
             resize: "vertical",
             outline: "none",
             marginBottom: 24,
+            boxSizing: "border-box",
           }}
         />
 
-        <button
-          onClick={handleSubmit}
-          disabled={!domain.trim() || loading}
+        <div
+          onClick={!domain.trim() || loading ? undefined : handleSubmit}
           style={{
-            background: "#E07A5F",
-            color: "white",
-            border: "none",
-            borderRadius: 8,
-            padding: "14px 32px",
-            fontWeight: 600,
+            fontFamily: T.fontSerif,
             fontSize: 16,
-            fontFamily: "'DM Sans', sans-serif",
-            cursor: domain.trim() && !loading ? "pointer" : "default",
-            opacity: !domain.trim() || loading ? 0.5 : 1,
-            transition: "opacity 0.2s",
-            width: "100%",
-            maxWidth: 320,
+            color: !domain.trim() || loading ? T.inkMuted : T.accentDark,
+            cursor: !domain.trim() || loading ? "default" : "pointer",
+            marginBottom: 20,
+          }}
+          onMouseEnter={(e) => {
+            if (domain.trim() && !loading)
+              (e.currentTarget.style.textDecoration = "underline");
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.textDecoration = "none";
           }}
         >
-          {loading ? "Saving..." : "Personalize My Course →"}
-        </button>
+          {loading ? "preparing..." : "Begin the syllabus →"}
+        </div>
 
         <div
           onClick={loading ? undefined : handleSkip}
           style={{
-            color: "#666",
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: 14,
-            marginTop: 20,
+            fontFamily: T.fontSerif,
+            fontStyle: "italic",
+            fontSize: 13,
+            color: T.inkMuted,
             cursor: loading ? "default" : "pointer",
-            transition: "color 0.2s",
           }}
           onMouseEnter={(e) => {
             if (!loading)
@@ -144,7 +157,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             e.currentTarget.style.textDecoration = "none";
           }}
         >
-          Skip — use generic examples
+          Skip — use general examples
         </div>
       </div>
     </div>
