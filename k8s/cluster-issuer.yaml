@@ -1,0 +1,19 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    email: seanmck@microsoft.com
+    privateKeySecretRef:
+      name: letsencrypt-prod-account-key
+    solvers:
+      - dns01:
+          azureDNS:
+            subscriptionID: 90c3d154-5f70-4d38-adea-9557ef27a699
+            resourceGroupName: seanmckdnsrg
+            hostedZoneName: seanmck.dev
+            environment: AzurePublicCloud
+            managedIdentity:
+              clientID: 5fd62353-81cb-469d-8bc2-60926d35ed89

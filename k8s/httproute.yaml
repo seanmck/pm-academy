@@ -7,6 +7,7 @@ spec:
   parentRefs:
     - name: playground-gateway
       namespace: gateway
+      sectionName: https
   hostnames:
     - pm-academy.seanmck.dev
   rules:

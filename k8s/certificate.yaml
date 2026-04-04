@@ -1,0 +1,12 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: pm-academy-tls
+  namespace: pm-academy
+spec:
+  secretName: pm-academy-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - pm-academy.seanmck.dev
