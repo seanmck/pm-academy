@@ -1,6 +1,10 @@
 import React from "react";
 import { COURSE_DATA } from "@pm-academy/shared";
 import type { PersonalizedContent } from "@pm-academy/shared";
+import { T, MODULE_COLORS } from "../theme";
+
+const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];
+const ROMAN = ["i", "ii", "iii", "iv", "v"];
 
 type ViewState =
   | "onboarding"
@@ -28,177 +32,282 @@ export default function ModuleView({
   const quizKey = `quiz-${mod.id}`;
   const quizProgress = progress[quizKey];
   const personalizedIds = new Set(personalizedContent.map((p) => p.lessonId));
+  const modIndex = mod.id - 1;
 
   return (
-    <div
-      style={{
-        maxWidth: 800,
-        margin: "0 auto",
-        padding: "48px 32px",
-        fontFamily: "'DM Sans', sans-serif",
-      }}
-    >
-      {/* Back */}
+    <div style={{ background: T.paperAlt, minHeight: "100vh", padding: "40px 24px" }}>
+      <style>{`
+        @media (max-width: 600px) {
+          .margin-line { display: none !important; }
+        }
+      `}</style>
+
       <div
-        onClick={() => onNavigate("dashboard")}
         style={{
-          color: "#888",
-          cursor: "pointer",
-          fontSize: 14,
-          marginBottom: 32,
+          maxWidth: 720,
+          margin: "0 auto",
+          background: T.paper,
+          border: `0.5px solid ${T.paperRule}`,
+          borderRadius: 12,
+          padding: "40px 40px 40px 100px",
+          position: "relative",
         }}
       >
-        ← Back to Dashboard
-      </div>
-
-      {/* Module header */}
-      <div style={{ marginBottom: 40 }}>
-        <span
+        {/* Margin line */}
+        <div
+          className="margin-line"
           style={{
-            color: mod.color,
-            fontSize: 13,
-            fontWeight: 600,
-            letterSpacing: 1,
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            left: 72,
+            width: 1.5,
+            background: T.marginLine,
+            opacity: 0.6,
+          }}
+        />
+
+        {/* Breadcrumb */}
+        <div
+          onClick={() => onNavigate("dashboard")}
+          style={{
+            color: T.accentDark,
+            cursor: "pointer",
+            fontSize: 14,
+            fontFamily: T.fontSerif,
+            marginBottom: 32,
+            display: "inline-block",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLElement).style.textDecoration = "underline";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLElement).style.textDecoration = "none";
           }}
         >
-          MODULE {mod.id}
-        </span>
-        <h1
-          style={{
-            fontFamily: "'Playfair Display', serif",
-            fontSize: 28,
-            fontWeight: 600,
-            color: "#eee",
-            margin: "8px 0 12px",
-          }}
-        >
-          {mod.title}
-        </h1>
-        <p style={{ color: "#888", fontSize: 15, lineHeight: 1.5 }}>
-          {mod.description}
-        </p>
-      </div>
+          ← Syllabus
+        </div>
 
-      {/* Lessons */}
-      {mod.lessons.map((lesson) => {
-        const isCompleted = progress[lesson.id]?.completed;
-        const isPersonalized = personalizedIds.has(lesson.id);
-
-        return (
+        {/* Module header */}
+        <div style={{ marginBottom: 40, position: "relative" }}>
+          {/* Large module number in margin */}
           <div
-            key={lesson.id}
-            onClick={() => onNavigate({ lesson: lesson.id })}
             style={{
-              background: "#1a1a2e",
-              borderRadius: 14,
-              padding: 20,
-              marginBottom: 12,
-              cursor: "pointer",
-              border: "1px solid rgba(255,255,255,0.06)",
-              transition: "border-color 0.2s, transform 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = mod.color;
-              e.currentTarget.style.transform = "translateY(-2px)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-              e.currentTarget.style.transform = "translateY(0)";
+              position: "absolute",
+              left: -44,
+              top: 0,
+              fontFamily: T.fontSerif,
+              fontSize: 32,
+              fontWeight: 500,
+              color: MODULE_COLORS[modIndex],
+              lineHeight: 1,
+              transform: "translateX(-50%)",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <div style={{ color: "#666", fontSize: 12, marginBottom: 4 }}>
-                  LESSON {lesson.id}
+            {mod.id}
+          </div>
+
+          {/* "MODULE THREE" label */}
+          <div
+            style={{
+              fontFamily: T.fontSans,
+              fontSize: 10,
+              letterSpacing: 1.5,
+              color: T.inkMuted,
+              textTransform: "uppercase",
+              marginBottom: 8,
+            }}
+          >
+            Module {MODULE_WORDS[modIndex]}
+          </div>
+
+          {/* Module title */}
+          <h1
+            style={{
+              fontFamily: T.fontSerif,
+              fontSize: 24,
+              fontWeight: 500,
+              color: T.ink,
+              margin: "0 0 10px",
+              lineHeight: 1.3,
+            }}
+          >
+            {mod.title}
+          </h1>
+
+          {/* Module description */}
+          <p
+            style={{
+              fontFamily: T.fontSerif,
+              fontStyle: "italic",
+              fontSize: 14,
+              color: T.inkMuted,
+              margin: 0,
+              lineHeight: 1.6,
+            }}
+          >
+            {mod.description}
+          </p>
+        </div>
+
+        {/* Lesson list */}
+        <div>
+          {mod.lessons.map((lesson, idx) => {
+            const isCompleted = progress[lesson.id]?.completed;
+            const isPersonalized = personalizedIds.has(lesson.id);
+
+            return (
+              <div
+                key={lesson.id}
+                onClick={() => onNavigate({ lesson: lesson.id })}
+                style={{
+                  position: "relative",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "14px 0",
+                  borderBottom: `0.5px solid ${T.paperRule}`,
+                  cursor: "pointer",
+                }}
+                onMouseEnter={(e) => {
+                  const title = e.currentTarget.querySelector(".lesson-title") as HTMLElement;
+                  if (title) title.style.color = T.accentDark;
+                }}
+                onMouseLeave={(e) => {
+                  const title = e.currentTarget.querySelector(".lesson-title") as HTMLElement;
+                  if (title) title.style.color = T.ink;
+                }}
+              >
+                {/* Roman numeral in margin */}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: -44,
+                    fontFamily: T.fontSerif,
+                    fontSize: 13,
+                    fontWeight: 400,
+                    color: T.inkMuted,
+                    textAlign: "right",
+                    width: 28,
+                    transform: "translateX(-50%)",
+                  }}
+                >
+                  {ROMAN[idx] ?? idx + 1}
                 </div>
-                <div style={{ color: "#eee", fontSize: 16, fontWeight: 500 }}>
+
+                {/* Lesson title */}
+                <div
+                  className="lesson-title"
+                  style={{
+                    fontFamily: T.fontSerif,
+                    fontSize: 14,
+                    fontWeight: 500,
+                    color: T.ink,
+                    transition: "color 150ms ease",
+                  }}
+                >
                   {lesson.title}
                 </div>
-              </div>
-              <div style={{ display: "flex", gap: 8 }}>
-                {isPersonalized && (
-                  <span
-                    style={{
-                      background: "rgba(106,133,182,0.15)",
-                      color: "#6A85B6",
-                      fontSize: 11,
-                      fontWeight: 600,
-                      padding: "4px 10px",
-                      borderRadius: 6,
-                      letterSpacing: 0.5,
-                    }}
-                  >
-                    PERSONALIZED
-                  </span>
-                )}
-                {isCompleted && (
-                  <span
-                    style={{
-                      color: "#81B29A",
-                      fontSize: 18,
-                    }}
-                  >
-                    ✓
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
 
-      {/* Quiz card */}
-      <div
-        style={{
-          background: "#1a1a2e",
-          borderRadius: 14,
-          padding: 20,
-          marginTop: 24,
-          border: "1px solid rgba(255,255,255,0.06)",
-        }}
-      >
+                {/* Right side status */}
+                <div style={{ flexShrink: 0, marginLeft: 16 }}>
+                  {isCompleted && !isPersonalized && (
+                    <span
+                      style={{
+                        fontFamily: T.fontSerif,
+                        fontStyle: "italic",
+                        fontSize: 13,
+                        color: T.success,
+                      }}
+                    >
+                      reviewed ✓
+                    </span>
+                  )}
+                  {isPersonalized && (
+                    <span
+                      style={{
+                        fontFamily: T.fontSerif,
+                        fontStyle: "italic",
+                        fontSize: 13,
+                        color: T.accentWarm,
+                      }}
+                    >
+                      tailored
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Module exam */}
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
+            background: T.paperAlt,
+            border: `0.5px solid ${T.paperRule}`,
+            borderRadius: 8,
+            padding: 20,
+            marginTop: 32,
           }}
         >
-          <div>
-            <div style={{ color: mod.color, fontSize: 12, fontWeight: 600, marginBottom: 4 }}>
-              MODULE QUIZ
-            </div>
-            <div style={{ color: "#eee", fontSize: 16, fontWeight: 500 }}>
-              Module {mod.id} Quiz
-            </div>
-            {quizProgress?.quizScore != null && (
-              <div style={{ color: "#888", fontSize: 13, marginTop: 4 }}>
-                Score: {quizProgress.quizScore}/{quizProgress.quizTotal}
-              </div>
-            )}
-          </div>
-          <button
-            onClick={() => onNavigate({ quiz: moduleId })}
+          <div
             style={{
-              background: mod.color,
-              color: "white",
-              border: "none",
-              borderRadius: 8,
-              padding: "10px 24px",
-              fontWeight: 600,
-              fontSize: 14,
-              cursor: "pointer",
-              fontFamily: "'DM Sans', sans-serif",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
             }}
           >
-            {quizProgress?.quizScore != null ? "Retake Quiz" : "Start Quiz"}
-          </button>
+            <div>
+              {/* Label */}
+              <div
+                style={{
+                  fontFamily: T.fontSans,
+                  fontSize: 10,
+                  letterSpacing: 1.5,
+                  color: T.inkMuted,
+                  textTransform: "uppercase",
+                  marginBottom: 6,
+                }}
+              >
+                Module exam
+              </div>
+
+              {/* Details */}
+              <div
+                style={{
+                  fontFamily: T.fontSerif,
+                  fontStyle: "italic",
+                  fontSize: 13,
+                  color: T.inkMuted,
+                }}
+              >
+                {quizProgress?.quizScore != null
+                  ? `Score: ${quizProgress.quizScore}/${quizProgress.quizTotal}`
+                  : "3 questions"}
+              </div>
+            </div>
+
+            {/* Text link button */}
+            <div
+              onClick={() => onNavigate({ quiz: moduleId })}
+              style={{
+                fontFamily: T.fontSerif,
+                fontSize: 14,
+                color: T.accentDark,
+                cursor: "pointer",
+                textDecoration: "none",
+              }}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLElement).style.textDecoration = "underline";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLElement).style.textDecoration = "none";
+              }}
+            >
+              {quizProgress?.quizScore != null ? "Retake" : "Begin exam"}
+            </div>
+          </div>
         </div>
       </div>
     </div>
