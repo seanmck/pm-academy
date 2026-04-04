@@ -35,11 +35,10 @@ async function devAuthMiddleware(
 
 // Production: validate Entra ID JWT
 function createEntraAuthMiddleware() {
-  const tenantId = process.env.AZURE_TENANT_ID!;
   const clientId = process.env.AZURE_CLIENT_ID!;
 
   const jwksClient = jwksRsa({
-    jwksUri: `https://login.microsoftonline.com/${tenantId}/discovery/v2.0/keys`,
+    jwksUri: "https://login.microsoftonline.com/common/discovery/v2.0/keys",
     cache: true,
     rateLimit: true,
   });
@@ -77,7 +76,6 @@ function createEntraAuthMiddleware() {
           token,
           getSigningKey,
           {
-            issuer: `https://login.microsoftonline.com/${tenantId}/v2.0`,
             audience: clientId,
             algorithms: ["RS256"],
           },
@@ -88,7 +86,19 @@ function createEntraAuthMiddleware() {
         );
       });
 
-      const oid = decoded.oid as string;
+      // Validate issuer: accept any Entra tenant or consumer accounts
+      const issuer = decoded.iss as string;
+      const tid = decoded.tid as string | undefined;
+      const expectedIssuer = tid
+        ? `https://login.microsoftonline.com/${tid}/v2.0`
+        : "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0";
+      if (issuer !== expectedIssuer) {
+        res.status(401).json({ error: "Invalid token issuer" });
+        return;
+      }
+
+      // Use sub as the stable user identifier (oid may be absent for consumer accounts)
+      const userIdentifier = (decoded.oid as string) || (decoded.sub as string);
       const email = (decoded.preferred_username as string) || null;
       const displayName = (decoded.name as string) || null;
 
@@ -97,11 +107,11 @@ function createEntraAuthMiddleware() {
          VALUES ($1, $2, $3)
          ON CONFLICT (entra_oid) DO UPDATE SET email = $2, display_name = $3
          RETURNING id`,
-        [oid, email, displayName],
+        [userIdentifier, email, displayName],
       );
 
       req.userId = result.rows[0].id;
-      req.userOid = oid;
+      req.userOid = userIdentifier;
       next();
     } catch {
       res.status(401).json({ error: "Invalid or expired token" });
