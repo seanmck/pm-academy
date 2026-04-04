@@ -13,7 +13,9 @@ spec:
     metadata:
       labels:
         app: pm-academy-api
+        azure.workload.identity/use: "true"
     spec:
+      serviceAccountName: pm-academy-api
       containers:
         - name: api
           image: seanmckplayground.azurecr.io/pm-academy-api:d602c0626fe14e4c8dd71fd8c41fc56b46481547
@@ -40,6 +42,10 @@ spec:
                 configMapKeyRef:
                   name: pm-academy-config
                   key: azure-client-id
+          volumeMounts:
+            - name: secrets-store
+              mountPath: /mnt/secrets-store
+              readOnly: true
           readinessProbe:
             httpGet:
               path: /api/health
@@ -59,3 +65,10 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+      volumes:
+        - name: secrets-store
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: pm-academy-keyvault
