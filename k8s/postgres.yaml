@@ -1,0 +1,13 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: pm-academy-db
+  namespace: pm-academy
+spec:
+  instances: 1
+  bootstrap:
+    initdb:
+      database: pm_academy
+      owner: pm_academy
+  storage:
+    size: 1Gi

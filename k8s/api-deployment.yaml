@@ -23,8 +23,8 @@ spec:
             - name: DATABASE_URL
               valueFrom:
                 secretKeyRef:
-                  name: pm-academy-secrets
-                  key: database-url
+                  name: pm-academy-db-app
+                  key: uri
             - name: ANTHROPIC_API_KEY
               valueFrom:
                 secretKeyRef:
