@@ -11,7 +11,7 @@ type ViewState =
   | { quiz: number };
 
 interface DashboardProps {
-  profile: { domain: string } | null;
+  profile: { domain: string | null } | null;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
   personalizedContent: PersonalizedContent[];
   personalizingCount: number;

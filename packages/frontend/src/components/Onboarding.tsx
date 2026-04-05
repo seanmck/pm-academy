@@ -9,27 +9,30 @@ interface OnboardingProps {
 export default function Onboarding({ onComplete }: OnboardingProps) {
   const [domain, setDomain] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async () => {
     setLoading(true);
+    setError("");
     try {
       await updateProfile(domain);
       onComplete();
     } catch (e) {
       console.error("Failed to save profile", e);
+      setError("Something went wrong. Please try again.");
       setLoading(false);
     }
   };
 
   const handleSkip = async () => {
     setLoading(true);
+    setError("");
     try {
       await updateProfile("");
-      onComplete();
     } catch (e) {
       console.error("Failed to save profile", e);
-      setLoading(false);
     }
+    onComplete();
   };
 
   return (
@@ -119,6 +122,19 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             boxSizing: "border-box",
           }}
         />
+
+        {error && (
+          <p
+            style={{
+              fontFamily: T.fontSerif,
+              fontSize: 13,
+              color: "#C4816E",
+              marginBottom: 16,
+            }}
+          >
+            {error}
+          </p>
+        )}
 
         <div
           onClick={!domain.trim() || loading ? undefined : handleSubmit}

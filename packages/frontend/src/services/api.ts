@@ -46,7 +46,7 @@ async function apiFetch<T>(
   return res.json();
 }
 
-export function getProfile(): Promise<{ domain: string }> {
+export function getProfile(): Promise<{ domain: string | null }> {
   return apiFetch("/profile");
 }
 

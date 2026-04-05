@@ -252,7 +252,7 @@ function LoginPage() {
 
 function MainApp() {
   const [view, setView] = useState<ViewState>("dashboard");
-  const [profile, setProfile] = useState<{ domain: string } | null>(null);
+  const [profile, setProfile] = useState<{ domain: string | null } | null>(null);
   const [progress, setProgress] = useState<
     Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>
   >({});
@@ -270,7 +270,7 @@ function MainApp() {
       try {
         const p = await getProfile();
         setProfile(p);
-        if (!p.domain && p.domain !== "") {
+        if (p.domain === null || p.domain === undefined) {
           setView("onboarding");
         } else {
           setView("dashboard");

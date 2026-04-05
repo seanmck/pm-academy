@@ -7,7 +7,7 @@ interface CoachPanelProps {
   isOpen: boolean;
   onClose: () => void;
   context?: { topic?: string; exercise?: string; domain?: string };
-  profile: { domain: string } | null;
+  profile: { domain: string | null } | null;
 }
 
 export default function CoachPanel({
