@@ -45,6 +45,7 @@ export const SCENE_DURATIONS = {
   onboarding: 600,     // 10s
   dashboard: 720,      // 12s
   lessonDeepDive: 900, // 15s
+  caseStudy: 720,      // 12s
   aiCoach: 720,        // 12s
   closing: 600,        // 10s
 } as const;
