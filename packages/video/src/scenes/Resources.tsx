@@ -71,7 +71,7 @@ export const Resources: React.FC = () => {
         />
 
         {/* Header */}
-        <FadeIn delay={10} durationFrames={30}>
+        <FadeIn delay={155} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSans,
@@ -101,7 +101,7 @@ export const Resources: React.FC = () => {
         <div style={{ display: "flex", gap: 20 }}>
           {/* Books column */}
           <div style={{ flex: 1 }}>
-            <FadeIn delay={70} durationFrames={25}>
+            <FadeIn delay={215} durationFrames={25}>
               <div
                 style={{
                   fontFamily: T.fontSans,
@@ -117,7 +117,7 @@ export const Resources: React.FC = () => {
             </FadeIn>
             {BOOKS.map((b, i) => {
               const s = spring({
-                frame: Math.max(0, frame - (100 + i * 45)),
+                frame: Math.max(0, frame - (245 + i * 45)),
                 fps,
                 config: { damping: 18, stiffness: 100, mass: 0.7 },
               });
@@ -163,7 +163,7 @@ export const Resources: React.FC = () => {
 
           {/* Articles column */}
           <div style={{ flex: 1 }}>
-            <FadeIn delay={170} durationFrames={25}>
+            <FadeIn delay={315} durationFrames={25}>
               <div
                 style={{
                   fontFamily: T.fontSans,
@@ -179,7 +179,7 @@ export const Resources: React.FC = () => {
             </FadeIn>
             {ARTICLES.map((a, i) => {
               const s = spring({
-                frame: Math.max(0, frame - (200 + i * 45)),
+                frame: Math.max(0, frame - (345 + i * 45)),
                 fps,
                 config: { damping: 18, stiffness: 100, mass: 0.7 },
               });
@@ -225,7 +225,7 @@ export const Resources: React.FC = () => {
 
           {/* Videos column */}
           <div style={{ flex: 1 }}>
-            <FadeIn delay={270} durationFrames={25}>
+            <FadeIn delay={415} durationFrames={25}>
               <div
                 style={{
                   fontFamily: T.fontSans,
@@ -241,7 +241,7 @@ export const Resources: React.FC = () => {
             </FadeIn>
             {VIDEOS.map((v, i) => {
               const s = spring({
-                frame: Math.max(0, frame - (300 + i * 45)),
+                frame: Math.max(0, frame - (445 + i * 45)),
                 fps,
                 config: { damping: 18, stiffness: 100, mass: 0.7 },
               });

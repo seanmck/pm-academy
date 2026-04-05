@@ -66,7 +66,7 @@ export const CaseStudy: React.FC = () => {
         />
 
         {/* Badge */}
-        <FadeIn delay={10} durationFrames={20}>
+        <FadeIn delay={155} durationFrames={20}>
           <div
             style={{
               display: "inline-block",
@@ -86,7 +86,7 @@ export const CaseStudy: React.FC = () => {
         </FadeIn>
 
         {/* Title */}
-        <FadeIn delay={30} durationFrames={30}>
+        <FadeIn delay={175} durationFrames={30}>
           <h1
             style={{
               fontFamily: T.fontSerif,
@@ -113,7 +113,7 @@ export const CaseStudy: React.FC = () => {
         </FadeIn>
 
         {/* Metrics row */}
-        <FadeIn delay={80} durationFrames={30}>
+        <FadeIn delay={225} durationFrames={30}>
           <div
             style={{
               display: "flex",
@@ -123,7 +123,7 @@ export const CaseStudy: React.FC = () => {
           >
             {METRICS.map((m, i) => {
               const metricSpring = spring({
-                frame: Math.max(0, frame - (100 + i * 30)),
+                frame: Math.max(0, frame - (245 + i * 30)),
                 fps,
                 config: { damping: 15, stiffness: 120, mass: 0.6 },
               });
@@ -186,7 +186,7 @@ export const CaseStudy: React.FC = () => {
         {/* Stakeholder cards */}
         {STAKEHOLDERS.map((s, i) => {
           const cardSpring = spring({
-            frame: Math.max(0, frame - (200 + i * 55)),
+            frame: Math.max(0, frame - (345 + i * 55)),
             fps,
             config: { damping: 18, stiffness: 100, mass: 0.7 },
           });
@@ -254,7 +254,7 @@ export const CaseStudy: React.FC = () => {
         })}
 
         {/* Prompt */}
-        <FadeIn delay={480} durationFrames={40}>
+        <FadeIn delay={625} durationFrames={40}>
           <div
             style={{
               marginTop: 20,

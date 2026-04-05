@@ -11,7 +11,7 @@ interface SceneIntroProps {
 export const SceneIntro: React.FC<SceneIntroProps> = ({
   label,
   tagline,
-  durationFrames = 120,
+  durationFrames = 150,
 }) => {
   const frame = useCurrentFrame();
 

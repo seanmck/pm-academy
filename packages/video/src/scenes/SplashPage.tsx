@@ -9,7 +9,7 @@ export const SplashPage: React.FC = () => {
   const frame = useCurrentFrame();
 
   // Margin line draws down over the first 300 frames
-  const lineHeight = interpolate(frame, [30, 330], [0, 100], {
+  const lineHeight = interpolate(frame, [155, 455], [0, 100], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -51,7 +51,7 @@ export const SplashPage: React.FC = () => {
         />
 
         {/* Syllabus header */}
-        <FadeIn delay={10} durationFrames={30}>
+        <FadeIn delay={155} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSans,
@@ -68,7 +68,7 @@ export const SplashPage: React.FC = () => {
 
         {/* Module entries */}
         {COURSE_DATA.map((mod, i) => (
-          <FadeIn key={mod.id} delay={60 + i * 55} durationFrames={40}>
+          <FadeIn key={mod.id} delay={200 + i * 55} durationFrames={40}>
             <div
               style={{
                 display: "flex",
