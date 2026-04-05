@@ -11,10 +11,11 @@ import { FadeIn } from "../components/FadeIn";
 import { SceneIntro } from "../components/SceneIntro";
 
 const COACH_RESPONSE =
-  "Great question! As an AKS developer experience PM, the Venn diagram maps clearly:\n\n" +
-  "• Business: Competing with EKS/GKE on time-to-first-pod, driving cluster adoption metrics\n" +
-  "• Technology: Kubernetes upstream API surface, node provisioning via Karpenter, ARM/Bicep templates\n" +
-  "• UX: az aks create workflow, Azure Portal cluster wizard, draft/deploy inner-loop tooling";
+  "That's a strong example. Let's break down the trade-off:\n\n" +
+  "• Business: Free tier drives adoption, but costs Azure real compute — you need conversion data to justify it.\n" +
+  "• Technology: The free tier shares control plane infra, so you had to solve noisy-neighbor isolation.\n" +
+  "• UX: Developers expect zero-friction start, but your enterprise buyers need clear upgrade paths.\n\n" +
+  "The PM decision was prioritizing adoption over short-term margin. How did you measure success?";
 
 export const AiCoach: React.FC = () => {
   const frame = useCurrentFrame();
@@ -174,8 +175,8 @@ export const AiCoach: React.FC = () => {
                 fontFamily: T.fontSerif,
               }}
             >
-              Let's work through this exercise together. Take your time to think
-              through it, then share your answer.
+              Here's the exercise from the lesson. Think about it, then share
+              your answer — I'll help you sharpen it.
             </div>
           </div>
 
@@ -204,7 +205,7 @@ export const AiCoach: React.FC = () => {
                 fontFamily: T.fontSerif,
               }}
             >
-              How does the PM Venn diagram apply to a PM owning AKS developer experience?
+              The exercise asks for a PM decision at the intersection of business, tech, and UX. For AKS, the free tier launch is a good one — it traded margin for adoption.
             </div>
           </div>
 
