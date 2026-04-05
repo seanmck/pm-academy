@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: seanmckplayground.azurecr.io/pm-academy-frontend:026c18b9806072a1c75de7b4b3359478115a9dc6
+          image: seanmckplayground.azurecr.io/pm-academy-frontend:7f247ff301e8e537d5e03ab215635701c0519e80
           ports:
             - containerPort: 80
           readinessProbe:
