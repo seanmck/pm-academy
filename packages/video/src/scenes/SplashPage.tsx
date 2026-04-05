@@ -3,12 +3,13 @@ import { AbsoluteFill, useCurrentFrame, interpolate } from "remotion";
 import { COURSE_DATA } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "../theme";
 import { FadeIn } from "../components/FadeIn";
+import { SceneIntro } from "../components/SceneIntro";
 
 export const SplashPage: React.FC = () => {
   const frame = useCurrentFrame();
 
   // Margin line draws down over the first 300 frames
-  const lineHeight = interpolate(frame, [30, 330], [0, 100], {
+  const lineHeight = interpolate(frame, [120, 420], [0, 100], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -50,7 +51,7 @@ export const SplashPage: React.FC = () => {
         />
 
         {/* Syllabus header */}
-        <FadeIn delay={10} durationFrames={30}>
+        <FadeIn delay={100} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSans,
@@ -67,7 +68,7 @@ export const SplashPage: React.FC = () => {
 
         {/* Module entries */}
         {COURSE_DATA.map((mod, i) => (
-          <FadeIn key={mod.id} delay={60 + i * 60} durationFrames={40}>
+          <FadeIn key={mod.id} delay={150 + i * 50} durationFrames={40}>
             <div
               style={{
                 display: "flex",
@@ -127,6 +128,7 @@ export const SplashPage: React.FC = () => {
           </FadeIn>
         ))}
       </div>
+      <SceneIntro label="The Syllabus" tagline="Five modules. One clear path." />
     </AbsoluteFill>
   );
 };

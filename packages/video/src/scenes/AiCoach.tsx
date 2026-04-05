@@ -8,6 +8,7 @@ import {
 } from "remotion";
 import { T } from "../theme";
 import { FadeIn } from "../components/FadeIn";
+import { SceneIntro } from "../components/SceneIntro";
 
 const COACH_RESPONSE =
   "Great question! As an AKS developer experience PM, the Venn diagram maps clearly:\n\n" +
@@ -28,25 +29,25 @@ export const AiCoach: React.FC = () => {
   const panelX = interpolate(slideIn, [0, 1], [420, 0]);
 
   // Welcome message appears
-  const welcomeOpacity = interpolate(frame, [30, 60], [0, 1], {
+  const welcomeOpacity = interpolate(frame, [120, 150], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Typing indicator (pulses between frame 100–200)
-  const showTypingDots = frame >= 100 && frame < 200;
+  const showTypingDots = frame >= 190 && frame < 290;
 
   // User message appears at frame 200
-  const userMsgOpacity = interpolate(frame, [200, 210], [0, 1], {
+  const userMsgOpacity = interpolate(frame, [290, 300], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Second typing indicator (frame 260–340)
-  const showTypingDots2 = frame >= 260 && frame < 340;
+  const showTypingDots2 = frame >= 350 && frame < 430;
 
   // Coach response fades in at frame 340
-  const coachResponseOpacity = interpolate(frame, [340, 370], [0, 1], {
+  const coachResponseOpacity = interpolate(frame, [430, 460], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -266,6 +267,7 @@ export const AiCoach: React.FC = () => {
         </div>
       </div>
       </div>
+      <SceneIntro label="AI Tutor" tagline="A personal coach for every lesson." />
     </AbsoluteFill>
   );
 };
