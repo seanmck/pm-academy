@@ -40,14 +40,15 @@ export const DIAGRAM_COLORS = [
 // Video timing (frames at 60fps)
 export const FPS = 60;
 export const SCENE_DURATIONS = {
-  titleCard: 480,      // 8s
-  splashPage: 480,     // 8s
-  onboarding: 600,     // 10s
-  dashboard: 720,      // 12s
-  lessonDeepDive: 900, // 15s
-  caseStudy: 720,      // 12s
-  aiCoach: 720,        // 12s
-  closing: 600,        // 10s
+  titleCard: 900,        // 15s
+  splashPage: 840,       // 14s
+  onboarding: 960,       // 16s
+  dashboard: 1080,       // 18s
+  lessonDeepDive: 1320,  // 22s
+  caseStudy: 1020,       // 17s
+  resources: 960,        // 16s
+  aiCoach: 1020,         // 17s
+  closing: 1560,         // 26s
 } as const;
 
 export const TOTAL_DURATION = Object.values(SCENE_DURATIONS).reduce((a, b) => a + b, 0);

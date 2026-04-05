@@ -30,7 +30,7 @@ export const Dashboard: React.FC = () => {
   );
 
   // Fade out
-  const exitOpacity = interpolate(frame, [660, 720], [1, 0], {
+  const exitOpacity = interpolate(frame, [1020, 1080], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

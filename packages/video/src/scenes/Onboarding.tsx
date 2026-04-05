@@ -24,7 +24,7 @@ export const Onboarding: React.FC = () => {
   });
 
   // Fade out
-  const exitOpacity = interpolate(frame, [540, 600], [1, 0], {
+  const exitOpacity = interpolate(frame, [900, 960], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

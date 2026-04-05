@@ -54,7 +54,7 @@ export const AiCoach: React.FC = () => {
   });
 
   // Fade out
-  const exitOpacity = interpolate(frame, [660, 720], [1, 0], {
+  const exitOpacity = interpolate(frame, [960, 1020], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -173,10 +173,35 @@ export const AiCoach: React.FC = () => {
                 fontSize: 15,
                 lineHeight: 1.6,
                 fontFamily: T.fontSerif,
+                marginBottom: 12,
               }}
             >
-              Here's the exercise from the lesson. Think about it, then share
-              your answer — I'll help you sharpen it.
+              Here's your exercise:
+            </div>
+            <div
+              style={{
+                borderLeft: `2px solid ${T.accent}`,
+                paddingLeft: 14,
+                color: T.inkLight,
+                fontSize: 14,
+                lineHeight: 1.6,
+                fontFamily: T.fontSerif,
+                fontStyle: "italic",
+                marginBottom: 12,
+              }}
+            >
+              Think about a product you use daily. Identify one decision the PM
+              likely made at the intersection of business, technology, and UX.
+            </div>
+            <div
+              style={{
+                color: T.inkLight,
+                fontSize: 15,
+                lineHeight: 1.6,
+                fontFamily: T.fontSerif,
+              }}
+            >
+              Take your time, then share your answer — I'll help you sharpen it.
             </div>
           </div>
 

@@ -7,7 +7,7 @@ export const TitleCard: React.FC = () => {
   const frame = useCurrentFrame();
 
   // Fade out at the end (last 60 frames = 1s)
-  const exitOpacity = interpolate(frame, [420, 480], [1, 0], {
+  const exitOpacity = interpolate(frame, [840, 900], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
