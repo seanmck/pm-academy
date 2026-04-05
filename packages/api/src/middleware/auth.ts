@@ -110,7 +110,8 @@ function createEntraAuthMiddleware() {
       req.userId = result.rows[0].id;
       req.userOid = userIdentifier;
       next();
-    } catch {
+    } catch (err) {
+      console.error("Auth error:", err);
       res.status(401).json({ error: "Invalid or expired token" });
     }
   };
