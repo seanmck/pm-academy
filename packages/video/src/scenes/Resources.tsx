@@ -10,18 +10,22 @@ import { T, MODULE_COLORS } from "../theme";
 import { FadeIn } from "../components/FadeIn";
 import { SceneIntro } from "../components/SceneIntro";
 
-const CURATED_VIDEOS = [
-  { title: "What Do Product Managers Do?", source: "Product School", color: MODULE_COLORS[0] },
-  { title: "How to Talk to Users", source: "Y Combinator", color: MODULE_COLORS[1] },
-  { title: "Prioritization for Product Managers", source: "Dan Olsen", color: MODULE_COLORS[2] },
-  { title: "Outcomes Over Outputs", source: "Josh Seiden", color: MODULE_COLORS[3] },
-  { title: "Good vs Bad Product Strategy", source: "Shreyas Doshi", color: MODULE_COLORS[4] },
+const BOOKS = [
+  { title: "Inspired", author: "Marty Cagan", color: MODULE_COLORS[0] },
+  { title: "Continuous Discovery Habits", author: "Teresa Torres", color: MODULE_COLORS[1] },
+  { title: "Measure What Matters", author: "John Doerr", color: MODULE_COLORS[3] },
 ];
 
-const COMING_SOON = [
-  { icon: "📖", label: "Recommended books per module" },
-  { icon: "📝", label: "Curated blog posts & essays" },
-  { icon: "🎙️", label: "Podcast episodes from PM leaders" },
+const ARTICLES = [
+  { title: "Good PM / Bad PM", author: "Ben Horowitz", color: MODULE_COLORS[0] },
+  { title: "RICE: Simple Prioritization for PMs", author: "Sean McBride", color: MODULE_COLORS[2] },
+  { title: "How to Build Your Product Roadmap", author: "Lenny Rachitsky", color: MODULE_COLORS[4] },
+];
+
+const VIDEOS = [
+  { title: "What Do Product Managers Do?", source: "Product School", color: MODULE_COLORS[0] },
+  { title: "How to Talk to Users", source: "Y Combinator", color: MODULE_COLORS[1] },
+  { title: "Good vs Bad Product Strategy", source: "Shreyas Doshi", color: MODULE_COLORS[4] },
 ];
 
 export const Resources: React.FC = () => {
@@ -44,12 +48,12 @@ export const Resources: React.FC = () => {
     >
       <div
         style={{
-          maxWidth: 780,
+          maxWidth: 820,
           width: "100%",
           background: T.paper,
           border: `0.5px solid ${T.paperRule}`,
           borderRadius: 12,
-          padding: "40px 44px 40px 104px",
+          padding: "36px 44px 36px 104px",
           position: "relative",
           opacity: exitOpacity,
         }}
@@ -78,7 +82,7 @@ export const Resources: React.FC = () => {
               marginBottom: 8,
             }}
           >
-            Curated for each lesson
+            Further reading for every module
           </div>
           <h2
             style={{
@@ -89,140 +93,201 @@ export const Resources: React.FC = () => {
               margin: "0 0 24px",
             }}
           >
-            Videos & Resources
+            Books, Articles & Videos
           </h2>
         </FadeIn>
 
-        {/* Video list */}
-        {CURATED_VIDEOS.map((v, i) => {
-          const cardSpring = spring({
-            frame: Math.max(0, frame - (180 + i * 50)),
-            fps,
-            config: { damping: 18, stiffness: 100, mass: 0.7 },
-          });
-          const translateX = interpolate(cardSpring, [0, 1], [30, 0]);
-          const opacity = interpolate(cardSpring, [0, 1], [0, 1]);
-
-          return (
-            <div
-              key={v.title}
-              style={{
-                opacity,
-                transform: `translateX(${translateX}px)`,
-                display: "flex",
-                alignItems: "center",
-                gap: 14,
-                padding: "10px 0",
-                borderTop: i > 0 ? `0.5px solid ${T.paperRule}` : "none",
-              }}
-            >
-              {/* Play icon */}
+        {/* Three columns */}
+        <div style={{ display: "flex", gap: 20 }}>
+          {/* Books column */}
+          <div style={{ flex: 1 }}>
+            <FadeIn delay={160} durationFrames={25}>
               <div
                 style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 8,
-                  background: v.color,
-                  opacity: 0.15,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  flexShrink: 0,
-                  position: "relative",
+                  fontFamily: T.fontSans,
+                  fontSize: 11,
+                  letterSpacing: 1.5,
+                  textTransform: "uppercase" as const,
+                  color: T.inkMuted,
+                  marginBottom: 12,
                 }}
               >
-                <div
-                  style={{
-                    position: "absolute",
-                    width: 0,
-                    height: 0,
-                    borderLeft: `10px solid ${v.color}`,
-                    borderTop: "6px solid transparent",
-                    borderBottom: "6px solid transparent",
-                    marginLeft: 2,
-                  }}
-                />
+                Books
               </div>
-              <div style={{ flex: 1 }}>
-                <div
-                  style={{
-                    fontFamily: T.fontSerif,
-                    fontSize: 16,
-                    fontWeight: 500,
-                    color: T.ink,
-                    marginBottom: 2,
-                  }}
-                >
-                  {v.title}
-                </div>
-                <div
-                  style={{
-                    fontFamily: T.fontSerif,
-                    fontSize: 13,
-                    fontStyle: "italic",
-                    color: T.inkMuted,
-                  }}
-                >
-                  {v.source}
-                </div>
-              </div>
-            </div>
-          );
-        })}
+            </FadeIn>
+            {BOOKS.map((b, i) => {
+              const s = spring({
+                frame: Math.max(0, frame - (200 + i * 50)),
+                fps,
+                config: { damping: 18, stiffness: 100, mass: 0.7 },
+              });
+              const translateY = interpolate(s, [0, 1], [20, 0]);
+              const opacity = interpolate(s, [0, 1], [0, 1]);
 
-        {/* Coming soon section */}
-        <FadeIn delay={520} durationFrames={40}>
-          <div
-            style={{
-              marginTop: 24,
-              borderTop: `0.5px solid ${T.paperRule}`,
-              paddingTop: 20,
-            }}
-          >
-            <div
-              style={{
-                fontFamily: T.fontSans,
-                fontSize: 11,
-                letterSpacing: 1.5,
-                textTransform: "uppercase" as const,
-                color: T.inkMuted,
-                marginBottom: 14,
-              }}
-            >
-              Coming soon
-            </div>
-            <div style={{ display: "flex", gap: 20 }}>
-              {COMING_SOON.map((item) => (
+              return (
                 <div
-                  key={item.label}
+                  key={b.title}
                   style={{
-                    flex: 1,
-                    background: T.paperAlt,
-                    border: `0.5px solid ${T.paperRule}`,
-                    borderRadius: 8,
-                    padding: "12px 14px",
-                    textAlign: "center" as const,
+                    opacity,
+                    transform: `translateY(${translateY}px)`,
+                    marginBottom: 14,
+                    paddingLeft: 12,
+                    borderLeft: `2px solid ${b.color}`,
                   }}
                 >
-                  <div style={{ fontSize: 20, marginBottom: 6 }}>{item.icon}</div>
+                  <div
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 15,
+                      fontWeight: 500,
+                      color: T.ink,
+                      marginBottom: 2,
+                    }}
+                  >
+                    {b.title}
+                  </div>
                   <div
                     style={{
                       fontFamily: T.fontSerif,
                       fontSize: 13,
-                      color: T.inkLight,
-                      lineHeight: 1.4,
+                      fontStyle: "italic",
+                      color: T.inkMuted,
                     }}
                   >
-                    {item.label}
+                    {b.author}
                   </div>
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
-        </FadeIn>
+
+          {/* Articles column */}
+          <div style={{ flex: 1 }}>
+            <FadeIn delay={260} durationFrames={25}>
+              <div
+                style={{
+                  fontFamily: T.fontSans,
+                  fontSize: 11,
+                  letterSpacing: 1.5,
+                  textTransform: "uppercase" as const,
+                  color: T.inkMuted,
+                  marginBottom: 12,
+                }}
+              >
+                Articles
+              </div>
+            </FadeIn>
+            {ARTICLES.map((a, i) => {
+              const s = spring({
+                frame: Math.max(0, frame - (300 + i * 50)),
+                fps,
+                config: { damping: 18, stiffness: 100, mass: 0.7 },
+              });
+              const translateY = interpolate(s, [0, 1], [20, 0]);
+              const opacity = interpolate(s, [0, 1], [0, 1]);
+
+              return (
+                <div
+                  key={a.title}
+                  style={{
+                    opacity,
+                    transform: `translateY(${translateY}px)`,
+                    marginBottom: 14,
+                    paddingLeft: 12,
+                    borderLeft: `2px solid ${a.color}`,
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 15,
+                      fontWeight: 500,
+                      color: T.ink,
+                      marginBottom: 2,
+                    }}
+                  >
+                    {a.title}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 13,
+                      fontStyle: "italic",
+                      color: T.inkMuted,
+                    }}
+                  >
+                    {a.author}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Videos column */}
+          <div style={{ flex: 1 }}>
+            <FadeIn delay={360} durationFrames={25}>
+              <div
+                style={{
+                  fontFamily: T.fontSans,
+                  fontSize: 11,
+                  letterSpacing: 1.5,
+                  textTransform: "uppercase" as const,
+                  color: T.inkMuted,
+                  marginBottom: 12,
+                }}
+              >
+                Videos
+              </div>
+            </FadeIn>
+            {VIDEOS.map((v, i) => {
+              const s = spring({
+                frame: Math.max(0, frame - (400 + i * 50)),
+                fps,
+                config: { damping: 18, stiffness: 100, mass: 0.7 },
+              });
+              const translateY = interpolate(s, [0, 1], [20, 0]);
+              const opacity = interpolate(s, [0, 1], [0, 1]);
+
+              return (
+                <div
+                  key={v.title}
+                  style={{
+                    opacity,
+                    transform: `translateY(${translateY}px)`,
+                    marginBottom: 14,
+                    paddingLeft: 12,
+                    borderLeft: `2px solid ${v.color}`,
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 15,
+                      fontWeight: 500,
+                      color: T.ink,
+                      marginBottom: 2,
+                    }}
+                  >
+                    {v.title}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 13,
+                      fontStyle: "italic",
+                      color: T.inkMuted,
+                    }}
+                  >
+                    {v.source}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      <SceneIntro label="Curated Resources" tagline="Videos, books, and blogs for every topic." />
+      <SceneIntro label="Curated Resources" tagline="Books, articles, and videos for every module." />
     </AbsoluteFill>
   );
 };
