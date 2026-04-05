@@ -120,7 +120,7 @@ export const Dashboard: React.FC = () => {
               TAILORED FOR
             </div>
             <div style={{ fontFamily: T.fontSerif, fontSize: 16, color: T.inkLight }}>
-              Azure cloud-native — containerized microservices on AKS
+              Azure cloud-native PM — AKS, ARO, ACR, Azure Linux, VMSS
             </div>
           </div>
         </FadeIn>

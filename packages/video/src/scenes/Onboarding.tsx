@@ -110,7 +110,7 @@ export const Onboarding: React.FC = () => {
             }}
           >
             <TypeWriter
-              text="Azure cloud-native — we build containerized microservices on AKS for enterprise clients"
+              text="PM on Azure cloud-native — I own AKS, ARO, ACR, Azure Linux, and VMSS"
               startFrame={140}
               msPerChar={40}
               style={{

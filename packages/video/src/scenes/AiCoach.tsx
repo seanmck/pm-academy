@@ -10,10 +10,10 @@ import { T } from "../theme";
 import { FadeIn } from "../components/FadeIn";
 
 const COACH_RESPONSE =
-  "Great question! In Azure cloud-native, the PM Venn diagram plays out in specific ways:\n\n" +
-  "• Business: Consumption-based pricing, enterprise SLAs, migration ROI for stakeholders\n" +
-  "• Technology: AKS orchestration, Azure Service Bus eventing, IaC with Bicep/Terraform\n" +
-  "• UX: Developer inner-loop experience, portal dashboards, CLI ergonomics";
+  "Great question! As a PM on Azure cloud-native, the Venn diagram plays out in specific ways:\n\n" +
+  "• Business: SKU tiering for AKS/ARO, consumption models, competing with EKS/GKE\n" +
+  "• Technology: Kubernetes upstream contributions, Azure Linux kernel, VMSS scaling limits\n" +
+  "• UX: First-run experience in Azure Portal, az aks CLI ergonomics, ACR pull latency";
 
 export const AiCoach: React.FC = () => {
   const frame = useCurrentFrame();
@@ -203,7 +203,7 @@ export const AiCoach: React.FC = () => {
                 fontFamily: T.fontSerif,
               }}
             >
-              How does the PM Venn diagram apply to Azure cloud-native specifically?
+              How does the PM Venn diagram apply to a PM owning AKS and ARO?
             </div>
           </div>
 
