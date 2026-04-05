@@ -102,7 +102,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
         <textarea
           value={domain}
           onChange={(e) => setDomain(e.target.value)}
-          placeholder="e.g., B2B SaaS for healthcare — we build EHR integrations for mid-size clinics"
+          placeholder="e.g., we build AKS managed upgrades, we work on ACR, or we do Azure Linux"
           rows={4}
           style={{
             width: "100%",
