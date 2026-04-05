@@ -10,10 +10,10 @@ import { T } from "../theme";
 import { FadeIn } from "../components/FadeIn";
 
 const COACH_RESPONSE =
-  "Great question! As a PM on Azure cloud-native, the Venn diagram plays out in specific ways:\n\n" +
-  "• Business: SKU tiering for AKS/ARO, consumption models, competing with EKS/GKE\n" +
-  "• Technology: Kubernetes upstream contributions, Azure Linux kernel, VMSS scaling limits\n" +
-  "• UX: First-run experience in Azure Portal, az aks CLI ergonomics, ACR pull latency";
+  "Great question! As an AKS developer experience PM, the Venn diagram maps clearly:\n\n" +
+  "• Business: Competing with EKS/GKE on time-to-first-pod, driving cluster adoption metrics\n" +
+  "• Technology: Kubernetes upstream API surface, node provisioning via Karpenter, ARM/Bicep templates\n" +
+  "• UX: az aks create workflow, Azure Portal cluster wizard, draft/deploy inner-loop tooling";
 
 export const AiCoach: React.FC = () => {
   const frame = useCurrentFrame();
@@ -203,7 +203,7 @@ export const AiCoach: React.FC = () => {
                 fontFamily: T.fontSerif,
               }}
             >
-              How does the PM Venn diagram apply to a PM owning AKS and ARO?
+              How does the PM Venn diagram apply to a PM owning AKS developer experience?
             </div>
           </div>
 
