@@ -46,12 +46,6 @@ export const LessonDeepDive: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  // Fade out
-  const exitOpacity = interpolate(frame, [720, 780], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
   return (
     <AbsoluteFill
       style={{
@@ -69,7 +63,6 @@ export const LessonDeepDive: React.FC = () => {
           borderRadius: 12,
           padding: "40px 40px 40px 100px",
           position: "relative",
-          opacity: exitOpacity,
         }}
       >
         {/* Margin line */}

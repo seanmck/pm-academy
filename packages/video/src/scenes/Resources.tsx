@@ -32,12 +32,6 @@ export const Resources: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Fade out
-  const exitOpacity = interpolate(frame, [540, 600], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
   return (
     <AbsoluteFill
       style={{
@@ -55,7 +49,6 @@ export const Resources: React.FC = () => {
           borderRadius: 12,
           padding: "36px 44px 36px 104px",
           position: "relative",
-          opacity: exitOpacity,
         }}
       >
         {/* Margin line */}

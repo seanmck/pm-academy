@@ -1,5 +1,9 @@
 import React from "react";
-import { Composition, Series, Audio, staticFile, interpolate } from "remotion";
+import { Composition, Audio, staticFile, interpolate } from "remotion";
+import { TransitionSeries, linearTiming, springTiming } from "@remotion/transitions";
+import { fade } from "@remotion/transitions/fade";
+import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
 import { FPS, TOTAL_DURATION, SCENE_DURATIONS } from "./theme";
 import { TitleCard } from "./scenes/TitleCard";
 import { SplashPage } from "./scenes/SplashPage";
@@ -25,35 +29,72 @@ const Video: React.FC = () => {
           )
         }
       />
-      <Series>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.titleCard}>
+      <TransitionSeries>
+        {/* Title Card */}
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.titleCard}>
           <TitleCard />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.splashPage}>
+        </TransitionSeries.Sequence>
+
+        {/* Cross-dissolve into Splash */}
+        <TransitionSeries.Transition
+          presentation={fade()}
+          timing={linearTiming({ durationInFrames: 30 })}
+        />
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.splashPage}>
           <SplashPage />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.onboarding}>
+        </TransitionSeries.Sequence>
+
+        {/* Clean cut into Onboarding (no transition) */}
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.onboarding}>
           <Onboarding />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.dashboard}>
+        </TransitionSeries.Sequence>
+
+        {/* Wipe into Dashboard (zooming into the app) */}
+        <TransitionSeries.Transition
+          presentation={wipe({ direction: "from-right" })}
+          timing={linearTiming({ durationInFrames: 20 })}
+        />
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.dashboard}>
           <Dashboard />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.lessonDeepDive}>
+        </TransitionSeries.Sequence>
+
+        {/* Clean cut into Lesson */}
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.lessonDeepDive}>
           <LessonDeepDive />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.caseStudy}>
+        </TransitionSeries.Sequence>
+
+        {/* Wipe into Case Study — signals something different */}
+        <TransitionSeries.Transition
+          presentation={wipe({ direction: "from-left" })}
+          timing={linearTiming({ durationInFrames: 20 })}
+        />
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.caseStudy}>
           <CaseStudy />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.resources}>
+        </TransitionSeries.Sequence>
+
+        {/* Clean cut into Resources */}
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.resources}>
           <Resources />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.aiCoach}>
+        </TransitionSeries.Sequence>
+
+        {/* Slide from right into AI Coach */}
+        <TransitionSeries.Transition
+          presentation={slide({ direction: "from-right" })}
+          timing={springTiming({ config: { damping: 20, stiffness: 100 } })}
+        />
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.aiCoach}>
           <AiCoach />
-        </Series.Sequence>
-        <Series.Sequence durationInFrames={SCENE_DURATIONS.closing}>
+        </TransitionSeries.Sequence>
+
+        {/* Cross-dissolve into Closing — bookends the opening */}
+        <TransitionSeries.Transition
+          presentation={fade()}
+          timing={linearTiming({ durationInFrames: 45 })}
+        />
+        <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.closing}>
           <Closing />
-        </Series.Sequence>
-      </Series>
+        </TransitionSeries.Sequence>
+      </TransitionSeries>
     </>
   );
 };

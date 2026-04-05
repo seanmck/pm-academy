@@ -23,12 +23,6 @@ export const Onboarding: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  // Fade out
-  const exitOpacity = interpolate(frame, [480, 540], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
   return (
     <AbsoluteFill
       style={{
@@ -38,7 +32,7 @@ export const Onboarding: React.FC = () => {
       }}
     >
       <SceneIntro label="Personalization" tagline="Tell us your world. We'll tailor every lesson." />
-      <div style={{ maxWidth: 480, width: "100%", textAlign: "center", opacity: exitOpacity }}>
+      <div style={{ maxWidth: 480, width: "100%", textAlign: "center" }}>
         <FadeIn delay={155} durationFrames={30}>
           <div
             style={{

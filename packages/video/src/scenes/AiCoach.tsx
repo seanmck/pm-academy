@@ -4,7 +4,7 @@ import {
   useCurrentFrame,
   interpolate,
   spring,
-  useVideoConfig,
+  useVideoConfig
 } from "remotion";
 import { T } from "../theme";
 import { FadeIn } from "../components/FadeIn";
@@ -53,12 +53,6 @@ export const AiCoach: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  // Fade out
-  const exitOpacity = interpolate(frame, [600, 660], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
   // Pulsing dots animation
   const dotPhase = (frame % 40) / 40;
   const dot1Opacity = dotPhase < 0.33 ? 1 : 0.3;
@@ -87,7 +81,6 @@ export const AiCoach: React.FC = () => {
         backgroundColor: T.paperAlt,
       }}
     >
-      <div style={{ opacity: exitOpacity, position: "absolute", inset: 0 }}>
       {/* Background context: blurred lesson hint */}
       <div
         style={{
@@ -291,7 +284,6 @@ export const AiCoach: React.FC = () => {
             →
           </div>
         </div>
-      </div>
       </div>
       <SceneIntro label="AI Tutor" tagline="A personal coach for every lesson." />
     </AbsoluteFill>

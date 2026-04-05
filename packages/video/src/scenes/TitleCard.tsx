@@ -1,17 +1,9 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, interpolate } from "remotion";
+import { AbsoluteFill } from "remotion";
 import { T } from "../theme";
 import { FadeIn } from "../components/FadeIn";
 
 export const TitleCard: React.FC = () => {
-  const frame = useCurrentFrame();
-
-  // Fade out at the end (last 60 frames = 1s)
-  const exitOpacity = interpolate(frame, [420, 480], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
   return (
     <AbsoluteFill
       style={{
@@ -20,8 +12,7 @@ export const TitleCard: React.FC = () => {
         alignItems: "center",
       }}
     >
-      <div style={{ opacity: exitOpacity }}>
-        <div style={{ textAlign: "center" }}>
+      <div style={{ textAlign: "center" }}>
           <FadeIn delay={30} durationFrames={40}>
             <div
               style={{
@@ -65,7 +56,6 @@ export const TitleCard: React.FC = () => {
             </div>
           </FadeIn>
         </div>
-      </div>
     </AbsoluteFill>
   );
 };
