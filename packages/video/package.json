@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "studio": "remotion studio",
+    "studio": "remotion studio src/Root.tsx",
     "render": "remotion render src/Root.tsx Video out/sizzle.mp4"
   },
   "dependencies": {
