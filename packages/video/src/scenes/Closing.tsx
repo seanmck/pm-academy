@@ -7,7 +7,7 @@ export const Closing: React.FC = () => {
   const frame = useCurrentFrame();
 
   // Final fade to black
-  const fadeToBlack = interpolate(frame, [1460, 1560], [0, 1], {
+  const fadeToBlack = interpolate(frame, [1080, 1140], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

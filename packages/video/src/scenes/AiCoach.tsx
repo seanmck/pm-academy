@@ -30,31 +30,31 @@ export const AiCoach: React.FC = () => {
   const panelX = interpolate(slideIn, [0, 1], [420, 0]);
 
   // Welcome message appears
-  const welcomeOpacity = interpolate(frame, [120, 150], [0, 1], {
+  const welcomeOpacity = interpolate(frame, [30, 60], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Typing indicator (pulses between frame 100–200)
-  const showTypingDots = frame >= 190 && frame < 290;
+  const showTypingDots = frame >= 100 && frame < 190;
 
   // User message appears at frame 200
-  const userMsgOpacity = interpolate(frame, [290, 300], [0, 1], {
+  const userMsgOpacity = interpolate(frame, [190, 200], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Second typing indicator (frame 260–340)
-  const showTypingDots2 = frame >= 350 && frame < 430;
+  const showTypingDots2 = frame >= 240 && frame < 320;
 
   // Coach response fades in at frame 340
-  const coachResponseOpacity = interpolate(frame, [430, 460], [0, 1], {
+  const coachResponseOpacity = interpolate(frame, [320, 350], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Fade out
-  const exitOpacity = interpolate(frame, [960, 1020], [1, 0], {
+  const exitOpacity = interpolate(frame, [600, 660], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
