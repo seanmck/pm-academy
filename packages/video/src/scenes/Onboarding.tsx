@@ -34,10 +34,9 @@ export const Onboarding: React.FC = () => {
         backgroundColor: T.paper,
         justifyContent: "center",
         alignItems: "center",
-        opacity: exitOpacity,
       }}
     >
-      <div style={{ maxWidth: 480, width: "100%", textAlign: "center" }}>
+      <div style={{ maxWidth: 480, width: "100%", textAlign: "center", opacity: exitOpacity }}>
         <FadeIn delay={10} durationFrames={30}>
           <div
             style={{

@@ -57,7 +57,6 @@ export const LessonDeepDive: React.FC = () => {
         backgroundColor: T.paperAlt,
         justifyContent: "center",
         alignItems: "center",
-        opacity: exitOpacity,
       }}
     >
       <div
@@ -69,6 +68,7 @@ export const LessonDeepDive: React.FC = () => {
           borderRadius: 12,
           padding: "40px 40px 40px 100px",
           position: "relative",
+          opacity: exitOpacity,
         }}
       >
         {/* Margin line */}

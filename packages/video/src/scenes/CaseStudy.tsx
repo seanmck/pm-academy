@@ -38,7 +38,6 @@ export const CaseStudy: React.FC = () => {
         backgroundColor: T.paperAlt,
         justifyContent: "center",
         alignItems: "center",
-        opacity: exitOpacity,
       }}
     >
       <div
@@ -50,6 +49,7 @@ export const CaseStudy: React.FC = () => {
           borderRadius: 12,
           padding: "40px 44px 40px 104px",
           position: "relative",
+          opacity: exitOpacity,
         }}
       >
         {/* Margin line */}
