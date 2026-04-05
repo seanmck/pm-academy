@@ -47,7 +47,7 @@ export const LessonDeepDive: React.FC = () => {
   });
 
   // Fade out
-  const exitOpacity = interpolate(frame, [840, 900], [1, 0], {
+  const exitOpacity = interpolate(frame, [1260, 1320], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

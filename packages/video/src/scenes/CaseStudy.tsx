@@ -28,7 +28,7 @@ export const CaseStudy: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // Fade out
-  const exitOpacity = interpolate(frame, [660, 720], [1, 0], {
+  const exitOpacity = interpolate(frame, [960, 1020], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

@@ -15,7 +15,7 @@ export const SplashPage: React.FC = () => {
   });
 
   // Fade out last 60 frames
-  const exitOpacity = interpolate(frame, [420, 480], [1, 0], {
+  const exitOpacity = interpolate(frame, [780, 840], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

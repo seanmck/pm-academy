@@ -7,6 +7,7 @@ import { Onboarding } from "./scenes/Onboarding";
 import { Dashboard } from "./scenes/Dashboard";
 import { LessonDeepDive } from "./scenes/LessonDeepDive";
 import { CaseStudy } from "./scenes/CaseStudy";
+import { Resources } from "./scenes/Resources";
 import { AiCoach } from "./scenes/AiCoach";
 import { Closing } from "./scenes/Closing";
 
@@ -42,6 +43,9 @@ const Video: React.FC = () => {
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENE_DURATIONS.caseStudy}>
           <CaseStudy />
+        </Series.Sequence>
+        <Series.Sequence durationInFrames={SCENE_DURATIONS.resources}>
+          <Resources />
         </Series.Sequence>
         <Series.Sequence durationInFrames={SCENE_DURATIONS.aiCoach}>
           <AiCoach />
