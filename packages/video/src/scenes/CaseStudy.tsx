@@ -8,6 +8,7 @@ import {
 } from "remotion";
 import { T, MODULE_COLORS } from "../theme";
 import { FadeIn } from "../components/FadeIn";
+import { SceneIntro } from "../components/SceneIntro";
 
 const STAKEHOLDERS = [
   { name: "Jordan", role: "Head of Sales", position: 'Wants the AI feature — says deals are stalling', color: "#C4816E" },
@@ -65,7 +66,7 @@ export const CaseStudy: React.FC = () => {
         />
 
         {/* Badge */}
-        <FadeIn delay={10} durationFrames={20}>
+        <FadeIn delay={100} durationFrames={20}>
           <div
             style={{
               display: "inline-block",
@@ -85,7 +86,7 @@ export const CaseStudy: React.FC = () => {
         </FadeIn>
 
         {/* Title */}
-        <FadeIn delay={30} durationFrames={30}>
+        <FadeIn delay={120} durationFrames={30}>
           <h1
             style={{
               fontFamily: T.fontSerif,
@@ -112,7 +113,7 @@ export const CaseStudy: React.FC = () => {
         </FadeIn>
 
         {/* Metrics row */}
-        <FadeIn delay={80} durationFrames={30}>
+        <FadeIn delay={170} durationFrames={30}>
           <div
             style={{
               display: "flex",
@@ -122,7 +123,7 @@ export const CaseStudy: React.FC = () => {
           >
             {METRICS.map((m, i) => {
               const metricSpring = spring({
-                frame: Math.max(0, frame - (100 + i * 30)),
+                frame: Math.max(0, frame - (190 + i * 30)),
                 fps,
                 config: { damping: 15, stiffness: 120, mass: 0.6 },
               });
@@ -185,7 +186,7 @@ export const CaseStudy: React.FC = () => {
         {/* Stakeholder cards */}
         {STAKEHOLDERS.map((s, i) => {
           const cardSpring = spring({
-            frame: Math.max(0, frame - (220 + i * 60)),
+            frame: Math.max(0, frame - (310 + i * 60)),
             fps,
             config: { damping: 18, stiffness: 100, mass: 0.7 },
           });
@@ -253,7 +254,7 @@ export const CaseStudy: React.FC = () => {
         })}
 
         {/* Prompt */}
-        <FadeIn delay={520} durationFrames={40}>
+        <FadeIn delay={580} durationFrames={40}>
           <div
             style={{
               marginTop: 20,
@@ -274,6 +275,7 @@ export const CaseStudy: React.FC = () => {
           </div>
         </FadeIn>
       </div>
+      <SceneIntro label="Case Studies" tagline="Practice decisions in realistic scenarios." />
     </AbsoluteFill>
   );
 };

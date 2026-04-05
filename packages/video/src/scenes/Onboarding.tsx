@@ -3,6 +3,7 @@ import { AbsoluteFill, useCurrentFrame, interpolate, spring, useVideoConfig } fr
 import { T } from "../theme";
 import { FadeIn } from "../components/FadeIn";
 import { TypeWriter } from "../components/TypeWriter";
+import { SceneIntro } from "../components/SceneIntro";
 
 export const Onboarding: React.FC = () => {
   const frame = useCurrentFrame();
@@ -36,8 +37,9 @@ export const Onboarding: React.FC = () => {
         alignItems: "center",
       }}
     >
+      <SceneIntro label="Personalization" tagline="Tell us your world. We'll tailor every lesson." />
       <div style={{ maxWidth: 480, width: "100%", textAlign: "center", opacity: exitOpacity }}>
-        <FadeIn delay={10} durationFrames={30}>
+        <FadeIn delay={100} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSans,
@@ -52,7 +54,7 @@ export const Onboarding: React.FC = () => {
           </div>
         </FadeIn>
 
-        <FadeIn delay={30} durationFrames={40}>
+        <FadeIn delay={120} durationFrames={40}>
           <h1
             style={{
               fontFamily: T.fontSerif,
@@ -66,7 +68,7 @@ export const Onboarding: React.FC = () => {
           </h1>
         </FadeIn>
 
-        <FadeIn delay={60} durationFrames={40}>
+        <FadeIn delay={150} durationFrames={40}>
           <p
             style={{
               fontFamily: T.fontSerif,
@@ -81,7 +83,7 @@ export const Onboarding: React.FC = () => {
         </FadeIn>
 
         {/* Textarea with typewriter */}
-        <FadeIn delay={100} durationFrames={30}>
+        <FadeIn delay={190} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSans,
@@ -110,7 +112,7 @@ export const Onboarding: React.FC = () => {
           >
             <TypeWriter
               text="PM on Azure Kubernetes Service — I own the AKS developer experience"
-              startFrame={140}
+              startFrame={230}
               msPerChar={40}
               style={{
                 fontFamily: T.fontSerif,
@@ -122,7 +124,7 @@ export const Onboarding: React.FC = () => {
         </FadeIn>
 
         {/* Submit button */}
-        <FadeIn delay={120} durationFrames={30}>
+        <FadeIn delay={210} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSerif,

@@ -6,6 +6,7 @@ import {
 } from "remotion";
 import { T, MODULE_COLORS, DIAGRAM_COLORS } from "../theme";
 import { FadeIn } from "../components/FadeIn";
+import { SceneIntro } from "../components/SceneIntro";
 
 export const LessonDeepDive: React.FC = () => {
   const frame = useCurrentFrame();
@@ -14,33 +15,33 @@ export const LessonDeepDive: React.FC = () => {
   const circumference = 2 * Math.PI * 110; // r=110
 
   // Each circle draws over 120 frames, staggered
-  const circle1Offset = interpolate(frame, [120, 240], [circumference, 0], {
+  const circle1Offset = interpolate(frame, [210, 330], [circumference, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const circle2Offset = interpolate(frame, [180, 300], [circumference, 0], {
+  const circle2Offset = interpolate(frame, [270, 390], [circumference, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const circle3Offset = interpolate(frame, [240, 360], [circumference, 0], {
+  const circle3Offset = interpolate(frame, [330, 450], [circumference, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Labels fade in after circles
-  const labelsOpacity = interpolate(frame, [360, 400], [0, 1], {
+  const labelsOpacity = interpolate(frame, [450, 490], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // "PM" center text
-  const pmOpacity = interpolate(frame, [420, 460], [0, 1], {
+  const pmOpacity = interpolate(frame, [510, 550], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Content card below diagram
-  const contentOpacity = interpolate(frame, [500, 540], [0, 1], {
+  const contentOpacity = interpolate(frame, [590, 630], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -84,7 +85,7 @@ export const LessonDeepDive: React.FC = () => {
         />
 
         {/* Breadcrumb */}
-        <FadeIn delay={10} durationFrames={20}>
+        <FadeIn delay={100} durationFrames={20}>
           <div
             style={{
               color: T.accentDark,
@@ -98,7 +99,7 @@ export const LessonDeepDive: React.FC = () => {
         </FadeIn>
 
         {/* Header */}
-        <FadeIn delay={30} durationFrames={30}>
+        <FadeIn delay={120} durationFrames={30}>
           <div style={{ marginBottom: 32 }}>
             <div
               style={{
@@ -149,7 +150,7 @@ export const LessonDeepDive: React.FC = () => {
         </FadeIn>
 
         {/* Animated Venn Diagram */}
-        <FadeIn delay={80} durationFrames={30}>
+        <FadeIn delay={170} durationFrames={30}>
           <div
             style={{
               borderRadius: 8,
@@ -311,6 +312,7 @@ export const LessonDeepDive: React.FC = () => {
           </div>
         </div>
       </div>
+      <SceneIntro label="Lesson View" tagline="Deep content with hands-on exercises." />
     </AbsoluteFill>
   );
 };

@@ -10,6 +10,7 @@ import { COURSE_DATA } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "../theme";
 import { FadeIn } from "../components/FadeIn";
 import { AnimatedBar } from "../components/AnimatedBar";
+import { SceneIntro } from "../components/SceneIntro";
 
 const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];
 
@@ -68,7 +69,7 @@ export const Dashboard: React.FC = () => {
         />
 
         {/* Header */}
-        <FadeIn delay={10} durationFrames={30}>
+        <FadeIn delay={100} durationFrames={30}>
           <div style={{ marginBottom: 8 }}>
             <div
               style={{
@@ -97,7 +98,7 @@ export const Dashboard: React.FC = () => {
         </FadeIn>
 
         {/* Domain card */}
-        <FadeIn delay={40} durationFrames={30}>
+        <FadeIn delay={130} durationFrames={30}>
           <div
             style={{
               background: T.paperAlt,
@@ -126,7 +127,7 @@ export const Dashboard: React.FC = () => {
         </FadeIn>
 
         {/* Personalizing counter */}
-        <FadeIn delay={70} durationFrames={30}>
+        <FadeIn delay={160} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSerif,
@@ -142,11 +143,11 @@ export const Dashboard: React.FC = () => {
         </FadeIn>
 
         {/* Progress bar */}
-        <FadeIn delay={90} durationFrames={20}>
+        <FadeIn delay={180} durationFrames={20}>
           <div style={{ marginBottom: 32 }}>
             <AnimatedBar
               targetPercent={60}
-              startFrame={100}
+              startFrame={190}
               durationFrames={200}
               height={4}
               fillColor={T.accentWarm}
@@ -170,7 +171,7 @@ export const Dashboard: React.FC = () => {
         {/* Module list */}
         {COURSE_DATA.map((mod, i) => {
           const slideIn = spring({
-            frame: Math.max(0, frame - (150 + i * 70)),
+            frame: Math.max(0, frame - (240 + i * 70)),
             fps,
             config: { damping: 20, stiffness: 120, mass: 0.8 },
           });
@@ -247,6 +248,7 @@ export const Dashboard: React.FC = () => {
           );
         })}
       </div>
+      <SceneIntro label="Your Dashboard" tagline="Track progress across every module." />
     </AbsoluteFill>
   );
 };
