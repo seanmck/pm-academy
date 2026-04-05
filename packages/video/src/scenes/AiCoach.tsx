@@ -11,11 +11,11 @@ import { FadeIn } from "../components/FadeIn";
 import { SceneIntro } from "../components/SceneIntro";
 
 const COACH_RESPONSE =
-  "That's a strong example. Let's break down the trade-off:\n\n" +
-  "• Business: Free tier drives adoption, but costs Azure real compute — you need conversion data to justify it.\n" +
-  "• Technology: The free tier shares control plane infra, so you had to solve noisy-neighbor isolation.\n" +
-  "• UX: Developers expect zero-friction start, but your enterprise buyers need clear upgrade paths.\n\n" +
-  "The PM decision was prioritizing adoption over short-term margin. How did you measure success?";
+  "Great example. Let's sharpen the trade-off:\n\n" +
+  "• Business: Inline suggestions keep developers in flow → higher daily usage → stronger retention for the subscription model.\n" +
+  "• Technology: Inline completion requires low-latency inference and careful context windowing — harder to build than a chat panel.\n" +
+  "• UX: Feels invisible when it works, but bad suggestions break trust fast.\n\n" +
+  "The PM chose the harder UX surface because it drives the metric that matters. What would you measure to validate that bet?";
 
 export const AiCoach: React.FC = () => {
   const frame = useCurrentFrame();
@@ -205,7 +205,7 @@ export const AiCoach: React.FC = () => {
                 fontFamily: T.fontSerif,
               }}
             >
-              The exercise asks for a PM decision at the intersection of business, tech, and UX. For AKS, the free tier launch is a good one — it traded margin for adoption.
+              I use GitHub Copilot daily. The PM decided to ship it as an inline suggestion instead of a chat-first UI — that's UX over engineering simplicity, but it drives retention which is the business case.
             </div>
           </div>
 
