@@ -241,6 +241,84 @@ export default function ModuleView({
           })}
         </div>
 
+        {/* Additional resources */}
+        {mod.resources.length > 0 && (
+          <div style={{ marginTop: 36 }}>
+            <div
+              style={{
+                fontFamily: T.fontSans,
+                fontSize: 10,
+                letterSpacing: 1.5,
+                color: T.inkMuted,
+                textTransform: "uppercase",
+                marginBottom: 16,
+              }}
+            >
+              Further reading
+            </div>
+
+            {mod.resources.map((resource, idx) => (
+              <div
+                key={idx}
+                style={{
+                  padding: "12px 0",
+                  borderBottom:
+                    idx < mod.resources.length - 1
+                      ? `0.5px solid ${T.paperRule}`
+                      : "none",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+                  <span
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontStyle: "italic",
+                      fontSize: 11,
+                      color: MODULE_COLORS[modIndex],
+                      flexShrink: 0,
+                    }}
+                  >
+                    {resource.type === "book" ? "book" : "article"}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 14,
+                      fontWeight: 500,
+                      color: T.ink,
+                    }}
+                  >
+                    {resource.title}
+                  </span>
+                </div>
+                <div
+                  style={{
+                    fontFamily: T.fontSerif,
+                    fontSize: 13,
+                    color: T.inkLight,
+                    marginTop: 2,
+                    paddingLeft: 0,
+                  }}
+                >
+                  {resource.author}
+                </div>
+                <div
+                  style={{
+                    fontFamily: T.fontSerif,
+                    fontStyle: "italic",
+                    fontSize: 13,
+                    color: T.inkMuted,
+                    marginTop: 4,
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {resource.description}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Module exam */}
         <div
           style={{

@@ -1,3 +1,10 @@
+export interface Resource {
+  type: "book" | "article";
+  title: string;
+  author: string;
+  description: string;
+}
+
 export interface Module {
   id: number;
   title: string;
@@ -5,6 +12,7 @@ export interface Module {
   color: string;
   lessons: Lesson[];
   quiz: Quiz;
+  resources: Resource[];
 }
 
 export interface Lesson {
