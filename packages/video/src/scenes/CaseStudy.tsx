@@ -186,7 +186,7 @@ export const CaseStudy: React.FC = () => {
         {/* Stakeholder cards */}
         {STAKEHOLDERS.map((s, i) => {
           const cardSpring = spring({
-            frame: Math.max(0, frame - (345 + i * 55)),
+            frame: Math.max(0, frame - (330 + i * 45)),
             fps,
             config: { damping: 18, stiffness: 100, mass: 0.7 },
           });
@@ -254,7 +254,7 @@ export const CaseStudy: React.FC = () => {
         })}
 
         {/* Prompt */}
-        <FadeIn delay={625} durationFrames={40}>
+        <FadeIn delay={510} durationFrames={40}>
           <div
             style={{
               marginTop: 20,

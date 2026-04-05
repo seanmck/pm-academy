@@ -11,14 +11,14 @@ export const Onboarding: React.FC = () => {
 
   // Button pulse after typing finishes (~frame 300)
   const buttonScale = spring({
-    frame: Math.max(0, frame - 425),
+    frame: Math.max(0, frame - 370),
     fps,
     config: { damping: 12, stiffness: 200, mass: 0.5 },
   });
   const buttonScaleValue = interpolate(buttonScale, [0, 1], [1, 1.05]);
 
   // "Personalizing..." text fades in after button click
-  const personalizingOpacity = interpolate(frame, [485, 525], [0, 1], {
+  const personalizingOpacity = interpolate(frame, [420, 460], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

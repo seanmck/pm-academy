@@ -22,7 +22,7 @@ export const Dashboard: React.FC = () => {
   const personalizingCount = Math.min(
     15,
     Math.floor(
-      interpolate(frame, [265, 625], [0, 15], {
+      interpolate(frame, [220, 520], [0, 15], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       })
@@ -171,7 +171,7 @@ export const Dashboard: React.FC = () => {
         {/* Module list */}
         {COURSE_DATA.map((mod, i) => {
           const slideIn = spring({
-            frame: Math.max(0, frame - (285 + i * 70)),
+            frame: Math.max(0, frame - (250 + i * 55)),
             fps,
             config: { damping: 20, stiffness: 120, mass: 0.8 },
           });

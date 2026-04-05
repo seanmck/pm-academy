@@ -68,7 +68,7 @@ export const SplashPage: React.FC = () => {
 
         {/* Module entries */}
         {COURSE_DATA.map((mod, i) => (
-          <FadeIn key={mod.id} delay={200 + i * 55} durationFrames={40}>
+          <FadeIn key={mod.id} delay={180 + i * 40} durationFrames={35}>
             <div
               style={{
                 display: "flex",

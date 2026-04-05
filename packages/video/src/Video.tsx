@@ -3,7 +3,6 @@ import { Composition, Audio, staticFile, interpolate } from "remotion";
 import { TransitionSeries, linearTiming, springTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
-import { wipe } from "@remotion/transitions/wipe";
 import { FPS, TOTAL_DURATION, SCENE_DURATIONS } from "./theme";
 import { TitleCard } from "./scenes/TitleCard";
 import { SplashPage } from "./scenes/SplashPage";
@@ -44,15 +43,15 @@ const Video: React.FC = () => {
           <SplashPage />
         </TransitionSeries.Sequence>
 
-        {/* Clean cut into Onboarding (no transition) */}
+        {/* Clean cut into Onboarding */}
         <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.onboarding}>
           <Onboarding />
         </TransitionSeries.Sequence>
 
-        {/* Wipe into Dashboard (zooming into the app) */}
+        {/* Cross-dissolve into Dashboard */}
         <TransitionSeries.Transition
-          presentation={wipe({ direction: "from-right" })}
-          timing={linearTiming({ durationInFrames: 20 })}
+          presentation={fade()}
+          timing={linearTiming({ durationInFrames: 25 })}
         />
         <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.dashboard}>
           <Dashboard />
@@ -63,10 +62,10 @@ const Video: React.FC = () => {
           <LessonDeepDive />
         </TransitionSeries.Sequence>
 
-        {/* Wipe into Case Study — signals something different */}
+        {/* Cross-dissolve into Case Study */}
         <TransitionSeries.Transition
-          presentation={wipe({ direction: "from-left" })}
-          timing={linearTiming({ durationInFrames: 20 })}
+          presentation={fade()}
+          timing={linearTiming({ durationInFrames: 25 })}
         />
         <TransitionSeries.Sequence durationInFrames={SCENE_DURATIONS.caseStudy}>
           <CaseStudy />
@@ -86,7 +85,7 @@ const Video: React.FC = () => {
           <AiCoach />
         </TransitionSeries.Sequence>
 
-        {/* Cross-dissolve into Closing — bookends the opening */}
+        {/* Cross-dissolve into Closing */}
         <TransitionSeries.Transition
           presentation={fade()}
           timing={linearTiming({ durationInFrames: 45 })}
