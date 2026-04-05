@@ -349,8 +349,8 @@ function MainApp() {
     (context?: { topic?: string; exercise?: string }) => {
       setCoachContext(
         context
-          ? { ...context, domain: profile?.domain }
-          : { domain: profile?.domain }
+          ? { ...context, domain: profile?.domain ?? undefined }
+          : { domain: profile?.domain ?? undefined }
       );
       setCoachOpen(true);
     },
