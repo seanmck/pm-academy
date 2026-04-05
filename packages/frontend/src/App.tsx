@@ -252,7 +252,7 @@ function LoginPage() {
 
 function MainApp() {
   const [view, setView] = useState<ViewState>("dashboard");
-  const [profile, setProfile] = useState<{ domain: string } | null>(null);
+  const [profile, setProfile] = useState<{ domain: string | null } | null>(null);
   const [progress, setProgress] = useState<
     Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>
   >({});
@@ -270,7 +270,7 @@ function MainApp() {
       try {
         const p = await getProfile();
         setProfile(p);
-        if (!p.domain && p.domain !== "") {
+        if (p.domain === null || p.domain === undefined) {
           setView("onboarding");
         } else {
           setView("dashboard");
@@ -303,27 +303,22 @@ function MainApp() {
     init();
   }, []);
 
-  const handleOnboardingComplete = useCallback(async () => {
-    try {
-      const p = await getProfile();
-      setProfile(p);
-      // Trigger personalization in background if domain is set
-      if (p.domain) {
-        COURSE_DATA.forEach((mod) => {
-          mod.lessons.forEach((lesson) => {
-            personalizeLesson(lesson.id)
-              .then((res) => {
-                setPersonalizedContent((prev) => [
-                  ...prev.filter((c) => c.lessonId !== lesson.id),
-                  { lessonId: lesson.id, content: res.content, exercise: res.exercise },
-                ]);
-              })
-              .catch(() => {});
-          });
+  const handleOnboardingComplete = useCallback((domain: string) => {
+    setProfile({ domain: domain || null });
+    // Trigger personalization in background if domain is set
+    if (domain) {
+      COURSE_DATA.forEach((mod) => {
+        mod.lessons.forEach((lesson) => {
+          personalizeLesson(lesson.id)
+            .then((res) => {
+              setPersonalizedContent((prev) => [
+                ...prev.filter((c) => c.lessonId !== lesson.id),
+                { lessonId: lesson.id, content: res.content, exercise: res.exercise },
+              ]);
+            })
+            .catch(() => {});
         });
-      }
-    } catch {
-      // ignore
+      });
     }
     setView("dashboard");
   }, []);

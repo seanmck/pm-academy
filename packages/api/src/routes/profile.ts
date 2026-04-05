@@ -11,7 +11,7 @@ router.get("/profile", async (req: Request, res: Response) => {
       [req.userId],
     );
     if (result.rows.length === 0) {
-      res.json({ domain: "" });
+      res.json({ domain: null });
       return;
     }
     res.json({ domain: result.rows[0].domain });
