@@ -4,6 +4,9 @@ import type {
   PersonalizedContent,
   PersonalizeResponse,
   CoachMessage,
+  CaseStudyProgress,
+  SimulationMessage,
+  SimulationResponse,
 } from "@pm-academy/shared";
 
 async function getToken(): Promise<string> {
@@ -92,5 +95,30 @@ export function sendCoachMessage(
   return apiFetch("/coach", {
     method: "POST",
     body: JSON.stringify({ messages, topic, exercise }),
+  });
+}
+
+export function getCaseStudyProgress(): Promise<CaseStudyProgress[]> {
+  return apiFetch("/case-studies/progress");
+}
+
+export function saveCaseStudyProgress(
+  scenarioId: string,
+  tierId: string,
+  competencies: string[]
+): Promise<CaseStudyProgress> {
+  return apiFetch(`/case-studies/progress/${scenarioId}`, {
+    method: "PUT",
+    body: JSON.stringify({ tierId, competencies }),
+  });
+}
+
+export function sendSimulationMessage(
+  scenarioId: string,
+  messages: SimulationMessage[]
+): Promise<SimulationResponse> {
+  return apiFetch("/case-studies/simulate", {
+    method: "POST",
+    body: JSON.stringify({ scenarioId, messages }),
   });
 }

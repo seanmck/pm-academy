@@ -6,6 +6,7 @@ import profileRouter from "./routes/profile.js";
 import progressRouter from "./routes/progress.js";
 import personalizeRouter from "./routes/personalize.js";
 import coachRouter from "./routes/coach.js";
+import caseStudyRouter from "./routes/caseStudy.js";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -26,6 +27,7 @@ app.use("/api", profileRouter);
 app.use("/api", progressRouter);
 app.use("/api", personalizeRouter);
 app.use("/api", coachRouter);
+app.use("/api", caseStudyRouter);
 
 async function start() {
   try {

@@ -1,6 +1,6 @@
 import React from "react";
-import { COURSE_DATA } from "@pm-academy/shared";
-import type { PersonalizedContent } from "@pm-academy/shared";
+import { COURSE_DATA, CASE_STUDY_TIERS } from "@pm-academy/shared";
+import type { PersonalizedContent, CaseStudyProgress, CaseStudyTierId } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "../theme";
 
 type ViewState =
@@ -8,24 +8,34 @@ type ViewState =
   | "dashboard"
   | { module: number }
   | { lesson: string }
-  | { quiz: number };
+  | { quiz: number }
+  | { caseStudy: CaseStudyTierId }
+  | { simulation: string };
 
 interface DashboardProps {
   profile: { domain: string | null } | null;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
   personalizedContent: PersonalizedContent[];
   personalizingCount: number;
+  caseStudyProgress: CaseStudyProgress[];
   onNavigate: (view: ViewState) => void;
   onChangeDomain: () => void;
 }
 
 const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];
 
+const TIER_COLORS: Record<string, string> = {
+  foundations: "#C4816E",
+  intermediate: "#8DAF96",
+  advanced: "#8295AD",
+};
+
 export default function Dashboard({
   profile,
   progress,
   personalizedContent,
   personalizingCount,
+  caseStudyProgress,
   onNavigate,
   onChangeDomain,
 }: DashboardProps) {
@@ -204,7 +214,7 @@ export default function Dashboard({
           </div>
         </div>
 
-        {/* Module list */}
+        {/* Module list with case study cards */}
         {COURSE_DATA.map((mod, i) => {
           const moduleLessons = mod.lessons;
           const completedInModule = moduleLessons.filter(
@@ -221,6 +231,12 @@ export default function Dashboard({
             quizProgress?.quizScore != null
               ? ` · exam ${quizProgress.quizScore}/${quizProgress.quizTotal}`
               : "";
+
+          // Check if a case study should appear after this module
+          const caseStudyAfter = CASE_STUDY_TIERS.find(
+            (tier) =>
+              tier.prerequisiteModules[tier.prerequisiteModules.length - 1] === mod.id
+          );
 
           return (
             <div key={mod.id}>
@@ -314,6 +330,164 @@ export default function Dashboard({
                   {statusText}{examText}
                 </div>
               </div>
+
+              {/* Case study card after this module */}
+              {caseStudyAfter && (() => {
+                const tier = caseStudyAfter;
+                const tierColor = TIER_COLORS[tier.id] || T.accentDark;
+
+                // Check unlock: all lessons in prerequisite modules must be complete
+                const prereqLessons = COURSE_DATA
+                  .filter((m) => tier.prerequisiteModules.includes(m.id))
+                  .flatMap((m) => m.lessons);
+                const prereqCompleted = prereqLessons.filter(
+                  (l) => progress[l.id]?.completed
+                ).length;
+                const isUnlocked = prereqCompleted === prereqLessons.length;
+
+                // Check completion
+                const tierCompletions = caseStudyProgress.filter(
+                  (p) => p.tierId === tier.id && p.completed
+                );
+                const isCompleted = tierCompletions.length > 0;
+
+                // Collect demonstrated competencies
+                const allCompetencies = tierCompletions.flatMap(
+                  (p) => p.competenciesDemonstrated
+                );
+                const uniqueCompetencies = [...new Set(allCompetencies)];
+
+                return (
+                  <div style={{ padding: "12px 0" }}>
+                    <div
+                      style={{
+                        height: 0.5,
+                        background: T.paperRule,
+                        marginBottom: 12,
+                      }}
+                    />
+                    <div
+                      onClick={isUnlocked ? () => onNavigate({ caseStudy: tier.id }) : undefined}
+                      style={{
+                        background: isUnlocked ? `${tierColor}08` : T.paperAlt,
+                        border: `1px solid ${isUnlocked ? `${tierColor}30` : T.paperRule}`,
+                        borderRadius: 10,
+                        padding: "16px 20px",
+                        cursor: isUnlocked ? "pointer" : "default",
+                        opacity: isUnlocked ? 1 : 0.6,
+                        transition: "background 150ms ease, border-color 150ms ease",
+                      }}
+                      onMouseEnter={(e) => {
+                        if (isUnlocked) {
+                          e.currentTarget.style.background = `${tierColor}14`;
+                          e.currentTarget.style.borderColor = `${tierColor}50`;
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        if (isUnlocked) {
+                          e.currentTarget.style.background = `${tierColor}08`;
+                          e.currentTarget.style.borderColor = `${tierColor}30`;
+                        }
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}
+                      >
+                        <div>
+                          <div
+                            style={{
+                              fontFamily: T.fontSans,
+                              fontSize: 10,
+                              letterSpacing: 1.5,
+                              color: isUnlocked ? tierColor : T.inkMuted,
+                              textTransform: "uppercase" as const,
+                              marginBottom: 4,
+                            }}
+                          >
+                            CASE STUDY
+                          </div>
+                          <div
+                            style={{
+                              fontFamily: T.fontSerif,
+                              fontSize: 17,
+                              fontWeight: 500,
+                              color: isUnlocked ? T.ink : T.inkMuted,
+                            }}
+                          >
+                            {tier.title}
+                          </div>
+                        </div>
+                        <div
+                          style={{
+                            fontFamily: T.fontSerif,
+                            fontSize: 12,
+                            fontStyle: "italic",
+                            color: isCompleted
+                              ? T.success
+                              : isUnlocked
+                                ? tierColor
+                                : T.inkMuted,
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {isCompleted
+                            ? "completed"
+                            : isUnlocked
+                              ? "ready to begin"
+                              : `${prereqCompleted}/${prereqLessons.length} lessons complete`}
+                        </div>
+                      </div>
+
+                      {/* Show competencies for completed case studies */}
+                      {isCompleted && uniqueCompetencies.length > 0 && (
+                        <div
+                          style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: 4,
+                            marginTop: 10,
+                          }}
+                        >
+                          {uniqueCompetencies.map((comp) => (
+                            <span
+                              key={comp}
+                              style={{
+                                fontFamily: T.fontSans,
+                                fontSize: 9,
+                                color: T.success,
+                                background: T.successLight,
+                                borderRadius: 10,
+                                padding: "2px 8px",
+                              }}
+                            >
+                              {comp}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      {/* Lock indicator for locked state */}
+                      {!isUnlocked && (
+                        <div
+                          style={{
+                            fontFamily: T.fontSerif,
+                            fontSize: 12,
+                            fontStyle: "italic",
+                            color: T.inkMuted,
+                            marginTop: 6,
+                          }}
+                        >
+                          Unlocks after Modules {tier.prerequisiteModules.join(", ")}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           );
         })}

@@ -40,5 +40,16 @@ export async function initDb(): Promise<void> {
       created_at TIMESTAMPTZ DEFAULT NOW(),
       PRIMARY KEY (user_id, lesson_id)
     );
+
+    CREATE TABLE IF NOT EXISTS case_study_progress (
+      user_id UUID REFERENCES users(id),
+      scenario_id VARCHAR(50) NOT NULL,
+      tier_id VARCHAR(20) NOT NULL,
+      completed BOOLEAN DEFAULT FALSE,
+      competencies_demonstrated TEXT[] DEFAULT '{}',
+      completed_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      PRIMARY KEY (user_id, scenario_id)
+    );
   `);
 }

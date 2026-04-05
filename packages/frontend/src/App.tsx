@@ -12,9 +12,10 @@ import {
   getPersonalized,
   updateProgress,
   personalizeLesson,
+  getCaseStudyProgress,
 } from "./services/api";
-import type { PersonalizedContent, ProgressEntry } from "@pm-academy/shared";
-import { COURSE_DATA } from "@pm-academy/shared";
+import type { PersonalizedContent, ProgressEntry, CaseStudyProgress, CaseStudyTierId } from "@pm-academy/shared";
+import { COURSE_DATA, CASE_STUDY_TIERS } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "./theme";
 import Onboarding from "./components/Onboarding";
 import Dashboard from "./components/Dashboard";
@@ -22,13 +23,17 @@ import ModuleView from "./components/ModuleView";
 import LessonView from "./components/LessonView";
 import QuizView from "./components/QuizView";
 import CoachPanel from "./components/CoachPanel";
+import ScenarioPicker from "./components/ScenarioPicker";
+import SimulationView from "./components/SimulationView";
 
 type ViewState =
   | "onboarding"
   | "dashboard"
   | { module: number }
   | { lesson: string }
-  | { quiz: number };
+  | { quiz: number }
+  | { caseStudy: CaseStudyTierId }
+  | { simulation: string };
 
 function LoginPage() {
   const { instance } = useMsal();
@@ -259,6 +264,7 @@ function MainApp() {
   const [personalizedContent, setPersonalizedContent] = useState<
     PersonalizedContent[]
   >([]);
+  const [caseStudyProgress, setCaseStudyProgress] = useState<CaseStudyProgress[]>([]);
   const [coachOpen, setCoachOpen] = useState(false);
   const [coachContext, setCoachContext] = useState<
     { topic?: string; exercise?: string; domain?: string } | undefined
@@ -296,6 +302,13 @@ function MainApp() {
         setPersonalizedContent(pc);
       } catch {
         // No personalized content yet
+      }
+
+      try {
+        const csp = await getCaseStudyProgress();
+        setCaseStudyProgress(csp);
+      } catch {
+        // No case study progress yet
       }
 
       setLoading(false);
@@ -392,6 +405,7 @@ function MainApp() {
         progress={progress}
         personalizedContent={personalizedContent}
         personalizingCount={personalizingCount}
+        caseStudyProgress={caseStudyProgress}
         onNavigate={setView}
         onChangeDomain={handleChangeDomain}
       />
@@ -426,12 +440,54 @@ function MainApp() {
         onNavigate={setView}
       />
     );
+  } else if (typeof view === "object" && "caseStudy" in view) {
+    const tier = CASE_STUDY_TIERS.find((t) => t.id === view.caseStudy);
+    if (tier) {
+      content = (
+        <ScenarioPicker
+          tier={tier}
+          caseStudyProgress={caseStudyProgress}
+          onSelectScenario={(scenarioId) =>
+            setView({ simulation: scenarioId })
+          }
+          onBack={() => setView("dashboard")}
+        />
+      );
+    }
+  } else if (typeof view === "object" && "simulation" in view) {
+    let scenario = null;
+    for (const tier of CASE_STUDY_TIERS) {
+      scenario = tier.scenarios.find((s) => s.id === view.simulation) ?? null;
+      if (scenario) break;
+    }
+    if (scenario) {
+      content = (
+        <SimulationView
+          scenario={scenario}
+          onComplete={(competencies) => {
+            setCaseStudyProgress((prev) => [
+              ...prev.filter((p) => p.scenarioId !== scenario.id),
+              {
+                scenarioId: scenario.id,
+                tierId: scenario.tierId,
+                completed: true,
+                competenciesDemonstrated: competencies,
+              },
+            ]);
+          }}
+          onBack={() => setView({ caseStudy: scenario.tierId })}
+        />
+      );
+    }
   }
+
+  const inSimulation =
+    typeof view === "object" && "simulation" in view;
 
   return (
     <>
       {content}
-      {!coachOpen && (
+      {!inSimulation && !coachOpen && (
         <div
           onClick={() => handleOpenCoach()}
           style={{
@@ -456,12 +512,14 @@ function MainApp() {
           tutor
         </div>
       )}
-      <CoachPanel
-        isOpen={coachOpen}
-        onClose={() => setCoachOpen(false)}
-        context={coachContext}
-        profile={profile}
-      />
+      {!inSimulation && (
+        <CoachPanel
+          isOpen={coachOpen}
+          onClose={() => setCoachOpen(false)}
+          context={coachContext}
+          profile={profile}
+        />
+      )}
     </>
   );
 }
