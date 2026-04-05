@@ -11,20 +11,20 @@ export const Onboarding: React.FC = () => {
 
   // Button pulse after typing finishes (~frame 300)
   const buttonScale = spring({
-    frame: Math.max(0, frame - 340),
+    frame: Math.max(0, frame - 280),
     fps,
     config: { damping: 12, stiffness: 200, mass: 0.5 },
   });
   const buttonScaleValue = interpolate(buttonScale, [0, 1], [1, 1.05]);
 
   // "Personalizing..." text fades in after button click
-  const personalizingOpacity = interpolate(frame, [400, 440], [0, 1], {
+  const personalizingOpacity = interpolate(frame, [340, 380], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Fade out
-  const exitOpacity = interpolate(frame, [900, 960], [1, 0], {
+  const exitOpacity = interpolate(frame, [480, 540], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -39,7 +39,7 @@ export const Onboarding: React.FC = () => {
     >
       <SceneIntro label="Personalization" tagline="Tell us your world. We'll tailor every lesson." />
       <div style={{ maxWidth: 480, width: "100%", textAlign: "center", opacity: exitOpacity }}>
-        <FadeIn delay={100} durationFrames={30}>
+        <FadeIn delay={10} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSans,
@@ -54,7 +54,7 @@ export const Onboarding: React.FC = () => {
           </div>
         </FadeIn>
 
-        <FadeIn delay={120} durationFrames={40}>
+        <FadeIn delay={30} durationFrames={40}>
           <h1
             style={{
               fontFamily: T.fontSerif,
@@ -68,7 +68,7 @@ export const Onboarding: React.FC = () => {
           </h1>
         </FadeIn>
 
-        <FadeIn delay={150} durationFrames={40}>
+        <FadeIn delay={60} durationFrames={40}>
           <p
             style={{
               fontFamily: T.fontSerif,
@@ -83,7 +83,7 @@ export const Onboarding: React.FC = () => {
         </FadeIn>
 
         {/* Textarea with typewriter */}
-        <FadeIn delay={190} durationFrames={30}>
+        <FadeIn delay={90} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSans,
@@ -112,7 +112,7 @@ export const Onboarding: React.FC = () => {
           >
             <TypeWriter
               text="PM on Azure Kubernetes Service — I own the AKS developer experience"
-              startFrame={230}
+              startFrame={130}
               msPerChar={40}
               style={{
                 fontFamily: T.fontSerif,
@@ -124,7 +124,7 @@ export const Onboarding: React.FC = () => {
         </FadeIn>
 
         {/* Submit button */}
-        <FadeIn delay={210} durationFrames={30}>
+        <FadeIn delay={110} durationFrames={30}>
           <div
             style={{
               fontFamily: T.fontSerif,
