@@ -25,7 +25,6 @@ export const SplashPage: React.FC = () => {
         backgroundColor: T.paperAlt,
         justifyContent: "center",
         alignItems: "center",
-        opacity: exitOpacity,
       }}
     >
       <div
@@ -34,6 +33,7 @@ export const SplashPage: React.FC = () => {
           width: "100%",
           position: "relative",
           paddingLeft: 80,
+          opacity: exitOpacity,
         }}
       >
         {/* Margin line */}

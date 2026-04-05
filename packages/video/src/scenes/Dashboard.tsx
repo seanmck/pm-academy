@@ -40,7 +40,6 @@ export const Dashboard: React.FC = () => {
         backgroundColor: T.paperAlt,
         justifyContent: "center",
         alignItems: "center",
-        opacity: exitOpacity,
       }}
     >
       <div
@@ -52,6 +51,7 @@ export const Dashboard: React.FC = () => {
           borderRadius: 12,
           padding: "48px 40px 48px 100px",
           position: "relative",
+          opacity: exitOpacity,
         }}
       >
         {/* Margin line */}

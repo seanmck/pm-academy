@@ -83,9 +83,9 @@ export const AiCoach: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: T.paperAlt,
-        opacity: exitOpacity,
       }}
     >
+      <div style={{ opacity: exitOpacity, position: "absolute", inset: 0 }}>
       {/* Background context: blurred lesson hint */}
       <div
         style={{
@@ -264,6 +264,7 @@ export const AiCoach: React.FC = () => {
             →
           </div>
         </div>
+      </div>
       </div>
     </AbsoluteFill>
   );
