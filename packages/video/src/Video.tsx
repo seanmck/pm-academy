@@ -13,6 +13,17 @@ import { Closing } from "./scenes/Closing";
 const Video: React.FC = () => {
   return (
     <>
+      <Audio
+        src={staticFile("music.mp3")}
+        volume={(f) =>
+          interpolate(
+            f,
+            [0, 60, TOTAL_DURATION - 120, TOTAL_DURATION],
+            [0, 0.6, 0.6, 0],
+            { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+          )
+        }
+      />
       <Series>
         <Series.Sequence durationInFrames={SCENE_DURATIONS.titleCard}>
           <TitleCard />
