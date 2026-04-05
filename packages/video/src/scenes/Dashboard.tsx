@@ -120,7 +120,7 @@ export const Dashboard: React.FC = () => {
               TAILORED FOR
             </div>
             <div style={{ fontFamily: T.fontSerif, fontSize: 16, color: T.inkLight }}>
-              B2B SaaS for healthcare — EHR integrations
+              Azure cloud-native — containerized microservices on AKS
             </div>
           </div>
         </FadeIn>

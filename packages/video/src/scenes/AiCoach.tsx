@@ -10,10 +10,10 @@ import { T } from "../theme";
 import { FadeIn } from "../components/FadeIn";
 
 const COACH_RESPONSE =
-  "Great question! In healthcare SaaS, the PM Venn diagram plays out in specific ways:\n\n" +
-  "• Business: EHR integration contracts, compliance requirements, reimbursement models\n" +
-  "• Technology: HL7/FHIR interoperability, HIPAA-compliant architecture\n" +
-  "• UX: Clinician workflow efficiency, reducing clicks during patient encounters";
+  "Great question! In Azure cloud-native, the PM Venn diagram plays out in specific ways:\n\n" +
+  "• Business: Consumption-based pricing, enterprise SLAs, migration ROI for stakeholders\n" +
+  "• Technology: AKS orchestration, Azure Service Bus eventing, IaC with Bicep/Terraform\n" +
+  "• UX: Developer inner-loop experience, portal dashboards, CLI ergonomics";
 
 export const AiCoach: React.FC = () => {
   const frame = useCurrentFrame();
@@ -203,7 +203,7 @@ export const AiCoach: React.FC = () => {
                 fontFamily: T.fontSerif,
               }}
             >
-              How does the PM Venn diagram apply to healthcare SaaS specifically?
+              How does the PM Venn diagram apply to Azure cloud-native specifically?
             </div>
           </div>
 

@@ -110,7 +110,7 @@ export const Onboarding: React.FC = () => {
             }}
           >
             <TypeWriter
-              text="B2B SaaS for healthcare — we build EHR integrations for mid-size clinics"
+              text="Azure cloud-native — we build containerized microservices on AKS for enterprise clients"
               startFrame={140}
               msPerChar={40}
               style={{
