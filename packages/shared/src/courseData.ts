@@ -74,6 +74,36 @@ export const COURSE_DATA: Module[] = [
         },
       ],
     },
+    resources: [
+      {
+        type: "book",
+        title: "Inspired: How to Create Tech Products Customers Love",
+        author: "Marty Cagan",
+        description:
+          "The definitive guide to modern product management — covers the role, team structure, and how the best product companies work.",
+      },
+      {
+        type: "book",
+        title: "Cracking the PM Interview",
+        author: "Gayle Laakmann McDowell & Jackie Bavaro",
+        description:
+          "Practical overview of PM roles across different company types, with frameworks for thinking about product problems.",
+      },
+      {
+        type: "article",
+        title: "Good Product Manager / Bad Product Manager",
+        author: "Ben Horowitz",
+        description:
+          "The classic essay that shaped how the industry thinks about what separates effective PMs from ineffective ones.",
+      },
+      {
+        type: "article",
+        title: "What Distinguishes the Top 1% of Product Managers",
+        author: "Ian McAllister (via Lenny's Newsletter)",
+        description:
+          "A widely-shared breakdown of the traits and habits that set exceptional PMs apart from the rest.",
+      },
+    ],
   },
   {
     id: 2,
@@ -141,6 +171,36 @@ export const COURSE_DATA: Module[] = [
         },
       ],
     },
+    resources: [
+      {
+        type: "book",
+        title: "Continuous Discovery Habits",
+        author: "Teresa Torres",
+        description:
+          "A practical system for making discovery a weekly habit — covers interview techniques, opportunity mapping, and assumption testing.",
+      },
+      {
+        type: "book",
+        title: "The Mom Test",
+        author: "Rob Fitzpatrick",
+        description:
+          "Short, actionable guide to asking questions that reveal real user needs instead of polite lies.",
+      },
+      {
+        type: "book",
+        title: "Just Enough Research",
+        author: "Erika Hall",
+        description:
+          "A concise primer on research methods — when to use surveys, interviews, usability tests, and analytics.",
+      },
+      {
+        type: "article",
+        title: "The Discovery Coach Newsletter",
+        author: "Teresa Torres (Product Talk)",
+        description:
+          "Weekly essays on discovery practices, with real-world examples of opportunity solution trees and experiment design.",
+      },
+    ],
   },
   {
     id: 3,
@@ -214,6 +274,36 @@ export const COURSE_DATA: Module[] = [
         },
       ],
     },
+    resources: [
+      {
+        type: "book",
+        title: "Essentialism: The Disciplined Pursuit of Less",
+        author: "Greg McKeown",
+        description:
+          "A mindset book about ruthless prioritization — why doing less (but better) produces greater results.",
+      },
+      {
+        type: "book",
+        title: "Intercom on Product Management",
+        author: "Intercom (Des Traynor et al.)",
+        description:
+          "Concise, opinionated essays on saying no, scoping features, and using frameworks to make trade-offs explicit.",
+      },
+      {
+        type: "article",
+        title: "RICE: Simple Prioritization for Product Managers",
+        author: "Sean McBride (Intercom)",
+        description:
+          "The original essay introducing the RICE scoring framework — with worked examples and common pitfalls.",
+      },
+      {
+        type: "article",
+        title: "The Art of Saying No",
+        author: "Lenny Rachitsky (Lenny's Newsletter)",
+        description:
+          "How top PMs decline requests without burning bridges, including scripts and frameworks for stakeholder conversations.",
+      },
+    ],
   },
   {
     id: 4,
@@ -286,6 +376,36 @@ export const COURSE_DATA: Module[] = [
         },
       ],
     },
+    resources: [
+      {
+        type: "book",
+        title: "Measure What Matters",
+        author: "John Doerr",
+        description:
+          "The foundational book on OKRs — includes case studies from Google, Intel, and the Gates Foundation on goal-setting that drives results.",
+      },
+      {
+        type: "book",
+        title: "Lean Analytics",
+        author: "Alistair Croll & Benjamin Yoskovitz",
+        description:
+          "How to pick the right metric for your stage of growth, avoid vanity metrics, and build a data-informed culture.",
+      },
+      {
+        type: "book",
+        title: "Outcomes Over Output",
+        author: "Josh Seiden",
+        description:
+          "A short, focused read on shifting teams from feature factories to outcome-driven product development.",
+      },
+      {
+        type: "article",
+        title: "North Star Metric Playbook",
+        author: "Amplitude",
+        description:
+          "A comprehensive guide to identifying and using a North Star Metric, with examples from top product companies.",
+      },
+    ],
   },
   {
     id: 5,
@@ -360,5 +480,35 @@ export const COURSE_DATA: Module[] = [
         },
       ],
     },
+    resources: [
+      {
+        type: "book",
+        title: "Good Strategy Bad Strategy",
+        author: "Richard Rumelt",
+        description:
+          "The essential book on what strategy actually is — and why most 'strategies' are just wish lists. Builds the diagnosis → guiding policy → coherent action framework.",
+      },
+      {
+        type: "book",
+        title: "Playing to Win: How Strategy Really Works",
+        author: "A.G. Lafley & Roger Martin",
+        description:
+          "Introduces the five strategic choices framework (winning aspiration, where to play, how to win) used in the lesson.",
+      },
+      {
+        type: "book",
+        title: "Escaping the Build Trap",
+        author: "Melissa Perri",
+        description:
+          "How to move from roadmaps full of features to outcome-driven strategy and roadmapping that connects to business results.",
+      },
+      {
+        type: "article",
+        title: "How to Build Your Product Roadmap",
+        author: "Lenny Rachitsky (Lenny's Newsletter)",
+        description:
+          "A practical guide to Now/Next/Later roadmaps with real examples, templates, and advice on stakeholder buy-in.",
+      },
+    ],
   },
 ];

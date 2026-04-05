@@ -2,6 +2,7 @@ export { COURSE_DATA } from "./courseData.js";
 export { VIDEOS } from "./videos.js";
 export { CASE_STUDY_TIERS } from "./caseStudies.js";
 export type {
+  Resource,
   Module,
   Lesson,
   Quiz,
