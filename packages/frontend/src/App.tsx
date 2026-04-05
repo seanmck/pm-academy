@@ -89,19 +89,29 @@ function LoginPage() {
         <button
           onClick={() => instance.loginRedirect(loginRequest)}
           style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: 14,
-            fontWeight: 500,
-            color: "#FFFEF9",
-            background: "#8B6F5E",
-            border: "none",
-            borderRadius: 6,
-            padding: "12px 28px",
+            display: "inline-flex",
+            alignItems: "center",
+            fontFamily: "'Segoe UI', sans-serif",
+            fontSize: 15,
+            fontWeight: 600,
+            color: "#5E5E5E",
+            background: "#FFFFFF",
+            border: "1px solid #8C8C8C",
+            borderRadius: 0,
+            padding: "0 12px",
+            height: 41,
             cursor: "pointer",
-            letterSpacing: 0.3,
+            letterSpacing: 0,
           }}
         >
-          Sign in with Microsoft →
+          {/* Microsoft 4-color logo */}
+          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" style={{ marginRight: 12 }}>
+            <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+            <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+            <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+            <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+          </svg>
+          Sign in with Microsoft
         </button>
       </div>
 
