@@ -3,7 +3,7 @@ import { updateProfile } from "../services/api";
 import { T } from "../theme";
 
 interface OnboardingProps {
-  onComplete: () => void;
+  onComplete: (domain: string) => void;
 }
 
 export default function Onboarding({ onComplete }: OnboardingProps) {
@@ -16,7 +16,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
     setError("");
     try {
       await updateProfile(domain);
-      onComplete();
+      onComplete(domain);
     } catch (e) {
       console.error("Failed to save profile", e);
       setError("Something went wrong. Please try again.");
@@ -24,15 +24,10 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
     }
   };
 
-  const handleSkip = async () => {
-    setLoading(true);
-    setError("");
-    try {
-      await updateProfile("");
-    } catch (e) {
-      console.error("Failed to save profile", e);
-    }
-    onComplete();
+  const handleSkip = () => {
+    // Navigate immediately — profile save happens in the background
+    updateProfile("").catch(() => {});
+    onComplete("");
   };
 
   return (
