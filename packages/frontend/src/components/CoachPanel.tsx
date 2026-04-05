@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { sendCoachMessage } from "../services/api";
 import type { CoachMessage } from "@pm-academy/shared";
+import { T } from "../theme";
 
 interface CoachPanelProps {
   isOpen: boolean;
@@ -107,13 +108,14 @@ export default function CoachPanel({
         right: 0,
         width: 420,
         height: 520,
-        background: "#1a1a2e",
+        background: T.paper,
+        border: `0.5px solid ${T.paperRule}`,
         borderTopLeftRadius: 16,
-        boxShadow: "-4px -4px 30px rgba(0,0,0,0.5)",
+        boxShadow: "-4px -4px 20px rgba(0,0,0,0.08)",
         display: "flex",
         flexDirection: "column",
         zIndex: 1000,
-        fontFamily: "'DM Sans', sans-serif",
+        fontFamily: T.fontSerif,
       }}
     >
       {/* Header */}
@@ -123,24 +125,22 @@ export default function CoachPanel({
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
+          borderBottom: `0.5px solid ${T.paperRule}`,
         }}
       >
         <span
           style={{
-            fontFamily: "'Playfair Display', serif",
-            fontWeight: 600,
-            color: "#6A85B6",
-            letterSpacing: 2,
-            fontSize: 14,
+            fontFamily: T.fontSerif,
+            fontSize: 15,
+            color: T.accent,
           }}
         >
-          ◈ PM COACH
+          Tutor
         </span>
         <span
           onClick={onClose}
           style={{
-            color: "#888",
+            color: T.inkMuted,
             cursor: "pointer",
             fontSize: 22,
             lineHeight: 1,
@@ -159,53 +159,70 @@ export default function CoachPanel({
           padding: "16px 16px 8px",
         }}
       >
-        {messages.map((msg, i) => (
-          <div
-            key={i}
-            style={{
-              display: "flex",
-              justifyContent:
-                msg.role === "user" ? "flex-end" : "flex-start",
-              marginBottom: 12,
-            }}
-          >
+        {messages.map((msg, i) =>
+          msg.role === "assistant" ? (
+            <div key={i}>
+              {i > 0 && (
+                <div
+                  style={{
+                    height: 0.5,
+                    background: T.paperRule,
+                    marginBottom: 12,
+                  }}
+                />
+              )}
+              <div
+                style={{
+                  color: T.inkLight,
+                  fontSize: 14,
+                  lineHeight: 1.6,
+                  fontFamily: T.fontSerif,
+                  whiteSpace: "pre-wrap",
+                  marginBottom: 12,
+                }}
+              >
+                {msg.content}
+              </div>
+            </div>
+          ) : (
             <div
+              key={i}
               style={{
-                background:
-                  msg.role === "user" ? "#E07A5F" : "#252540",
-                color: "#eee",
-                padding: "10px 14px",
-                borderRadius: 10,
-                maxWidth: "80%",
-                fontSize: 14,
-                lineHeight: 1.5,
-                whiteSpace: "pre-wrap",
+                display: "flex",
+                justifyContent: "flex-end",
+                marginBottom: 12,
               }}
             >
-              {msg.content}
+              <div
+                style={{
+                  background: T.paperAlt,
+                  border: `0.5px solid ${T.paperRule}`,
+                  borderRadius: 8,
+                  color: T.ink,
+                  padding: "10px 14px",
+                  maxWidth: "80%",
+                  fontSize: 14,
+                  lineHeight: 1.6,
+                  fontFamily: T.fontSerif,
+                  whiteSpace: "pre-wrap",
+                }}
+              >
+                {msg.content}
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        )}
         {loading && (
           <div
             style={{
-              display: "flex",
-              justifyContent: "flex-start",
+              color: T.inkMuted,
+              fontSize: 14,
+              fontFamily: T.fontSerif,
+              fontStyle: "italic",
               marginBottom: 12,
             }}
           >
-            <div
-              style={{
-                background: "#252540",
-                color: "#888",
-                padding: "10px 14px",
-                borderRadius: 10,
-                fontSize: 14,
-                fontStyle: "italic",
-              }}
-            >
-              Thinking...
-            </div>
+            thinking...
           </div>
         )}
       </div>
@@ -214,7 +231,7 @@ export default function CoachPanel({
       <div
         style={{
           padding: "12px 16px",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
+          borderTop: `0.5px solid ${T.paperRule}`,
           display: "flex",
           gap: 8,
         }}
@@ -228,16 +245,16 @@ export default function CoachPanel({
               handleSend();
             }
           }}
-          placeholder="Ask a question..."
+          placeholder="Write to your tutor..."
           style={{
             flex: 1,
-            background: "#13132a",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: T.paper,
+            border: `0.5px solid ${T.paperRule}`,
             borderRadius: 8,
             padding: "10px 14px",
-            color: "#eee",
+            color: T.ink,
             fontSize: 14,
-            fontFamily: "'DM Sans', sans-serif",
+            fontFamily: T.fontSerif,
             outline: "none",
           }}
         />
@@ -245,19 +262,18 @@ export default function CoachPanel({
           onClick={handleSend}
           disabled={loading || !input.trim()}
           style={{
-            background: "#6A85B6",
-            color: "white",
+            background: "transparent",
+            color: loading || !input.trim() ? T.inkMuted : T.accentDark,
             border: "none",
             borderRadius: 8,
-            padding: "10px 16px",
+            padding: "10px 12px",
             cursor: loading || !input.trim() ? "default" : "pointer",
             opacity: loading || !input.trim() ? 0.5 : 1,
-            fontWeight: 600,
-            fontSize: 14,
-            fontFamily: "'DM Sans', sans-serif",
+            fontSize: 18,
+            fontFamily: T.fontSerif,
           }}
         >
-          Send
+          →
         </button>
       </div>
     </div>

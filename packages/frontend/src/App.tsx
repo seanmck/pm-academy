@@ -436,6 +436,31 @@ function MainApp() {
   return (
     <>
       {content}
+      {!coachOpen && (
+        <div
+          onClick={() => handleOpenCoach()}
+          style={{
+            position: "fixed",
+            bottom: 24,
+            right: 24,
+            fontFamily: T.fontSerif,
+            fontStyle: "italic",
+            fontSize: 13,
+            color: T.accentDark,
+            background: T.paper,
+            border: `0.5px solid ${T.paperRule}`,
+            borderRadius: 20,
+            padding: "8px 16px",
+            cursor: "pointer",
+            zIndex: 999,
+            transition: "background 150ms ease",
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.background = T.paperAlt; }}
+          onMouseLeave={(e) => { e.currentTarget.style.background = T.paper; }}
+        >
+          tutor
+        </div>
+      )}
       <CoachPanel
         isOpen={coachOpen}
         onClose={() => setCoachOpen(false)}
