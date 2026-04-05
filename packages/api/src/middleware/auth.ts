@@ -38,7 +38,7 @@ function createEntraAuthMiddleware() {
   const clientId = process.env.AZURE_CLIENT_ID!;
 
   const jwksClient = jwksRsa({
-    jwksUri: "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+    jwksUri: "https://login.microsoftonline.com/consumers/discovery/v2.0/keys",
     cache: true,
     rateLimit: true,
   });
@@ -86,12 +86,9 @@ function createEntraAuthMiddleware() {
         );
       });
 
-      // Validate issuer: accept any Entra tenant or consumer accounts
+      // Validate issuer: consumer accounts only
       const issuer = decoded.iss as string;
-      const tid = decoded.tid as string | undefined;
-      const expectedIssuer = tid
-        ? `https://login.microsoftonline.com/${tid}/v2.0`
-        : "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0";
+      const expectedIssuer = "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0";
       if (issuer !== expectedIssuer) {
         res.status(401).json({ error: "Invalid token issuer" });
         return;
