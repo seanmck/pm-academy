@@ -51,6 +51,198 @@ export default function LessonView({
 
   const contentText = personalized?.content ?? lesson.content;
   const exerciseText = personalized?.exercise ?? lesson.exercise;
+  const accentColor = MODULE_COLORS[moduleId - 1];
+
+  // Inline parser: supports **bold** and an optional leading "Label:" auto-bold.
+  const renderInline = (text: string, autoBoldLabel = false): React.ReactNode => {
+    let working = text;
+    let leadLabel: string | null = null;
+    if (autoBoldLabel) {
+      const m = working.match(/^([^:.\n]{1,40}):\s+/);
+      if (m) {
+        leadLabel = m[1];
+        working = working.slice(m[0].length);
+      }
+    }
+    const parts = working.split(/(\*\*[^*]+\*\*)/g);
+    const rendered = parts.map((p, i) => {
+      if (p.startsWith("**") && p.endsWith("**")) {
+        return (
+          <strong key={i} style={{ color: T.ink, fontWeight: 600 }}>
+            {p.slice(2, -2)}
+          </strong>
+        );
+      }
+      return <React.Fragment key={i}>{p}</React.Fragment>;
+    });
+    if (leadLabel) {
+      return (
+        <>
+          <strong style={{ color: T.ink, fontWeight: 600 }}>{leadLabel}.</strong>{" "}
+          {rendered}
+        </>
+      );
+    }
+    return rendered;
+  };
+
+  const renderLessonContent = (text: string): React.ReactNode[] => {
+    const lines = text.split("\n");
+    const blocks: React.ReactNode[] = [];
+    let i = 0;
+    let paraIdx = 0;
+    const isBullet = (l: string) => l.startsWith("• ") || l.startsWith("- ");
+    const isNumbered = (l: string) => /^\d+\.\s/.test(l);
+    while (i < lines.length) {
+      const raw = lines[i];
+      if (!raw.trim()) {
+        i++;
+        continue;
+      }
+      // Bullet group
+      if (isBullet(raw)) {
+        const items: string[] = [];
+        while (i < lines.length && isBullet(lines[i])) {
+          items.push(lines[i].replace(/^(•|-)\s/, ""));
+          i++;
+        }
+        blocks.push(
+          <ul
+            key={`ul-${blocks.length}`}
+            style={{
+              margin: "0 0 1.5em",
+              paddingLeft: 0,
+              listStyle: "none",
+            }}
+          >
+            {items.map((it, j) => (
+              <li
+                key={j}
+                style={{
+                  position: "relative",
+                  paddingLeft: 22,
+                  marginBottom: 10,
+                  lineHeight: 1.75,
+                }}
+              >
+                <span
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    color: accentColor,
+                    fontWeight: 600,
+                  }}
+                >
+                  {"\u25E6"}
+                </span>
+                {renderInline(it, true)}
+              </li>
+            ))}
+          </ul>
+        );
+        continue;
+      }
+      // Numbered group
+      if (isNumbered(raw)) {
+        const items: string[] = [];
+        while (i < lines.length && isNumbered(lines[i])) {
+          items.push(lines[i].replace(/^\d+\.\s/, ""));
+          i++;
+        }
+        blocks.push(
+          <ol
+            key={`ol-${blocks.length}`}
+            style={{
+              margin: "0 0 1.5em",
+              paddingLeft: 0,
+              listStyle: "none",
+              counterReset: "lesson-counter",
+            }}
+          >
+            {items.map((it, j) => (
+              <li
+                key={j}
+                style={{
+                  position: "relative",
+                  paddingLeft: 40,
+                  marginBottom: 14,
+                  lineHeight: 1.75,
+                }}
+              >
+                <span
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    width: 28,
+                    textAlign: "right",
+                    fontFamily: T.fontSans,
+                    fontSize: 12,
+                    letterSpacing: 1,
+                    color: accentColor,
+                    fontWeight: 600,
+                    lineHeight: "1.75em",
+                  }}
+                >
+                  {String(j + 1).padStart(2, "0")}
+                </span>
+                {renderInline(it, true)}
+              </li>
+            ))}
+          </ol>
+        );
+        continue;
+      }
+      // Subheader: short line ending in ":" (e.g. "By company stage:")
+      const trimmed = raw.trim();
+      if (
+        trimmed.endsWith(":") &&
+        trimmed.length <= 60 &&
+        !trimmed.slice(0, -1).includes(".")
+      ) {
+        blocks.push(
+          <h3
+            key={`h-${blocks.length}`}
+            style={{
+              fontFamily: T.fontSans,
+              fontSize: 11,
+              letterSpacing: 1.5,
+              textTransform: "uppercase",
+              color: accentColor,
+              fontWeight: 600,
+              margin: "32px 0 14px",
+              paddingBottom: 6,
+              borderBottom: `0.5px solid ${T.paperRule}`,
+            }}
+          >
+            {trimmed.slice(0, -1)}
+          </h3>
+        );
+        i++;
+        continue;
+      }
+      // Paragraph — first one gets lead styling
+      const isLead = paraIdx === 0;
+      paraIdx++;
+      blocks.push(
+        <p
+          key={`p-${blocks.length}`}
+          style={{
+            fontSize: isLead ? 17 : 15,
+            lineHeight: isLead ? 1.7 : 1.8,
+            color: isLead ? T.ink : T.inkLight,
+            margin: "0 0 1.5em",
+            fontWeight: isLead ? 400 : 400,
+          }}
+        >
+          {renderInline(raw)}
+        </p>
+      );
+      i++;
+    }
+    return blocks;
+  };
 
   return (
     <div style={{ background: T.paperAlt, minHeight: "100vh", padding: "40px 24px" }}>
@@ -197,11 +389,7 @@ export default function LessonView({
               Tailored content may be preparing. This is the standard version.
             </div>
           )}
-          {contentText.split("\n").map((paragraph, i) => (
-            <p key={i} style={{ marginBottom: "1.5em" }}>
-              {paragraph}
-            </p>
-          ))}
+          {renderLessonContent(contentText)}
         </div>
 
         {/* Real-world examples */}
