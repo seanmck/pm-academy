@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import { initDb } from "./db.js";
 import { authMiddleware } from "./middleware/auth.js";
+import authRouter from "./routes/auth.js";
 import profileRouter from "./routes/profile.js";
 import progressRouter from "./routes/progress.js";
 import personalizeRouter from "./routes/personalize.js";
@@ -19,7 +20,10 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-// Auth middleware for all /api routes
+// Auth exchange routes (no auth middleware — these issue tokens)
+app.use("/api/auth", authRouter);
+
+// Auth middleware for all other /api routes
 app.use("/api", authMiddleware);
 
 // Mount routes

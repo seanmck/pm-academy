@@ -19,7 +19,7 @@ interface DashboardProps {
   personalizingCount: number;
   caseStudyProgress: CaseStudyProgress[];
   onNavigate: (view: ViewState) => void;
-  onChangeDomain: () => void;
+  onChangeDomain?: () => void;
 }
 
 const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];

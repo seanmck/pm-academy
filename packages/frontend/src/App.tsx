@@ -1,11 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import {
-  AuthenticatedTemplate,
-  UnauthenticatedTemplate,
-  useMsal,
-} from "@azure/msal-react";
-import { loginRequest } from "./auth/msalConfig";
-import { authDisabled } from "./auth/AuthProvider";
+import { useAuth } from "./auth/AuthContext";
 import {
   getProfile,
   getProgress,
@@ -14,8 +8,16 @@ import {
   personalizeLesson,
   getCaseStudyProgress,
 } from "./services/api";
+import {
+  getGuestProgress,
+  setGuestLessonComplete,
+  setGuestQuizScore,
+  getGuestCaseStudyProgress,
+  setGuestCaseStudyComplete,
+  clearGuestProgress,
+} from "./services/guestStorage";
 import { identifyUser, trackEvent, trackPageView } from "./analytics/posthog";
-import type { PersonalizedContent, ProgressEntry, CaseStudyProgress, CaseStudyTierId } from "@pm-academy/shared";
+import type { PersonalizedContent, CaseStudyProgress, CaseStudyTierId } from "@pm-academy/shared";
 import { COURSE_DATA, CASE_STUDY_TIERS } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "./theme";
 import Onboarding from "./components/Onboarding";
@@ -26,6 +28,8 @@ import QuizView from "./components/QuizView";
 import CoachPanel from "./components/CoachPanel";
 import ScenarioPicker from "./components/ScenarioPicker";
 import SimulationView from "./components/SimulationView";
+import LoginPrompt from "./components/LoginPrompt";
+import SplashPage from "./components/SplashPage";
 
 type ViewState =
   | "onboarding"
@@ -36,237 +40,135 @@ type ViewState =
   | { caseStudy: CaseStudyTierId }
   | { simulation: string };
 
-function LoginPage() {
-  const { instance } = useMsal();
+function AuthBar() {
+  const { isAuthenticated, user, logout, loginWithMicrosoft, loginWithGitHub } = useAuth();
+  const [showMenu, setShowMenu] = useState(false);
+
+  if (isAuthenticated && user) {
+    return (
+      <div
+        style={{
+          position: "fixed",
+          top: 12,
+          right: 16,
+          zIndex: 1000,
+          fontFamily: T.fontSerif,
+          fontSize: 13,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+        }}
+      >
+        <span style={{ color: T.inkLight }}>{user.displayName || user.email}</span>
+        <span
+          onClick={logout}
+          style={{ color: T.inkMuted, cursor: "pointer", fontStyle: "italic" }}
+          onMouseEnter={(e) => { e.currentTarget.style.textDecoration = "underline"; }}
+          onMouseLeave={(e) => { e.currentTarget.style.textDecoration = "none"; }}
+        >
+          sign out
+        </span>
+      </div>
+    );
+  }
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
-      {/* Top zone — Welcome + Sign-in */}
-      <div
+    <div
+      style={{
+        position: "fixed",
+        top: 12,
+        right: 16,
+        zIndex: 1000,
+      }}
+    >
+      <span
+        onClick={() => setShowMenu(!showMenu)}
         style={{
-          background: "#FFFEF9",
-          textAlign: "center",
-          padding: "64px 24px 56px",
-          borderBottom: "1.5px solid #EBD5D0",
+          fontFamily: T.fontSerif,
+          fontStyle: "italic",
+          fontSize: 13,
+          color: T.accentDark,
+          cursor: "pointer",
         }}
+        onMouseEnter={(e) => { e.currentTarget.style.textDecoration = "underline"; }}
+        onMouseLeave={(e) => { e.currentTarget.style.textDecoration = "none"; }}
       >
+        sign in
+      </span>
+      {showMenu && (
         <div
           style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: 11,
-            letterSpacing: 2,
-            color: "#B8A89A",
-            textTransform: "uppercase",
-            marginBottom: 16,
-          }}
-        >
-          Azure Cloud Native PM Academy
-        </div>
-        <h1
-          style={{
-            fontFamily: "'Lora', serif",
-            fontSize: 28,
-            fontWeight: 500,
-            color: "#3D3530",
-            lineHeight: 1.3,
-            marginBottom: 12,
-          }}
-        >
-          Product Management
-          <br />
-          Foundations
-        </h1>
-        <p
-          style={{
-            fontFamily: "'Lora', serif",
-            fontStyle: "italic",
-            fontSize: 14,
-            color: "#B8A89A",
-            marginBottom: 36,
-          }}
-        >
-          A self-paced syllabus in five modules, tailored to your role
-        </p>
-        <button
-          onClick={() => instance.loginRedirect(loginRequest)}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            fontFamily: "'Segoe UI', sans-serif",
-            fontSize: 15,
-            fontWeight: 600,
-            color: "#5E5E5E",
-            background: "#FFFFFF",
-            border: "1px solid #8C8C8C",
-            borderRadius: 0,
-            padding: "0 12px",
-            height: 41,
-            cursor: "pointer",
-            letterSpacing: 0,
-          }}
-        >
-          {/* Microsoft 4-color logo */}
-          <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" style={{ marginRight: 12 }}>
-            <rect x="1" y="1" width="9" height="9" fill="#F25022" />
-            <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
-            <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
-            <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
-          </svg>
-          Sign in with Microsoft
-        </button>
-      </div>
-
-      {/* Bottom zone — Syllabus preview */}
-      <div
-        style={{
-          background: "#F9F5EC",
-          flex: 1,
-          position: "relative",
-          padding: "32px 24px 40px",
-        }}
-      >
-        {/* Margin line — hidden on narrow screens via max-width container */}
-        <div
-          style={{
-            maxWidth: 720,
-            margin: "0 auto",
-            position: "relative",
-            paddingLeft: 80,
+            position: "absolute",
+            top: 28,
+            right: 0,
+            background: T.paper,
+            border: `0.5px solid ${T.paperRule}`,
+            borderRadius: 8,
+            padding: "8px 4px",
+            minWidth: 200,
+            boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
           }}
         >
           <div
-            className="margin-line"
-            style={{
-              position: "absolute",
-              left: 52,
-              top: 0,
-              bottom: 0,
-              width: 1.5,
-              background: "#EBD5D0",
-              opacity: 0.6,
+            onClick={async () => {
+              setShowMenu(false);
+              try { await loginWithMicrosoft(); } catch { /* handled in context */ }
             }}
-          />
-          <div
             style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: 10,
-              letterSpacing: 1.5,
-              color: "#B8A89A",
-              textTransform: "uppercase",
-              marginBottom: 20,
+              padding: "8px 12px",
+              fontFamily: T.fontSans,
+              fontSize: 13,
+              color: T.ink,
+              cursor: "pointer",
+              borderRadius: 4,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
             }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = T.paperAlt; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
           >
-            Syllabus overview
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 21 21">
+              <rect x="1" y="1" width="9" height="9" fill="#F25022" />
+              <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
+              <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
+              <rect x="11" y="11" width="9" height="9" fill="#FFB900" />
+            </svg>
+            Microsoft
           </div>
-
-          {COURSE_DATA.map((mod, i) => (
-            <div key={mod.id}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  position: "relative",
-                  marginBottom: 16,
-                }}
-              >
-                <div
-                  style={{
-                    position: "absolute",
-                    left: -44,
-                    fontFamily: "'Lora', serif",
-                    fontSize: 18,
-                    fontWeight: 500,
-                    textAlign: "right",
-                    width: 28,
-                    color: MODULE_COLORS[i],
-                    opacity: 0.45,
-                  }}
-                >
-                  {mod.id}
-                </div>
-                <div>
-                  <div
-                    style={{
-                      fontFamily: "'Lora', serif",
-                      fontSize: 14,
-                      fontWeight: 500,
-                      color: "#3D3530",
-                      marginBottom: 2,
-                    }}
-                  >
-                    {mod.title}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: "'Lora', serif",
-                      fontStyle: "italic",
-                      fontSize: 12,
-                      color: "#B8A89A",
-                    }}
-                  >
-                    {mod.description}
-                  </div>
-                </div>
-              </div>
-              {i < COURSE_DATA.length - 1 && (
-                <div
-                  style={{
-                    height: 0.5,
-                    background: "#F0EBE3",
-                    marginBottom: 16,
-                  }}
-                />
-              )}
-            </div>
-          ))}
-
-          <div style={{ marginTop: 28 }}>
-            <div
-              style={{
-                fontFamily: "'Lora', serif",
-                fontStyle: "italic",
-                fontSize: 12,
-                color: "#B8A89A",
-                marginBottom: 4,
-              }}
-            >
-              Exercises and examples tailored to your role
-            </div>
-            <div
-              style={{
-                fontFamily: "'Lora', serif",
-                fontStyle: "italic",
-                fontSize: 12,
-                color: "#B8A89A",
-                marginBottom: 16,
-              }}
-            >
-              AI tutor available throughout
-            </div>
-            <div
-              style={{
-                fontFamily: "'Lora', serif",
-                fontStyle: "italic",
-                fontSize: 12,
-                color: "#B8A89A",
-              }}
-            >
-              15 sections · 5 module exams
-            </div>
+          <div
+            onClick={() => {
+              setShowMenu(false);
+              loginWithGitHub();
+            }}
+            style={{
+              padding: "8px 12px",
+              fontFamily: T.fontSans,
+              fontSize: 13,
+              color: T.ink,
+              cursor: "pointer",
+              borderRadius: 4,
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+            }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = T.paperAlt; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="#24292f">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+            </svg>
+            GitHub
           </div>
         </div>
-      </div>
-
-      <style>{`
-        @media (max-width: 600px) {
-          .margin-line { display: none !important; }
-        }
-      `}</style>
+      )}
     </div>
   );
 }
 
-function MainApp() {
+function AppContent() {
+  const { isAuthenticated, user } = useAuth();
+
   const [view, setView] = useState<ViewState>("dashboard");
   const [profile, setProfile] = useState<{ domain: string | null } | null>(null);
   const [progress, setProgress] = useState<
@@ -281,6 +183,8 @@ function MainApp() {
     { topic?: string; exercise?: string; domain?: string } | undefined
   >();
   const [loading, setLoading] = useState(true);
+  const [loginPromptOpen, setLoginPromptOpen] = useState(false);
+  const [loginPromptFeature, setLoginPromptFeature] = useState("");
 
   // Track page views on navigation
   useEffect(() => {
@@ -298,53 +202,64 @@ function MainApp() {
 
   useEffect(() => {
     async function init() {
-      try {
-        const p = await getProfile();
-        setProfile(p);
-        if (p.domain === null || p.domain === undefined) {
+      if (isAuthenticated) {
+        // Authenticated: load from API
+        clearGuestProgress();
+
+        try {
+          const p = await getProfile();
+          setProfile(p);
+          if (p.domain === null || p.domain === undefined) {
+            setView("onboarding");
+          } else {
+            identifyUser("profile", { domain: p.domain, provider: user?.provider });
+            setView("dashboard");
+          }
+        } catch {
           setView("onboarding");
-        } else {
-          identifyUser("profile", { domain: p.domain });
-          setView("dashboard");
         }
-      } catch {
-        // Profile doesn't exist yet
-        setView("onboarding");
-      }
 
-      try {
-        const prog = await getProgress();
-        const map: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }> = {};
-        prog.forEach((e) => {
-          map[e.lessonId] = e;
-        });
-        setProgress(map);
-      } catch {
-        // No progress yet
-      }
+        try {
+          const prog = await getProgress();
+          const map: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }> = {};
+          prog.forEach((e) => {
+            map[e.lessonId] = e;
+          });
+          setProgress(map);
+        } catch {
+          // No progress yet
+        }
 
-      try {
-        const pc = await getPersonalized();
-        setPersonalizedContent(pc);
-      } catch {
-        // No personalized content yet
-      }
+        try {
+          const pc = await getPersonalized();
+          setPersonalizedContent(pc);
+        } catch {
+          // No personalized content yet
+        }
 
-      try {
-        const csp = await getCaseStudyProgress();
-        setCaseStudyProgress(csp);
-      } catch {
-        // No case study progress yet
+        try {
+          const csp = await getCaseStudyProgress();
+          setCaseStudyProgress(csp);
+        } catch {
+          // No case study progress yet
+        }
+      } else {
+        // Guest: load from localStorage
+        setProfile(null);
+        setProgress(getGuestProgress());
+        setCaseStudyProgress(getGuestCaseStudyProgress());
+        setPersonalizedContent([]);
+        setView("dashboard");
       }
 
       setLoading(false);
     }
     init();
-  }, []);
+  }, [isAuthenticated, user]);
 
   const handleOnboardingComplete = useCallback((domain: string) => {
     setProfile({ domain: domain || null });
-    identifyUser("profile", { domain });
+    identifyUser("profile", { domain, provider: user?.provider });
     trackEvent("onboarding_completed", { domain });
     // Trigger personalization in background if domain is set
     if (domain) {
@@ -362,34 +277,54 @@ function MainApp() {
       });
     }
     setView("dashboard");
-  }, []);
+  }, [user]);
 
   const handleMarkComplete = useCallback(async (lessonId: string) => {
-    try {
-      const entry = await updateProgress(lessonId, { completed: true });
+    if (isAuthenticated) {
+      try {
+        const entry = await updateProgress(lessonId, { completed: true });
+        setProgress((prev) => ({ ...prev, [lessonId]: entry }));
+        trackEvent("lesson_completed", { lessonId });
+      } catch (e) {
+        console.error("Failed to mark complete", e);
+      }
+    } else {
+      const entry = setGuestLessonComplete(lessonId);
       setProgress((prev) => ({ ...prev, [lessonId]: entry }));
-      trackEvent("lesson_completed", { lessonId });
-    } catch (e) {
-      console.error("Failed to mark complete", e);
+      trackEvent("lesson_completed", { lessonId, guest: true });
     }
-  }, []);
+  }, [isAuthenticated]);
 
   const handleQuizComplete = useCallback(
     async (moduleId: number, result: { quizScore: number; quizTotal: number }) => {
       const quizKey = `quiz-${moduleId}`;
-      try {
-        const entry = await updateProgress(quizKey, result);
+      if (isAuthenticated) {
+        try {
+          const entry = await updateProgress(quizKey, result);
+          setProgress((prev) => ({ ...prev, [quizKey]: entry }));
+          trackEvent("quiz_completed", { moduleId, score: result.quizScore, total: result.quizTotal });
+        } catch (e) {
+          console.error("Failed to save quiz", e);
+        }
+      } else {
+        const entry = setGuestQuizScore(quizKey, result.quizScore, result.quizTotal);
         setProgress((prev) => ({ ...prev, [quizKey]: entry }));
-        trackEvent("quiz_completed", { moduleId, score: result.quizScore, total: result.quizTotal });
-      } catch (e) {
-        console.error("Failed to save quiz", e);
+        trackEvent("quiz_completed", { moduleId, score: result.quizScore, total: result.quizTotal, guest: true });
       }
     },
-    []
+    [isAuthenticated],
   );
+
+  const requireAuth = useCallback((feature: string): boolean => {
+    if (isAuthenticated) return false;
+    setLoginPromptFeature(feature);
+    setLoginPromptOpen(true);
+    return true;
+  }, [isAuthenticated]);
 
   const handleOpenCoach = useCallback(
     (context?: { topic?: string; exercise?: string }) => {
+      if (requireAuth("The AI tutor")) return;
       setCoachContext(
         context
           ? { ...context, domain: profile?.domain ?? undefined }
@@ -398,12 +333,20 @@ function MainApp() {
       setCoachOpen(true);
       trackEvent("coach_opened", { topic: context?.topic });
     },
-    [profile]
+    [profile, requireAuth],
   );
 
   const handleChangeDomain = useCallback(() => {
     setView("onboarding");
   }, []);
+
+  const handleNavigate = useCallback((newView: ViewState) => {
+    // Gate simulation behind auth
+    if (typeof newView === "object" && "simulation" in newView) {
+      if (requireAuth("Case study simulations")) return;
+    }
+    setView(newView);
+  }, [requireAuth]);
 
   const personalizingCount = personalizedContent.length;
 
@@ -427,9 +370,9 @@ function MainApp() {
 
   let content: React.ReactNode;
 
-  if (view === "onboarding") {
+  if (view === "onboarding" && isAuthenticated) {
     content = <Onboarding onComplete={handleOnboardingComplete} />;
-  } else if (view === "dashboard") {
+  } else if (view === "dashboard" || (view === "onboarding" && !isAuthenticated)) {
     content = (
       <Dashboard
         profile={profile}
@@ -437,8 +380,8 @@ function MainApp() {
         personalizedContent={personalizedContent}
         personalizingCount={personalizingCount}
         caseStudyProgress={caseStudyProgress}
-        onNavigate={setView}
-        onChangeDomain={handleChangeDomain}
+        onNavigate={handleNavigate}
+        onChangeDomain={isAuthenticated ? handleChangeDomain : undefined}
       />
     );
   } else if (typeof view === "object" && "module" in view) {
@@ -447,7 +390,7 @@ function MainApp() {
         moduleId={view.module}
         progress={progress}
         personalizedContent={personalizedContent}
-        onNavigate={setView}
+        onNavigate={handleNavigate}
         onOpenCoach={handleOpenCoach}
       />
     );
@@ -457,7 +400,7 @@ function MainApp() {
         lessonId={view.lesson}
         progress={progress}
         personalizedContent={personalizedContent}
-        onNavigate={setView}
+        onNavigate={handleNavigate}
         onMarkComplete={handleMarkComplete}
         onOpenCoach={handleOpenCoach}
       />
@@ -468,7 +411,7 @@ function MainApp() {
         moduleId={view.quiz}
         progress={progress}
         onComplete={(result) => handleQuizComplete(view.quiz, result)}
-        onNavigate={setView}
+        onNavigate={handleNavigate}
       />
     );
   } else if (typeof view === "object" && "caseStudy" in view) {
@@ -478,10 +421,8 @@ function MainApp() {
         <ScenarioPicker
           tier={tier}
           caseStudyProgress={caseStudyProgress}
-          onSelectScenario={(scenarioId) =>
-            setView({ simulation: scenarioId })
-          }
-          onBack={() => setView("dashboard")}
+          onSelectScenario={(scenarioId) => handleNavigate({ simulation: scenarioId })}
+          onBack={() => handleNavigate("dashboard")}
         />
       );
     }
@@ -506,7 +447,7 @@ function MainApp() {
               },
             ]);
           }}
-          onBack={() => setView({ caseStudy: scenario.tierId })}
+          onBack={() => handleNavigate({ caseStudy: scenario.tierId })}
         />
       );
     }
@@ -517,6 +458,7 @@ function MainApp() {
 
   return (
     <>
+      <AuthBar />
       {content}
       {!inSimulation && !coachOpen && (
         <div
@@ -543,7 +485,7 @@ function MainApp() {
           tutor
         </div>
       )}
-      {!inSimulation && (
+      {!inSimulation && isAuthenticated && (
         <CoachPanel
           isOpen={coachOpen}
           onClose={() => setCoachOpen(false)}
@@ -551,22 +493,40 @@ function MainApp() {
           profile={profile}
         />
       )}
+      <LoginPrompt
+        isOpen={loginPromptOpen}
+        onClose={() => setLoginPromptOpen(false)}
+        feature={loginPromptFeature}
+      />
     </>
   );
 }
 
 export default function App() {
-  if (authDisabled) {
-    return <MainApp />;
+  const { status, hasEntered } = useAuth();
+
+  if (status === "loading") {
+    return (
+      <div
+        style={{
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#B8A89A",
+          fontFamily: "'Lora', serif",
+          fontStyle: "italic",
+        }}
+      >
+        preparing...
+      </div>
+    );
   }
-  return (
-    <>
-      <UnauthenticatedTemplate>
-        <LoginPage />
-      </UnauthenticatedTemplate>
-      <AuthenticatedTemplate>
-        <MainApp />
-      </AuthenticatedTemplate>
-    </>
-  );
+
+  // First-time visitors (guest, never entered) see the splash page
+  if (status === "guest" && !hasEntered) {
+    return <SplashPage />;
+  }
+
+  return <AppContent />;
 }
