@@ -59,7 +59,7 @@ function LoginPage() {
             marginBottom: 16,
           }}
         >
-          PM Academy
+          Azure Cloud Native PM Academy
         </div>
         <h1
           style={{

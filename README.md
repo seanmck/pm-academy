@@ -1,4 +1,4 @@
-# PM Academy
+# Azure Cloud Native PM Academy
 
 AI-powered product management training platform. Delivers a structured 5-module PM fundamentals curriculum with lessons, diagrams, videos, quizzes, and an AI coaching chatbot — all personalized to the learner's industry and domain.
 

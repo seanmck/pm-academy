@@ -1,4 +1,4 @@
-# PM Academy Sizzle Video — Design Spec
+# Azure Cloud Native Azure Cloud Native PM Academy Sizzle Video — Design Spec
 
 **Date:** 2026-04-04
 **Audience:** Internal — stakeholders, investors, team
@@ -7,7 +7,7 @@
 
 ## Overview
 
-A fully automated sizzle video for PM Academy, built as a Remotion project in the monorepo. Each scene is a React component that recreates app screens with choreographed animations. Running one command produces an MP4 file. The video can be regenerated whenever the app evolves.
+A fully automated sizzle video for Azure Cloud Native PM Academy, built as a Remotion project in the monorepo. Each scene is a React component that recreates app screens with choreographed animations. Running one command produces an MP4 file. The video can be regenerated whenever the app evolves.
 
 ## Format
 
@@ -22,7 +22,7 @@ A fully automated sizzle video for PM Academy, built as a Remotion project in th
 ### Scene 1 — Title Card (0s–8s, 480 frames)
 
 - Warm paper background (`#FFFEF9`) fades in
-- "PM Academy" in DM Sans uppercase, letterSpacing 2, fades up (frames 30–90)
+- "Azure Cloud Native PM Academy" in DM Sans uppercase, letterSpacing 2, fades up (frames 30–90)
 - "Product Management Foundations" in Lora italic, fades up below (frames 90–180)
 - Hold, then cross-fade to next scene
 
@@ -66,7 +66,7 @@ A fully automated sizzle video for PM Academy, built as a Remotion project in th
 ### Scene 7 — Closing (65s–75s, 600 frames)
 
 - Fade to warm paper background
-- "PM Academy" in Lora, centered
+- "Azure Cloud Native PM Academy" in Lora, centered
 - Three stats fade in: "5 Modules · 15 Lessons · AI-Personalized"
 - Hold, gentle fade to black
 

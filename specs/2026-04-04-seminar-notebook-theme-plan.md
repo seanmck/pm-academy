@@ -160,7 +160,7 @@ return (
           marginBottom: 24,
         }}
       >
-        PM Academy
+        Azure Cloud Native PM Academy
       </div>
 
       <h1
