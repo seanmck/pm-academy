@@ -1,8 +1,8 @@
-# PM Academy Sizzle Video — Implementation Plan
+# Azure Cloud Native Azure Cloud Native PM Academy Sizzle Video — Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a Remotion-based video package that renders a polished 75-second sizzle video showcasing PM Academy's features.
+**Goal:** Build a Remotion-based video package that renders a polished 75-second sizzle video showcasing Azure Cloud Native PM Academy's features.
 
 **Architecture:** New `packages/video/` workspace using Remotion v4. Seven scene components composed via `<Series>`. Reuses theme tokens and SVG diagrams from existing packages. Renders to MP4 via CLI.
 
@@ -462,7 +462,7 @@ export const TitleCard: React.FC = () => {
               marginBottom: 24,
             }}
           >
-            PM Academy
+            Azure Cloud Native PM Academy
           </div>
         </FadeIn>
         <FadeIn delay={90} durationFrames={50}>
@@ -535,7 +535,7 @@ export const RemotionVideo: React.FC = () => {
 
 Run: `cd /home/seanmck/repos/github.com/seanmck/pm-academy/packages/video && npx remotion studio`
 
-Expected: Title card renders with "PM Academy" fading in, then heading, then subtitle. Cross-fade at end.
+Expected: Title card renders with "Azure Cloud Native PM Academy" fading in, then heading, then subtitle. Cross-fade at end.
 
 - [ ] **Step 4: Commit**
 
@@ -780,7 +780,7 @@ export const Onboarding: React.FC = () => {
               marginBottom: 48,
             }}
           >
-            PM Academy
+            Azure Cloud Native PM Academy
           </div>
         </FadeIn>
 
@@ -1917,7 +1917,7 @@ export const Closing: React.FC = () => {
                 marginBottom: 24,
               }}
             >
-              PM Academy
+              Azure Cloud Native PM Academy
             </div>
           </FadeIn>
 
@@ -2002,7 +2002,7 @@ Add Series.Sequence after AiCoach:
 
 - [ ] **Step 3: Preview in studio**
 
-Expected: "PM Academy" fades in, tagline appears, stats fade in, then gentle fade to black.
+Expected: "Azure Cloud Native PM Academy" fades in, tagline appears, stats fade in, then gentle fade to black.
 
 - [ ] **Step 4: Commit**
 

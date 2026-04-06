@@ -52,7 +52,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             marginBottom: 48,
           }}
         >
-          PM Academy
+          Azure Cloud Native PM Academy
         </div>
 
         <h1

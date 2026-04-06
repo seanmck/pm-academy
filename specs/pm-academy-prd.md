@@ -1,8 +1,8 @@
-# PM Academy — Product Requirements Document
+# Azure Cloud Native PM Academy — Product Requirements Document
 
 ## Overview
 
-PM Academy is a self-paced, AI-powered product management training web app designed for teams that lack budget for traditional PM courses. It combines structured course content (lessons, diagrams, videos, quizzes) with an AI coaching layer that personalizes all content to the learner's domain and provides interactive exercise feedback.
+Azure Cloud Native PM Academy is a self-paced, AI-powered product management training web app designed for teams that lack budget for traditional PM courses. It combines structured course content (lessons, diagrams, videos, quizzes) with an AI coaching layer that personalizes all content to the learner's domain and provides interactive exercise feedback.
 
 The app is built as a single-page React application (`.jsx`) that renders in the Claude.ai artifact environment. It uses the Anthropic API (Claude Sonnet 4) for two AI-powered features: background content personalization and an interactive coaching chatbot.
 
@@ -178,7 +178,7 @@ Video IDs are stored in a `videos` object keyed by lesson ID. Thumbnails are loa
 
 When no profile exists in storage, the app shows an onboarding screen:
 
-- Large centered layout with the PM Academy logo
+- Large centered layout with the Azure Cloud Native PM Academy logo
 - Heading: "Welcome"
 - Subheading explaining personalization
 - Free-text textarea with placeholder examples:
