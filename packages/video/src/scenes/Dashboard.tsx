@@ -81,7 +81,7 @@ export const Dashboard: React.FC = () => {
                 marginBottom: 8,
               }}
             >
-              PM ACADEMY
+              AZURE CLOUD NATIVE PM ACADEMY
             </div>
             <h1
               style={{

@@ -6,18 +6,32 @@ import { FadeIn } from "../components/FadeIn";
 export const Closing: React.FC = () => {
   const frame = useCurrentFrame();
 
+  // Fade out the main content
+  const contentOpacity = interpolate(frame, [500, 560], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // URL card fades in after content fades out
+  const urlOpacity = interpolate(frame, [600, 660], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   // Final fade to black
-  const fadeToBlack = interpolate(frame, [1080, 1140], [0, 1], {
+  const fadeToBlack = interpolate(frame, [1020, 1140], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   return (
     <AbsoluteFill style={{ backgroundColor: T.paper }}>
+      {/* Main closing content */}
       <AbsoluteFill
         style={{
           justifyContent: "center",
           alignItems: "center",
+          opacity: contentOpacity,
         }}
       >
         <div style={{ textAlign: "center" }}>
@@ -25,14 +39,14 @@ export const Closing: React.FC = () => {
             <div
               style={{
                 fontFamily: T.fontSans,
-                fontSize: 18,
+                fontSize: 14,
                 letterSpacing: 3,
                 color: T.inkMuted,
                 textTransform: "uppercase" as const,
                 marginBottom: 24,
               }}
             >
-              PM Academy
+              Azure Cloud Native PM Academy
             </div>
           </FadeIn>
 
@@ -86,6 +100,29 @@ export const Closing: React.FC = () => {
               Interactive coaching · Domain-specific content · Self-paced
             </div>
           </FadeIn>
+        </div>
+      </AbsoluteFill>
+
+      {/* URL end card */}
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          opacity: urlOpacity,
+        }}
+      >
+        <div style={{ textAlign: "center" }}>
+          <div
+            style={{
+              fontFamily: T.fontSerif,
+              fontSize: 36,
+              fontWeight: 500,
+              color: T.ink,
+              letterSpacing: 0.5,
+            }}
+          >
+            pm-academy.seanmck.dev
+          </div>
         </div>
       </AbsoluteFill>
 

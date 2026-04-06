@@ -24,7 +24,7 @@ export const TitleCard: React.FC = () => {
                 marginBottom: 24,
               }}
             >
-              PM Academy
+              Azure Cloud Native PM Academy
             </div>
           </FadeIn>
           <FadeIn delay={90} durationFrames={50}>

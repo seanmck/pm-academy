@@ -44,7 +44,7 @@ export const Onboarding: React.FC = () => {
               marginBottom: 48,
             }}
           >
-            PM Academy
+            Azure Cloud Native PM Academy
           </div>
         </FadeIn>
 
