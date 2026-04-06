@@ -39,6 +39,7 @@ jobs:
             --build-arg VITE_AZURE_CLIENT_ID=${{ vars.AZURE_CLIENT_ID }} \
             --build-arg VITE_AZURE_TENANT_ID=${{ vars.AZURE_TENANT_ID }} \
             --build-arg VITE_POSTHOG_KEY=${{ secrets.POSTHOG_KEY }} \
+            --build-arg VITE_GITHUB_CLIENT_ID=${{ vars.OAUTH_GITHUB_CLIENT_ID }} \
             -t "$TAG" .
           docker push "$TAG"
 
