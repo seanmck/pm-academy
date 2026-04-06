@@ -7,13 +7,16 @@ export const pool = new Pool({
 });
 
 export async function initDb(): Promise<void> {
+  // Create tables for fresh deployments
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-      entra_oid VARCHAR(255) UNIQUE NOT NULL,
+      provider VARCHAR(50) NOT NULL DEFAULT 'microsoft',
+      provider_id VARCHAR(255) NOT NULL,
       email VARCHAR(255),
       display_name VARCHAR(255),
-      created_at TIMESTAMPTZ DEFAULT NOW()
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      UNIQUE (provider, provider_id)
     );
 
     CREATE TABLE IF NOT EXISTS profiles (
@@ -51,5 +54,37 @@ export async function initDb(): Promise<void> {
       created_at TIMESTAMPTZ DEFAULT NOW(),
       PRIMARY KEY (user_id, scenario_id)
     );
+  `);
+
+  // Migrate existing deployments: rename entra_oid -> provider_id, add provider column
+  await pool.query(`
+    DO $$
+    BEGIN
+      -- Rename entra_oid to provider_id if old column exists
+      IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_name = 'users' AND column_name = 'entra_oid'
+      ) THEN
+        ALTER TABLE users RENAME COLUMN entra_oid TO provider_id;
+      END IF;
+
+      -- Add provider column if missing
+      IF NOT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_name = 'users' AND column_name = 'provider'
+      ) THEN
+        ALTER TABLE users ADD COLUMN provider VARCHAR(50) NOT NULL DEFAULT 'microsoft';
+      END IF;
+
+      -- Drop old unique constraint on entra_oid/provider_id alone and add composite
+      IF EXISTS (
+        SELECT 1 FROM information_schema.table_constraints
+        WHERE table_name = 'users' AND constraint_name = 'users_entra_oid_key'
+      ) THEN
+        ALTER TABLE users DROP CONSTRAINT users_entra_oid_key;
+        ALTER TABLE users ADD CONSTRAINT users_provider_provider_id_key UNIQUE (provider, provider_id);
+      END IF;
+    END
+    $$;
   `);
 }

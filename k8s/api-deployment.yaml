@@ -32,11 +32,26 @@ spec:
                 secretKeyRef:
                   name: pm-academy-secrets
                   key: anthropic-api-key
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: pm-academy-secrets
+                  key: jwt-secret
             - name: AZURE_CLIENT_ID
               valueFrom:
                 configMapKeyRef:
                   name: pm-academy-config
                   key: azure-client-id
+            - name: GITHUB_CLIENT_ID
+              valueFrom:
+                configMapKeyRef:
+                  name: pm-academy-config
+                  key: github-client-id
+            - name: GITHUB_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: pm-academy-secrets
+                  key: github-client-secret
           volumeMounts:
             - name: secrets-store
               mountPath: /mnt/secrets-store

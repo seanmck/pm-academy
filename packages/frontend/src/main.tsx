@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { AuthProvider } from "./auth/AuthProvider.tsx";
+import { AuthProvider } from "./auth/AuthContext";
 import App from "./App.tsx";
 import { initPostHog } from "./analytics/posthog.ts";
 

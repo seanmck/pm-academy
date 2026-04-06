@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "npm run dev:api & npm run dev:frontend & wait",
     "dev:api": "npm run dev --workspace=@pm-academy/api",
-    "dev:frontend": "VITE_AUTH_DISABLED=true npm run dev --workspace=@pm-academy/frontend",
+    "dev:frontend": "npm run dev --workspace=@pm-academy/frontend",
     "build": "npm run build --workspace=@pm-academy/api && npm run build --workspace=@pm-academy/frontend",
     "docker:up": "docker compose up --build",
     "docker:down": "docker compose down"

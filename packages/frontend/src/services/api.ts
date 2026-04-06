@@ -1,4 +1,3 @@
-import { msalInstance, authDisabled } from "../auth/AuthProvider";
 import type {
   ProgressEntry,
   PersonalizedContent,
@@ -9,32 +8,17 @@ import type {
   SimulationResponse,
 } from "@pm-academy/shared";
 
-async function getToken(): Promise<string> {
-  if (authDisabled) {
-    return "";
-  }
-  const accounts = msalInstance.getAllAccounts();
-  if (accounts.length === 0) {
-    await msalInstance.acquireTokenRedirect({ scopes: ["openid"] });
-    return "";
-  }
-  try {
-    const response = await msalInstance.acquireTokenSilent({
-      scopes: ["openid"],
-      account: accounts[0],
-    });
-    return response.accessToken;
-  } catch {
-    await msalInstance.acquireTokenRedirect({ scopes: ["openid"] });
-    return "";
-  }
+const TOKEN_KEY = "pm-academy-token";
+
+function getToken(): string {
+  return localStorage.getItem(TOKEN_KEY) || "";
 }
 
 async function apiFetch<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const token = await getToken();
+  const token = getToken();
   const res = await fetch(`/api${path}`, {
     ...options,
     headers: {
@@ -43,6 +27,13 @@ async function apiFetch<T>(
       ...(options.headers ?? {}),
     },
   });
+  if (res.status === 401) {
+    // Token expired or invalid — clear and reload to guest state
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem("pm-academy-user");
+    window.location.reload();
+    throw new Error("Session expired");
+  }
   if (!res.ok) {
     throw new Error(`API error: ${res.status} ${res.statusText}`);
   }

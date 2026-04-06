@@ -21,8 +21,24 @@ function findLesson(lessonId: string): Lesson | undefined {
   return undefined;
 }
 
+// GET /personalized — fetch all personalized content for the user
+router.get("/personalized", async (req: Request, res: Response) => {
+  try {
+    const result = await pool.query(
+      `SELECT lesson_id AS "lessonId", content, exercise
+       FROM personalized_content WHERE user_id = $1`,
+      [req.userId],
+    );
+    res.json(result.rows);
+  } catch (err) {
+    console.error("Error fetching personalized content:", err);
+    res.status(500).json({ error: "Failed to fetch personalized content" });
+  }
+});
+
+// POST /personalized — trigger AI personalization for one lesson
 router.post(
-  "/personalize",
+  "/personalized",
   personalizeLimiter,
   async (req: Request, res: Response) => {
     try {
