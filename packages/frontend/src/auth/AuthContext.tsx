@@ -45,10 +45,23 @@ function getMsalInstance(): PublicClientApplication {
   return msalInstance;
 }
 
+function decodeJwtPayload(token: string): Record<string, unknown> {
+  const parts = token.split(".");
+  if (parts.length < 2) {
+    throw new Error("Invalid JWT");
+  }
+
+  const base64Url = parts[1];
+  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+  const paddedBase64 = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+
+  return JSON.parse(atob(paddedBase64));
+}
+
 function isTokenExpired(token: string): boolean {
   try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload.exp * 1000 < Date.now();
+    const payload = decodeJwtPayload(token);
+    return typeof payload.exp !== "number" || payload.exp * 1000 < Date.now();
   } catch {
     return true;
   }
