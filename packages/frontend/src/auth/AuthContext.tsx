@@ -151,7 +151,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Ensure MSAL is initialized
       await msal.initialize();
       const result = await msal.loginPopup(loginRequest);
-      const entraToken = result.accessToken || result.idToken;
+      const entraToken = result.idToken;
 
       // Exchange Entra token for app JWT
       const res = await fetch("/api/auth/microsoft", {
