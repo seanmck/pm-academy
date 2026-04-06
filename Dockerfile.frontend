@@ -9,6 +9,7 @@ COPY packages/frontend/ packages/frontend/
 ARG VITE_AZURE_CLIENT_ID
 ARG VITE_AZURE_TENANT_ID
 ARG VITE_AUTH_DISABLED
+ARG VITE_POSTHOG_KEY
 RUN npm run build --workspace=@pm-academy/frontend
 
 FROM nginx:alpine

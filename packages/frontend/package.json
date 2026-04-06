@@ -12,6 +12,7 @@
     "@azure/msal-browser": "^3.27.0",
     "@azure/msal-react": "^2.1.0",
     "@pm-academy/shared": "*",
+    "posthog-js": "^1.364.7",
     "react": "^18.3.0",
     "react-dom": "^18.3.0"
   },

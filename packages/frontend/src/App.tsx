@@ -14,6 +14,7 @@ import {
   personalizeLesson,
   getCaseStudyProgress,
 } from "./services/api";
+import { identifyUser, trackEvent, trackPageView } from "./analytics/posthog";
 import type { PersonalizedContent, ProgressEntry, CaseStudyProgress, CaseStudyTierId } from "@pm-academy/shared";
 import { COURSE_DATA, CASE_STUDY_TIERS } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "./theme";
@@ -281,6 +282,20 @@ function MainApp() {
   >();
   const [loading, setLoading] = useState(true);
 
+  // Track page views on navigation
+  useEffect(() => {
+    let path: string;
+    if (view === "onboarding") path = "/onboarding";
+    else if (view === "dashboard") path = "/dashboard";
+    else if (typeof view === "object" && "module" in view) path = `/module/${view.module}`;
+    else if (typeof view === "object" && "lesson" in view) path = `/lesson/${view.lesson}`;
+    else if (typeof view === "object" && "quiz" in view) path = `/quiz/${view.quiz}`;
+    else if (typeof view === "object" && "caseStudy" in view) path = `/case-study/${view.caseStudy}`;
+    else if (typeof view === "object" && "simulation" in view) path = `/simulation/${view.simulation}`;
+    else path = "/unknown";
+    trackPageView(path);
+  }, [view]);
+
   useEffect(() => {
     async function init() {
       try {
@@ -289,6 +304,7 @@ function MainApp() {
         if (p.domain === null || p.domain === undefined) {
           setView("onboarding");
         } else {
+          identifyUser("profile", { domain: p.domain });
           setView("dashboard");
         }
       } catch {
@@ -328,6 +344,8 @@ function MainApp() {
 
   const handleOnboardingComplete = useCallback((domain: string) => {
     setProfile({ domain: domain || null });
+    identifyUser("profile", { domain });
+    trackEvent("onboarding_completed", { domain });
     // Trigger personalization in background if domain is set
     if (domain) {
       COURSE_DATA.forEach((mod) => {
@@ -350,6 +368,7 @@ function MainApp() {
     try {
       const entry = await updateProgress(lessonId, { completed: true });
       setProgress((prev) => ({ ...prev, [lessonId]: entry }));
+      trackEvent("lesson_completed", { lessonId });
     } catch (e) {
       console.error("Failed to mark complete", e);
     }
@@ -361,6 +380,7 @@ function MainApp() {
       try {
         const entry = await updateProgress(quizKey, result);
         setProgress((prev) => ({ ...prev, [quizKey]: entry }));
+        trackEvent("quiz_completed", { moduleId, score: result.quizScore, total: result.quizTotal });
       } catch (e) {
         console.error("Failed to save quiz", e);
       }
@@ -376,6 +396,7 @@ function MainApp() {
           : { domain: profile?.domain ?? undefined }
       );
       setCoachOpen(true);
+      trackEvent("coach_opened", { topic: context?.topic });
     },
     [profile]
   );
