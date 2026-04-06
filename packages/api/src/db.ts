@@ -27,7 +27,7 @@ export async function initDb(): Promise<void> {
 
     CREATE TABLE IF NOT EXISTS progress (
       user_id UUID REFERENCES users(id),
-      lesson_id VARCHAR(10) NOT NULL,
+      lesson_id VARCHAR(100) NOT NULL,
       completed BOOLEAN DEFAULT FALSE,
       quiz_score INTEGER,
       quiz_total INTEGER,
@@ -37,7 +37,7 @@ export async function initDb(): Promise<void> {
 
     CREATE TABLE IF NOT EXISTS personalized_content (
       user_id UUID REFERENCES users(id),
-      lesson_id VARCHAR(10) NOT NULL,
+      lesson_id VARCHAR(100) NOT NULL,
       content TEXT NOT NULL,
       exercise TEXT NOT NULL,
       created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -86,5 +86,24 @@ export async function initDb(): Promise<void> {
       END IF;
     END
     $$;
+  `);
+
+  // Migration: widen lesson_id columns and prefix existing data with course id.
+  // Both ALTER and UPDATE statements are idempotent — safe to run on every boot.
+  await pool.query(`
+    ALTER TABLE progress ALTER COLUMN lesson_id TYPE VARCHAR(100);
+    ALTER TABLE personalized_content ALTER COLUMN lesson_id TYPE VARCHAR(100);
+  `);
+
+  await pool.query(`
+    UPDATE progress
+       SET lesson_id = 'pm-foundations:' || lesson_id
+     WHERE lesson_id NOT LIKE '%:%';
+  `);
+
+  await pool.query(`
+    UPDATE personalized_content
+       SET lesson_id = 'pm-foundations:' || lesson_id
+     WHERE lesson_id NOT LIKE '%:%';
   `);
 }

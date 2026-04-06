@@ -4,7 +4,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { pool } from "../db.js";
 import { getSimulationPrompt } from "../prompts.js";
 import { coachLimiter } from "../middleware/rateLimit.js";
-import { CASE_STUDY_TIERS } from "@pm-academy/shared";
+import { findScenario } from "@pm-academy/shared";
 
 const router = Router();
 
@@ -113,12 +113,7 @@ router.post(
         }
       }
 
-      // Find the scenario
-      let scenario = null;
-      for (const tier of CASE_STUDY_TIERS) {
-        scenario = tier.scenarios.find((s) => s.id === scenarioId) ?? null;
-        if (scenario) break;
-      }
+      const scenario = findScenario(scenarioId);
       if (!scenario) {
         res.status(404).json({ error: "Scenario not found" });
         return;

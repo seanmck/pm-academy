@@ -1,15 +1,20 @@
 import React, { useState } from "react";
-import { COURSE_DATA } from "@pm-academy/shared";
+import { findModule } from "@pm-academy/shared";
+import type { CaseStudyTierId } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "../theme";
 
 type ViewState =
   | "onboarding"
-  | "dashboard"
-  | { module: number }
-  | { lesson: string }
-  | { quiz: number };
+  | "catalog"
+  | { course: string }
+  | { course: string; module: number }
+  | { course: string; lesson: string }
+  | { course: string; quiz: number }
+  | { course: string; caseStudy: CaseStudyTierId }
+  | { course: string; simulation: string };
 
 interface QuizViewProps {
+  courseId: string;
   moduleId: number;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
   onComplete: (result: { quizScore: number; quizTotal: number }) => void;
@@ -17,12 +22,13 @@ interface QuizViewProps {
 }
 
 export default function QuizView({
+  courseId,
   moduleId,
   progress,
   onComplete,
   onNavigate,
 }: QuizViewProps) {
-  const mod = COURSE_DATA.find((m) => m.id === moduleId)!;
+  const mod = findModule(courseId, moduleId)!;
   const questions = mod.quiz.questions;
 
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -181,7 +187,7 @@ export default function QuizView({
               ·
             </span>
             <button
-              onClick={() => onNavigate({ module: moduleId })}
+              onClick={() => onNavigate({ course: courseId, module: moduleId })}
               style={{
                 background: "none",
                 border: "none",
@@ -222,7 +228,7 @@ export default function QuizView({
 
         {/* Breadcrumb */}
         <div
-          onClick={() => onNavigate({ module: moduleId })}
+          onClick={() => onNavigate({ course: courseId, module: moduleId })}
           style={{
             fontFamily: T.fontSerif,
             fontSize: 14,

@@ -1,15 +1,18 @@
 import React from "react";
-import { COURSE_DATA, VIDEOS } from "@pm-academy/shared";
-import type { PersonalizedContent } from "@pm-academy/shared";
+import { VIDEOS, parseLessonId, findModule } from "@pm-academy/shared";
+import type { PersonalizedContent, CaseStudyTierId } from "@pm-academy/shared";
 import { DIAGRAMS } from "../diagrams/index";
 import { T, MODULE_COLORS } from "../theme";
 
 type ViewState =
   | "onboarding"
-  | "dashboard"
-  | { module: number }
-  | { lesson: string }
-  | { quiz: number };
+  | "catalog"
+  | { course: string }
+  | { course: string; module: number }
+  | { course: string; lesson: string }
+  | { course: string; quiz: number }
+  | { course: string; caseStudy: CaseStudyTierId }
+  | { course: string; simulation: string };
 
 interface LessonViewProps {
   lessonId: string;
@@ -31,9 +34,10 @@ export default function LessonView({
   onMarkComplete,
   onOpenCoach,
 }: LessonViewProps) {
-  const [moduleIdStr] = lessonId.split("-");
-  const moduleId = parseInt(moduleIdStr, 10);
-  const mod = COURSE_DATA.find((m) => m.id === moduleId)!;
+  const parsed = parseLessonId(lessonId)!;
+  const courseId = parsed.courseId;
+  const moduleId = parsed.moduleId;
+  const mod = findModule(courseId, moduleId)!;
   const lesson = mod.lessons.find((l) => l.id === lessonId)!;
   const isCompleted = progress[lessonId]?.completed;
   const personalized = personalizedContent.find((p) => p.lessonId === lessonId);
@@ -84,7 +88,7 @@ export default function LessonView({
 
         {/* Breadcrumb */}
         <div
-          onClick={() => onNavigate({ module: moduleId })}
+          onClick={() => onNavigate({ course: courseId, module: moduleId })}
           style={{
             color: T.accentDark,
             fontFamily: T.fontSerif,
@@ -454,7 +458,7 @@ export default function LessonView({
           <div>
             {nextLesson ? (
               <span
-                onClick={() => onNavigate({ lesson: nextLesson.id })}
+                onClick={() => onNavigate({ course: courseId, lesson: nextLesson.id })}
                 style={{
                   fontFamily: T.fontSerif,
                   color: T.accentDark,
@@ -472,7 +476,7 @@ export default function LessonView({
               </span>
             ) : (
               <span
-                onClick={() => onNavigate({ module: moduleId })}
+                onClick={() => onNavigate({ course: courseId, module: moduleId })}
                 style={{
                   fontFamily: T.fontSerif,
                   color: T.accentDark,

@@ -1,6 +1,6 @@
 import React from "react";
-import { COURSE_DATA } from "@pm-academy/shared";
-import type { PersonalizedContent } from "@pm-academy/shared";
+import { findModule, quizKey } from "@pm-academy/shared";
+import type { PersonalizedContent, CaseStudyTierId } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "../theme";
 
 const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];
@@ -8,12 +8,16 @@ const ROMAN = ["i", "ii", "iii", "iv", "v"];
 
 type ViewState =
   | "onboarding"
-  | "dashboard"
-  | { module: number }
-  | { lesson: string }
-  | { quiz: number };
+  | "catalog"
+  | { course: string }
+  | { course: string; module: number }
+  | { course: string; lesson: string }
+  | { course: string; quiz: number }
+  | { course: string; caseStudy: CaseStudyTierId }
+  | { course: string; simulation: string };
 
 interface ModuleViewProps {
+  courseId: string;
   moduleId: number;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
   personalizedContent: PersonalizedContent[];
@@ -22,15 +26,15 @@ interface ModuleViewProps {
 }
 
 export default function ModuleView({
+  courseId,
   moduleId,
   progress,
   personalizedContent,
   onNavigate,
   onOpenCoach,
 }: ModuleViewProps) {
-  const mod = COURSE_DATA.find((m) => m.id === moduleId)!;
-  const quizKey = `quiz-${mod.id}`;
-  const quizProgress = progress[quizKey];
+  const mod = findModule(courseId, moduleId)!;
+  const quizProgress = progress[quizKey(courseId, mod.id)];
   const personalizedIds = new Set(personalizedContent.map((p) => p.lessonId));
   const modIndex = mod.id - 1;
 
@@ -69,7 +73,7 @@ export default function ModuleView({
 
         {/* Breadcrumb */}
         <div
-          onClick={() => onNavigate("dashboard")}
+          onClick={() => onNavigate({ course: courseId })}
           style={{
             color: T.accentDark,
             cursor: "pointer",
@@ -159,7 +163,7 @@ export default function ModuleView({
             return (
               <div
                 key={lesson.id}
-                onClick={() => onNavigate({ lesson: lesson.id })}
+                onClick={() => onNavigate({ course: courseId, lesson: lesson.id })}
                 style={{
                   position: "relative",
                   display: "flex",
@@ -258,14 +262,32 @@ export default function ModuleView({
             </div>
 
             {mod.resources.map((resource, idx) => (
-              <div
+              <a
                 key={idx}
+                href={resource.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
+                  display: "block",
                   padding: "12px 0",
                   borderBottom:
                     idx < mod.resources.length - 1
                       ? `0.5px solid ${T.paperRule}`
                       : "none",
+                  textDecoration: "none",
+                  color: "inherit",
+                }}
+                onMouseEnter={(e) => {
+                  const title = e.currentTarget.querySelector(
+                    ".resource-title",
+                  ) as HTMLElement;
+                  if (title) title.style.color = T.accentDark;
+                }}
+                onMouseLeave={(e) => {
+                  const title = e.currentTarget.querySelector(
+                    ".resource-title",
+                  ) as HTMLElement;
+                  if (title) title.style.color = T.ink;
                 }}
               >
                 <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
@@ -281,11 +303,13 @@ export default function ModuleView({
                     {resource.type === "book" ? "book" : "article"}
                   </span>
                   <span
+                    className="resource-title"
                     style={{
                       fontFamily: T.fontSerif,
                       fontSize: 14,
                       fontWeight: 500,
                       color: T.ink,
+                      transition: "color 150ms ease",
                     }}
                   >
                     {resource.title}
@@ -314,7 +338,7 @@ export default function ModuleView({
                 >
                   {resource.description}
                 </div>
-              </div>
+              </a>
             ))}
           </div>
         )}
@@ -368,7 +392,7 @@ export default function ModuleView({
 
             {/* Text link button */}
             <div
-              onClick={() => onNavigate({ quiz: moduleId })}
+              onClick={() => onNavigate({ course: courseId, quiz: moduleId })}
               style={{
                 fontFamily: T.fontSerif,
                 fontSize: 14,
