@@ -21,6 +21,14 @@ export interface Lesson {
   title: string;
   content: string;
   exercise: string;
+  realWorldExamples?: RealWorldExample[];
+}
+
+export interface RealWorldExample {
+  company: string;
+  title: string;
+  story: string;
+  takeaway: string;
 }
 
 export interface Quiz {
