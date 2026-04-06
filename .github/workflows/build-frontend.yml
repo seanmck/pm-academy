@@ -22,6 +22,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Log in to Azure Container Registry
         uses: azure/docker-login@v2
@@ -50,6 +52,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add k8s/frontend-deployment.yaml
-          git diff --cached --quiet || git commit -m "Update frontend image to ${GITHUB_SHA::7}"
-          git pull --rebase
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "Update frontend image to ${GITHUB_SHA::7}"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push rejected, retrying ($i/5)..."
+            sleep $((RANDOM % 5 + 2))
+          done
+          echo "Failed to push after 5 attempts" >&2
+          exit 1
