@@ -6,7 +6,21 @@ import { pool } from "../db.js";
 
 const router = Router();
 
-const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
+function getJwtSecret(): string {
+  if (process.env.JWT_SECRET) {
+    return process.env.JWT_SECRET;
+  }
+
+  if (process.env.NODE_ENV === "development") {
+    return "dev-secret-change-me";
+  }
+
+  throw new Error(
+    "JWT_SECRET must be set when NODE_ENV is not 'development'",
+  );
+}
+
+const JWT_SECRET = getJwtSecret();
 const JWT_EXPIRY = "7d";
 
 const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID;
