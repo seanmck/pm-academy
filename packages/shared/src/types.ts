@@ -1,8 +1,20 @@
+export interface Course {
+  id: string;
+  title: string;
+  description: string;
+  color: string;
+  category: string;
+  order: number;
+  modules: Module[];
+  caseStudyTiers?: CaseStudyTier[];
+}
+
 export interface Resource {
   type: "book" | "article";
   title: string;
   author: string;
   description: string;
+  url: string;
 }
 
 export interface Module {

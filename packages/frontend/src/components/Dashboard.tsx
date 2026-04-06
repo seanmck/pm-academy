@@ -1,18 +1,25 @@
 import React from "react";
-import { COURSE_DATA, CASE_STUDY_TIERS } from "@pm-academy/shared";
-import type { PersonalizedContent, CaseStudyProgress, CaseStudyTierId } from "@pm-academy/shared";
+import { quizKey } from "@pm-academy/shared";
+import type {
+  Course,
+  PersonalizedContent,
+  CaseStudyProgress,
+  CaseStudyTierId,
+} from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "../theme";
 
 type ViewState =
   | "onboarding"
-  | "dashboard"
-  | { module: number }
-  | { lesson: string }
-  | { quiz: number }
-  | { caseStudy: CaseStudyTierId }
-  | { simulation: string };
+  | "catalog"
+  | { course: string }
+  | { course: string; module: number }
+  | { course: string; lesson: string }
+  | { course: string; quiz: number }
+  | { course: string; caseStudy: CaseStudyTierId }
+  | { course: string; simulation: string };
 
 interface DashboardProps {
+  course: Course;
   profile: { domain: string | null } | null;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
   personalizedContent: PersonalizedContent[];
@@ -22,7 +29,7 @@ interface DashboardProps {
   onChangeDomain?: () => void;
 }
 
-const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];
+const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN"];
 
 const TIER_COLORS: Record<string, string> = {
   foundations: "#C4816E",
@@ -31,6 +38,7 @@ const TIER_COLORS: Record<string, string> = {
 };
 
 export default function Dashboard({
+  course,
   profile,
   progress,
   personalizedContent,
@@ -39,17 +47,21 @@ export default function Dashboard({
   onNavigate,
   onChangeDomain,
 }: DashboardProps) {
-  const totalLessons = 15;
-  const completedLessons = Object.values(progress).filter(
-    (p) => p.completed
+  const courseLessonIds = new Set(
+    course.modules.flatMap((m) => m.lessons.map((l) => l.id))
+  );
+  const totalLessons = courseLessonIds.size;
+  const completedLessons = Object.entries(progress).filter(
+    ([id, p]) => p.completed && courseLessonIds.has(id)
   ).length;
-  const completionPct = Math.round((completedLessons / totalLessons) * 100);
   const personalizing = profile?.domain && personalizingCount < totalLessons;
 
-  // Count quizzes done
-  const quizzesDone = COURSE_DATA.filter(
-    (mod) => progress[`quiz-${mod.id}`]?.quizScore != null
+  // Count quizzes done in this course
+  const quizzesDone = course.modules.filter(
+    (mod) => progress[quizKey(course.id, mod.id)]?.quizScore != null
   ).length;
+
+  const courseCaseStudyTiers = course.caseStudyTiers ?? [];
 
   return (
     <div
@@ -85,6 +97,27 @@ export default function Dashboard({
           }}
         />
 
+        {/* Breadcrumb */}
+        <div
+          onClick={() => onNavigate("catalog")}
+          style={{
+            fontFamily: T.fontSerif,
+            fontSize: 14,
+            color: T.accentDark,
+            cursor: "pointer",
+            marginBottom: 24,
+            display: "inline-block",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLDivElement).style.textDecoration = "underline";
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLDivElement).style.textDecoration = "none";
+          }}
+        >
+          ← Catalog
+        </div>
+
         {/* Header */}
         <div style={{ marginBottom: 32 }}>
           <div
@@ -108,7 +141,7 @@ export default function Dashboard({
               margin: "0 0 6px",
             }}
           >
-            Product Management Foundations
+            {course.title}
           </h1>
           <div
             style={{
@@ -118,7 +151,7 @@ export default function Dashboard({
               color: T.inkMuted,
             }}
           >
-            A self-paced syllabus in five modules
+            {course.description}
           </div>
         </div>
 
@@ -215,13 +248,12 @@ export default function Dashboard({
         </div>
 
         {/* Module list with case study cards */}
-        {COURSE_DATA.map((mod, i) => {
+        {course.modules.map((mod, i) => {
           const moduleLessons = mod.lessons;
           const completedInModule = moduleLessons.filter(
             (l) => progress[l.id]?.completed
           ).length;
-          const quizKey = `quiz-${mod.id}`;
-          const quizProgress = progress[quizKey];
+          const quizProgress = progress[quizKey(course.id, mod.id)];
 
           const statusText =
             completedInModule === 0
@@ -233,7 +265,7 @@ export default function Dashboard({
               : "";
 
           // Check if a case study should appear after this module
-          const caseStudyAfter = CASE_STUDY_TIERS.find(
+          const caseStudyAfter = courseCaseStudyTiers.find(
             (tier) =>
               tier.prerequisiteModules[tier.prerequisiteModules.length - 1] === mod.id
           );
@@ -249,7 +281,7 @@ export default function Dashboard({
                 />
               )}
               <div
-                onClick={() => onNavigate({ module: mod.id })}
+                onClick={() => onNavigate({ course: course.id, module: mod.id })}
                 style={{
                   position: "relative",
                   display: "flex",
@@ -337,7 +369,7 @@ export default function Dashboard({
                 const tierColor = TIER_COLORS[tier.id] || T.accentDark;
 
                 // Check unlock: all lessons in prerequisite modules must be complete
-                const prereqLessons = COURSE_DATA
+                const prereqLessons = course.modules
                   .filter((m) => tier.prerequisiteModules.includes(m.id))
                   .flatMap((m) => m.lessons);
                 const prereqCompleted = prereqLessons.filter(
@@ -367,7 +399,7 @@ export default function Dashboard({
                       }}
                     />
                     <div
-                      onClick={isUnlocked ? () => onNavigate({ caseStudy: tier.id }) : undefined}
+                      onClick={isUnlocked ? () => onNavigate({ course: course.id, caseStudy: tier.id }) : undefined}
                       style={{
                         background: isUnlocked ? `${tierColor}08` : T.paperAlt,
                         border: `1px solid ${isUnlocked ? `${tierColor}30` : T.paperRule}`,

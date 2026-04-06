@@ -1,7 +1,15 @@
-export { COURSE_DATA } from "./courseData.js";
+export { CATALOG, PM_FOUNDATIONS } from "./courses/index.js";
 export { VIDEOS } from "./videos.js";
-export { CASE_STUDY_TIERS } from "./caseStudies.js";
+export {
+  parseLessonId,
+  quizKey,
+  findCourse,
+  findModule,
+  findLesson,
+  findScenario,
+} from "./catalogUtils.js";
 export type {
+  Course,
   Resource,
   Module,
   Lesson,

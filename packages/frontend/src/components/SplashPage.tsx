@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
-import { COURSE_DATA } from "@pm-academy/shared";
+import { CATALOG } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "../theme";
 
 export default function SplashPage() {
@@ -255,7 +255,7 @@ export default function SplashPage() {
             Syllabus overview
           </div>
 
-          {COURSE_DATA.map((mod, i) => (
+          {CATALOG[0].modules.map((mod, i) => (
             <div key={mod.id}>
               <div
                 style={{
@@ -304,7 +304,7 @@ export default function SplashPage() {
                   </div>
                 </div>
               </div>
-              {i < COURSE_DATA.length - 1 && (
+              {i < CATALOG[0].modules.length - 1 && (
                 <div
                   style={{
                     height: 0.5,

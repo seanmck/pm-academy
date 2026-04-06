@@ -18,9 +18,10 @@ import {
 } from "./services/guestStorage";
 import { identifyUser, trackEvent, trackPageView } from "./analytics/posthog";
 import type { PersonalizedContent, CaseStudyProgress, CaseStudyTierId } from "@pm-academy/shared";
-import { COURSE_DATA, CASE_STUDY_TIERS } from "@pm-academy/shared";
-import { T, MODULE_COLORS } from "./theme";
+import { CATALOG, findCourse, findScenario, quizKey } from "@pm-academy/shared";
+import { T } from "./theme";
 import Onboarding from "./components/Onboarding";
+import CatalogView from "./components/CatalogView";
 import Dashboard from "./components/Dashboard";
 import ModuleView from "./components/ModuleView";
 import LessonView from "./components/LessonView";
@@ -33,12 +34,13 @@ import SplashPage from "./components/SplashPage";
 
 type ViewState =
   | "onboarding"
-  | "dashboard"
-  | { module: number }
-  | { lesson: string }
-  | { quiz: number }
-  | { caseStudy: CaseStudyTierId }
-  | { simulation: string };
+  | "catalog"
+  | { course: string }
+  | { course: string; module: number }
+  | { course: string; lesson: string }
+  | { course: string; quiz: number }
+  | { course: string; caseStudy: CaseStudyTierId }
+  | { course: string; simulation: string };
 
 function AuthBar() {
   const { isAuthenticated, user, logout, loginWithMicrosoft, loginWithGitHub } = useAuth();
@@ -169,8 +171,11 @@ function AuthBar() {
 function AppContent() {
   const { isAuthenticated, user } = useAuth();
 
-  const [view, setView] = useState<ViewState>("dashboard");
+  const [view, setView] = useState<ViewState>("catalog");
   const [profile, setProfile] = useState<{ domain: string | null } | null>(null);
+  const [personalizedCourses, setPersonalizedCourses] = useState<Set<string>>(
+    new Set()
+  );
   const [progress, setProgress] = useState<
     Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>
   >({});
@@ -190,12 +195,13 @@ function AppContent() {
   useEffect(() => {
     let path: string;
     if (view === "onboarding") path = "/onboarding";
-    else if (view === "dashboard") path = "/dashboard";
-    else if (typeof view === "object" && "module" in view) path = `/module/${view.module}`;
-    else if (typeof view === "object" && "lesson" in view) path = `/lesson/${view.lesson}`;
-    else if (typeof view === "object" && "quiz" in view) path = `/quiz/${view.quiz}`;
-    else if (typeof view === "object" && "caseStudy" in view) path = `/case-study/${view.caseStudy}`;
-    else if (typeof view === "object" && "simulation" in view) path = `/simulation/${view.simulation}`;
+    else if (view === "catalog") path = "/catalog";
+    else if (typeof view === "object" && "lesson" in view) path = `/${view.course}/lesson/${view.lesson}`;
+    else if (typeof view === "object" && "module" in view) path = `/${view.course}/module/${view.module}`;
+    else if (typeof view === "object" && "quiz" in view) path = `/${view.course}/quiz/${view.quiz}`;
+    else if (typeof view === "object" && "caseStudy" in view) path = `/${view.course}/case-study/${view.caseStudy}`;
+    else if (typeof view === "object" && "simulation" in view) path = `/${view.course}/simulation/${view.simulation}`;
+    else if (typeof view === "object" && "course" in view) path = `/${view.course}`;
     else path = "/unknown";
     trackPageView(path);
   }, [view]);
@@ -213,7 +219,7 @@ function AppContent() {
             setView("onboarding");
           } else {
             identifyUser("profile", { domain: p.domain, provider: user?.provider });
-            setView("dashboard");
+            setView("catalog");
           }
         } catch {
           setView("onboarding");
@@ -249,7 +255,7 @@ function AppContent() {
         setProgress(getGuestProgress());
         setCaseStudyProgress(getGuestCaseStudyProgress());
         setPersonalizedContent([]);
-        setView("dashboard");
+        setView("catalog");
       }
 
       setLoading(false);
@@ -257,13 +263,13 @@ function AppContent() {
     init();
   }, [isAuthenticated, user]);
 
-  const handleOnboardingComplete = useCallback((domain: string) => {
-    setProfile({ domain: domain || null });
-    identifyUser("profile", { domain, provider: user?.provider });
-    trackEvent("onboarding_completed", { domain });
-    // Trigger personalization in background if domain is set
-    if (domain) {
-      COURSE_DATA.forEach((mod) => {
+  const personalizeCourseLessons = useCallback(
+    (courseId: string) => {
+      if (personalizedCourses.has(courseId)) return;
+      const course = findCourse(courseId);
+      if (!course) return;
+      setPersonalizedCourses((prev) => new Set(prev).add(courseId));
+      course.modules.forEach((mod) => {
         mod.lessons.forEach((lesson) => {
           personalizeLesson(lesson.id)
             .then((res) => {
@@ -275,8 +281,15 @@ function AppContent() {
             .catch(() => {});
         });
       });
-    }
-    setView("dashboard");
+    },
+    [personalizedCourses]
+  );
+
+  const handleOnboardingComplete = useCallback((domain: string) => {
+    setProfile({ domain: domain || null });
+    identifyUser("profile", { domain, provider: user?.provider });
+    trackEvent("onboarding_completed", { domain });
+    setView("catalog");
   }, [user]);
 
   const handleMarkComplete = useCallback(async (lessonId: string) => {
@@ -296,20 +309,35 @@ function AppContent() {
   }, [isAuthenticated]);
 
   const handleQuizComplete = useCallback(
-    async (moduleId: number, result: { quizScore: number; quizTotal: number }) => {
-      const quizKey = `quiz-${moduleId}`;
+    async (
+      courseId: string,
+      moduleId: number,
+      result: { quizScore: number; quizTotal: number },
+    ) => {
+      const key = quizKey(courseId, moduleId);
       if (isAuthenticated) {
         try {
-          const entry = await updateProgress(quizKey, result);
-          setProgress((prev) => ({ ...prev, [quizKey]: entry }));
-          trackEvent("quiz_completed", { moduleId, score: result.quizScore, total: result.quizTotal });
+          const entry = await updateProgress(key, result);
+          setProgress((prev) => ({ ...prev, [key]: entry }));
+          trackEvent("quiz_completed", {
+            courseId,
+            moduleId,
+            score: result.quizScore,
+            total: result.quizTotal,
+          });
         } catch (e) {
           console.error("Failed to save quiz", e);
         }
       } else {
-        const entry = setGuestQuizScore(quizKey, result.quizScore, result.quizTotal);
-        setProgress((prev) => ({ ...prev, [quizKey]: entry }));
-        trackEvent("quiz_completed", { moduleId, score: result.quizScore, total: result.quizTotal, guest: true });
+        const entry = setGuestQuizScore(key, result.quizScore, result.quizTotal);
+        setProgress((prev) => ({ ...prev, [key]: entry }));
+        trackEvent("quiz_completed", {
+          courseId,
+          moduleId,
+          score: result.quizScore,
+          total: result.quizTotal,
+          guest: true,
+        });
       }
     },
     [isAuthenticated],
@@ -340,13 +368,24 @@ function AppContent() {
     setView("onboarding");
   }, []);
 
-  const handleNavigate = useCallback((newView: ViewState) => {
-    // Gate simulation behind auth
-    if (typeof newView === "object" && "simulation" in newView) {
-      if (requireAuth("Case study simulations")) return;
-    }
-    setView(newView);
-  }, [requireAuth]);
+  const handleNavigate = useCallback(
+    (newView: ViewState) => {
+      // Gate simulation behind auth
+      if (typeof newView === "object" && "simulation" in newView) {
+        if (requireAuth("Case study simulations")) return;
+      }
+      // Trigger lazy personalization when entering a course for the first time
+      if (
+        profile?.domain &&
+        typeof newView === "object" &&
+        "course" in newView
+      ) {
+        personalizeCourseLessons(newView.course);
+      }
+      setView(newView);
+    },
+    [requireAuth, profile, personalizeCourseLessons],
+  );
 
   const personalizingCount = personalizedContent.length;
 
@@ -372,26 +411,12 @@ function AppContent() {
 
   if (view === "onboarding" && isAuthenticated) {
     content = <Onboarding onComplete={handleOnboardingComplete} />;
-  } else if (view === "dashboard" || (view === "onboarding" && !isAuthenticated)) {
+  } else if (view === "catalog" || (view === "onboarding" && !isAuthenticated)) {
     content = (
-      <Dashboard
-        profile={profile}
+      <CatalogView
+        catalog={CATALOG}
         progress={progress}
-        personalizedContent={personalizedContent}
-        personalizingCount={personalizingCount}
-        caseStudyProgress={caseStudyProgress}
         onNavigate={handleNavigate}
-        onChangeDomain={isAuthenticated ? handleChangeDomain : undefined}
-      />
-    );
-  } else if (typeof view === "object" && "module" in view) {
-    content = (
-      <ModuleView
-        moduleId={view.module}
-        progress={progress}
-        personalizedContent={personalizedContent}
-        onNavigate={handleNavigate}
-        onOpenCoach={handleOpenCoach}
       />
     );
   } else if (typeof view === "object" && "lesson" in view) {
@@ -406,32 +431,47 @@ function AppContent() {
       />
     );
   } else if (typeof view === "object" && "quiz" in view) {
+    const courseId = view.course;
+    const moduleId = view.quiz;
     content = (
       <QuizView
-        moduleId={view.quiz}
+        courseId={courseId}
+        moduleId={moduleId}
         progress={progress}
-        onComplete={(result) => handleQuizComplete(view.quiz, result)}
+        onComplete={(result) => handleQuizComplete(courseId, moduleId, result)}
         onNavigate={handleNavigate}
       />
     );
+  } else if (typeof view === "object" && "module" in view) {
+    content = (
+      <ModuleView
+        courseId={view.course}
+        moduleId={view.module}
+        progress={progress}
+        personalizedContent={personalizedContent}
+        onNavigate={handleNavigate}
+        onOpenCoach={handleOpenCoach}
+      />
+    );
   } else if (typeof view === "object" && "caseStudy" in view) {
-    const tier = CASE_STUDY_TIERS.find((t) => t.id === view.caseStudy);
+    const course = findCourse(view.course);
+    const tier = course?.caseStudyTiers?.find((t) => t.id === view.caseStudy);
     if (tier) {
+      const courseId = view.course;
       content = (
         <ScenarioPicker
           tier={tier}
           caseStudyProgress={caseStudyProgress}
-          onSelectScenario={(scenarioId) => handleNavigate({ simulation: scenarioId })}
-          onBack={() => handleNavigate("dashboard")}
+          onSelectScenario={(scenarioId) =>
+            handleNavigate({ course: courseId, simulation: scenarioId })
+          }
+          onBack={() => handleNavigate({ course: courseId })}
         />
       );
     }
   } else if (typeof view === "object" && "simulation" in view) {
-    let scenario = null;
-    for (const tier of CASE_STUDY_TIERS) {
-      scenario = tier.scenarios.find((s) => s.id === view.simulation) ?? null;
-      if (scenario) break;
-    }
+    const courseId = view.course;
+    const scenario = findScenario(view.simulation);
     if (scenario) {
       content = (
         <SimulationView
@@ -447,7 +487,23 @@ function AppContent() {
               },
             ]);
           }}
-          onBack={() => handleNavigate({ caseStudy: scenario.tierId })}
+          onBack={() => handleNavigate({ course: courseId, caseStudy: scenario.tierId })}
+        />
+      );
+    }
+  } else if (typeof view === "object" && "course" in view) {
+    const course = findCourse(view.course);
+    if (course) {
+      content = (
+        <Dashboard
+          course={course}
+          profile={profile}
+          progress={progress}
+          personalizedContent={personalizedContent}
+          personalizingCount={personalizingCount}
+          caseStudyProgress={caseStudyProgress}
+          onNavigate={handleNavigate}
+          onChangeDomain={isAuthenticated ? handleChangeDomain : undefined}
         />
       );
     }
