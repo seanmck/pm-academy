@@ -200,6 +200,83 @@ export default function LessonView({
           ))}
         </div>
 
+        {/* Real-world examples */}
+        {!isPersonalized && lesson.realWorldExamples && lesson.realWorldExamples.length > 0 && (
+          <div style={{ marginBottom: 32 }}>
+            <div
+              style={{
+                fontFamily: T.fontSans,
+                fontSize: 11,
+                letterSpacing: 1,
+                textTransform: "uppercase",
+                color: MODULE_COLORS[moduleId - 1],
+                marginBottom: 16,
+              }}
+            >
+              Real-world examples
+            </div>
+            {lesson.realWorldExamples.map((ex, i) => (
+              <div
+                key={i}
+                style={{
+                  background: T.paperAlt,
+                  border: `0.5px solid ${T.paperRule}`,
+                  borderRadius: 8,
+                  padding: "20px 22px",
+                  marginBottom: 14,
+                }}
+              >
+                <div
+                  style={{
+                    fontFamily: T.fontSans,
+                    fontSize: 10,
+                    letterSpacing: 1.2,
+                    textTransform: "uppercase",
+                    color: T.inkMuted,
+                    marginBottom: 6,
+                  }}
+                >
+                  {ex.company}
+                </div>
+                <div
+                  style={{
+                    fontFamily: T.fontSerif,
+                    fontSize: 16,
+                    fontWeight: 500,
+                    color: T.ink,
+                    marginBottom: 10,
+                  }}
+                >
+                  {ex.title}
+                </div>
+                <p
+                  style={{
+                    fontFamily: T.fontSerif,
+                    fontSize: 14,
+                    lineHeight: 1.75,
+                    color: T.inkLight,
+                    margin: "0 0 12px",
+                  }}
+                >
+                  {ex.story}
+                </p>
+                <p
+                  style={{
+                    fontFamily: T.fontSerif,
+                    fontStyle: "italic",
+                    fontSize: 13,
+                    lineHeight: 1.7,
+                    color: T.inkMuted,
+                    margin: 0,
+                  }}
+                >
+                  Takeaway: {ex.takeaway}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Video */}
         {video && (
           <a
