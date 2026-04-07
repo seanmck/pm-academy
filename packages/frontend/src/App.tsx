@@ -42,6 +42,10 @@ type ViewState =
   | { course: string; caseStudy: CaseStudyTierId }
   | { course: string; simulation: string };
 
+const TM_FONT = "'Inter Tight', -apple-system, sans-serif";
+const TM_INK = "#15171A";
+const TM_RED = "#DC241F";
+
 function AuthBar() {
   const { isAuthenticated, user, logout, loginWithMicrosoft, loginWithGitHub } = useAuth();
   const [showMenu, setShowMenu] = useState(false);
@@ -51,25 +55,72 @@ function AuthBar() {
       <div
         style={{
           position: "fixed",
-          top: 12,
+          top: 16,
           right: 16,
           zIndex: 1000,
-          fontFamily: T.fontSerif,
-          fontSize: 13,
+          fontFamily: TM_FONT,
           display: "flex",
-          alignItems: "center",
-          gap: 12,
+          alignItems: "stretch",
+          gap: 8,
         }}
       >
-        <span style={{ color: T.inkLight }}>{user.displayName || user.email}</span>
-        <span
-          onClick={logout}
-          style={{ color: T.inkMuted, cursor: "pointer", fontStyle: "italic" }}
-          onMouseEnter={(e) => { e.currentTarget.style.textDecoration = "underline"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.textDecoration = "none"; }}
+        {/* User pill */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            background: "#FFFFFF",
+            border: `4px solid ${TM_INK}`,
+            padding: "8px 14px",
+            fontSize: 12,
+            fontWeight: 800,
+            letterSpacing: 0.5,
+            textTransform: "uppercase",
+            color: TM_INK,
+            boxShadow: `4px 4px 0 0 ${TM_INK}`,
+          }}
         >
-          sign out
-        </span>
+          <span
+            style={{
+              display: "inline-block",
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              background: TM_RED,
+              border: `2px solid ${TM_INK}`,
+            }}
+          />
+          {user.displayName || user.email}
+        </div>
+        {/* Sign out chip */}
+        <button
+          onClick={logout}
+          style={{
+            background: "#FFFFFF",
+            border: `4px solid ${TM_INK}`,
+            padding: "8px 14px",
+            fontFamily: TM_FONT,
+            fontSize: 12,
+            fontWeight: 800,
+            letterSpacing: 0.5,
+            textTransform: "uppercase",
+            color: TM_INK,
+            cursor: "pointer",
+            boxShadow: `4px 4px 0 0 ${TM_INK}`,
+            transition: "background 100ms ease, color 100ms ease",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = TM_INK;
+            e.currentTarget.style.color = "#FFFFFF";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = "#FFFFFF";
+            e.currentTarget.style.color = TM_INK;
+          }}
+        >
+          Sign Out
+        </button>
       </div>
     );
   }
@@ -78,37 +129,53 @@ function AuthBar() {
     <div
       style={{
         position: "fixed",
-        top: 12,
+        top: 16,
         right: 16,
         zIndex: 1000,
+        fontFamily: TM_FONT,
       }}
     >
-      <span
+      <button
         onClick={() => setShowMenu(!showMenu)}
         style={{
-          fontFamily: T.fontSerif,
-          fontStyle: "italic",
+          background: "#FFFFFF",
+          border: `4px solid ${TM_INK}`,
+          padding: "10px 16px",
+          fontFamily: TM_FONT,
           fontSize: 13,
-          color: T.accentDark,
+          fontWeight: 800,
+          letterSpacing: 0.5,
+          textTransform: "uppercase",
+          color: TM_INK,
           cursor: "pointer",
+          boxShadow: `5px 5px 0 0 ${TM_INK}`,
+          transition: "background 100ms ease, color 100ms ease, transform 100ms ease, box-shadow 100ms ease",
         }}
-        onMouseEnter={(e) => { e.currentTarget.style.textDecoration = "underline"; }}
-        onMouseLeave={(e) => { e.currentTarget.style.textDecoration = "none"; }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.background = TM_RED;
+          e.currentTarget.style.color = "#FFFFFF";
+          e.currentTarget.style.transform = "translate(-2px, -2px)";
+          e.currentTarget.style.boxShadow = `7px 7px 0 0 ${TM_INK}`;
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.background = "#FFFFFF";
+          e.currentTarget.style.color = TM_INK;
+          e.currentTarget.style.transform = "translate(0, 0)";
+          e.currentTarget.style.boxShadow = `5px 5px 0 0 ${TM_INK}`;
+        }}
       >
-        sign in
-      </span>
+        Sign In →
+      </button>
       {showMenu && (
         <div
           style={{
             position: "absolute",
-            top: 28,
+            top: 56,
             right: 0,
-            background: T.paper,
-            border: `0.5px solid ${T.paperRule}`,
-            borderRadius: 8,
-            padding: "8px 4px",
-            minWidth: 200,
-            boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+            background: "#FFFFFF",
+            border: `4px solid ${TM_INK}`,
+            minWidth: 220,
+            boxShadow: `5px 5px 0 0 ${TM_INK}`,
           }}
         >
           <div
@@ -117,20 +184,23 @@ function AuthBar() {
               try { await loginWithMicrosoft(); } catch { /* handled in context */ }
             }}
             style={{
-              padding: "8px 12px",
-              fontFamily: T.fontSans,
+              padding: "12px 16px",
+              fontFamily: TM_FONT,
               fontSize: 13,
-              color: T.ink,
+              fontWeight: 700,
+              letterSpacing: 0.5,
+              textTransform: "uppercase",
+              color: TM_INK,
               cursor: "pointer",
-              borderRadius: 4,
               display: "flex",
               alignItems: "center",
-              gap: 10,
+              gap: 12,
+              borderBottom: `2px solid ${TM_INK}`,
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = T.paperAlt; }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = "#F5F1E8"; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 21 21">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 21 21">
               <rect x="1" y="1" width="9" height="9" fill="#F25022" />
               <rect x="1" y="11" width="9" height="9" fill="#00A4EF" />
               <rect x="11" y="1" width="9" height="9" fill="#7FBA00" />
@@ -144,20 +214,22 @@ function AuthBar() {
               loginWithGitHub();
             }}
             style={{
-              padding: "8px 12px",
-              fontFamily: T.fontSans,
+              padding: "12px 16px",
+              fontFamily: TM_FONT,
               fontSize: 13,
-              color: T.ink,
+              fontWeight: 700,
+              letterSpacing: 0.5,
+              textTransform: "uppercase",
+              color: TM_INK,
               cursor: "pointer",
-              borderRadius: 4,
               display: "flex",
               alignItems: "center",
-              gap: 10,
+              gap: 12,
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = T.paperAlt; }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = "#F5F1E8"; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="#24292f">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" fill="#24292f">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
             </svg>
             GitHub
@@ -517,29 +589,42 @@ function AppContent() {
       <AuthBar />
       {content}
       {!inSimulation && !coachOpen && (
-        <div
+        <button
           onClick={() => handleOpenCoach()}
           style={{
             position: "fixed",
             bottom: 24,
             right: 24,
-            fontFamily: T.fontSerif,
-            fontStyle: "italic",
-            fontSize: 13,
-            color: T.accentDark,
-            background: T.paper,
-            border: `0.5px solid ${T.paperRule}`,
-            borderRadius: 20,
-            padding: "8px 16px",
+            fontFamily: "'Inter Tight', -apple-system, sans-serif",
+            fontSize: 14,
+            fontWeight: 800,
+            letterSpacing: 0.5,
+            textTransform: "uppercase",
+            color: "#15171A",
+            background: "#FFFFFF",
+            border: "4px solid #15171A",
+            borderRadius: 0,
+            padding: "12px 18px",
             cursor: "pointer",
             zIndex: 999,
-            transition: "background 150ms ease",
+            boxShadow: "5px 5px 0 0 #15171A",
+            transition: "transform 100ms ease, box-shadow 100ms ease, background 100ms ease, color 100ms ease",
           }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = T.paperAlt; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = T.paper; }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = "#DC241F";
+            e.currentTarget.style.color = "#FFFFFF";
+            e.currentTarget.style.transform = "translate(-2px, -2px)";
+            e.currentTarget.style.boxShadow = "7px 7px 0 0 #15171A";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = "#FFFFFF";
+            e.currentTarget.style.color = "#15171A";
+            e.currentTarget.style.transform = "translate(0, 0)";
+            e.currentTarget.style.boxShadow = "5px 5px 0 0 #15171A";
+          }}
         >
-          tutor
-        </div>
+          Ask a Tutor →
+        </button>
       )}
       {!inSimulation && isAuthenticated && (
         <CoachPanel

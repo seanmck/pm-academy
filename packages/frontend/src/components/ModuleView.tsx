@@ -1,10 +1,29 @@
 import React, { useState } from "react";
 import { findModule, quizKey } from "@pm-academy/shared";
 import type { PersonalizedContent, CaseStudyTierId } from "@pm-academy/shared";
-import { T, MODULE_COLORS } from "../theme";
+
+// Transit-map prototype palette — scoped to this file for now.
+const TRANSIT = {
+  paper: "#F5F1E8", // aged map cream
+  paperEdge: "#EBE5D4",
+  ink: "#15171A", // near-black
+  inkSoft: "#5A5E66",
+  inkMuted: "#8A8E96",
+  rule: "#1A1C20",
+  white: "#FFFFFF",
+  // Classic London Underground line colors
+  lines: [
+    "#DC241F", // Central — red
+    "#003688", // Piccadilly — dark blue
+    "#00782A", // District — green
+    "#FFD329", // Circle — yellow
+    "#0098D4", // Victoria — light blue
+  ],
+  fontSans:
+    "'Inter Tight', -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+};
 
 const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];
-const ROMAN = ["i", "ii", "iii", "iv", "v"];
 
 type ViewState =
   | "onboarding"
@@ -31,422 +50,492 @@ export default function ModuleView({
   progress,
   personalizedContent,
   onNavigate,
-  onOpenCoach,
 }: ModuleViewProps) {
   const mod = findModule(courseId, moduleId)!;
   const quizProgress = progress[quizKey(courseId, mod.id)];
   const personalizedIds = new Set(personalizedContent.map((p) => p.lessonId));
   const modIndex = mod.id - 1;
+  const lineColor = TRANSIT.lines[modIndex % TRANSIT.lines.length];
   const [resourcesExpanded, setResourcesExpanded] = useState(false);
 
+  // Geometry for the "line" running through the lessons
+  const STATION_X = 64; // px from card's left padding
+  const LINE_WIDTH = 14;
+
   return (
-    <div style={{ background: T.paperAlt, minHeight: "100vh", padding: "40px 24px" }}>
+    <div
+      style={{
+        background: TRANSIT.paper,
+        minHeight: "100vh",
+        padding: "40px 24px",
+        fontFamily: TRANSIT.fontSans,
+        color: TRANSIT.ink,
+      }}
+    >
       <style>{`
-        @media (max-width: 600px) {
-          .margin-line { display: none !important; }
-        }
+        .tm-lesson:hover .tm-lesson-title { text-decoration: underline; }
+        .tm-link:hover { text-decoration: underline; }
       `}</style>
 
-      <div
-        style={{
-          maxWidth: 720,
-          margin: "0 auto",
-          background: T.paper,
-          border: `0.5px solid ${T.paperRule}`,
-          borderRadius: 12,
-          padding: "40px 40px 40px 100px",
-          position: "relative",
-        }}
-      >
-        {/* Margin line */}
-        <div
-          className="margin-line"
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: 72,
-            width: 1.5,
-            background: T.marginLine,
-            opacity: 0.6,
-          }}
-        />
-
+      <div style={{ maxWidth: 760, margin: "0 auto" }}>
         {/* Breadcrumb */}
-        <div
+        <button
+          className="tm-link"
           onClick={() => onNavigate({ course: courseId })}
           style={{
-            color: T.accentDark,
+            background: "none",
+            border: "none",
+            padding: 0,
             cursor: "pointer",
-            fontSize: 14,
-            fontFamily: T.fontSerif,
-            marginBottom: 32,
-            display: "inline-block",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.textDecoration = "underline";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.textDecoration = "none";
+            color: TRANSIT.ink,
+            fontFamily: TRANSIT.fontSans,
+            fontSize: 11,
+            fontWeight: 700,
+            letterSpacing: 1.5,
+            textTransform: "uppercase",
+            marginBottom: 28,
           }}
         >
           ← Syllabus
-        </div>
+        </button>
 
-        {/* Module header */}
-        <div style={{ marginBottom: 40, position: "relative" }}>
-          {/* Large module number in margin */}
+        {/* Full-bleed destination-board header */}
+        <div
+          style={{
+            background: lineColor,
+            color: TRANSIT.white,
+            padding: "32px 36px 36px",
+            border: `4px solid ${TRANSIT.rule}`,
+            position: "relative",
+            display: "flex",
+            alignItems: "stretch",
+            gap: 24,
+            marginBottom: 0,
+          }}
+        >
+          {/* Giant module number */}
           <div
             style={{
-              position: "absolute",
-              left: -44,
-              top: 0,
-              fontFamily: T.fontSerif,
-              fontSize: 32,
-              fontWeight: 500,
-              color: MODULE_COLORS[modIndex],
-              lineHeight: 1,
-              transform: "translateX(-50%)",
+              fontSize: 180,
+              fontWeight: 900,
+              lineHeight: 0.78,
+              letterSpacing: -8,
+              color: TRANSIT.white,
+              flexShrink: 0,
+              fontVariantNumeric: "tabular-nums",
             }}
           >
-            {mod.id}
+            {String(mod.id).padStart(2, "0")}
           </div>
 
-          {/* "MODULE THREE" label */}
           <div
             style={{
-              fontFamily: T.fontSans,
-              fontSize: 10,
-              letterSpacing: 1.5,
-              color: T.inkMuted,
+              flex: 1,
+              minWidth: 0,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              paddingTop: 6,
+              paddingBottom: 4,
+            }}
+          >
+            <div
+              style={{
+                fontSize: 11,
+                fontWeight: 800,
+                letterSpacing: 2.5,
+                textTransform: "uppercase",
+                color: TRANSIT.white,
+                opacity: 0.85,
+                marginBottom: 8,
+                borderBottom: `3px solid ${TRANSIT.white}`,
+                paddingBottom: 8,
+                display: "inline-block",
+                alignSelf: "flex-start",
+              }}
+            >
+              Module {MODULE_WORDS[modIndex]} · Line {mod.id}
+            </div>
+            <h1
+              style={{
+                margin: 0,
+                fontSize: 44,
+                fontWeight: 900,
+                letterSpacing: -1.2,
+                lineHeight: 0.95,
+                color: TRANSIT.white,
+                textTransform: "uppercase",
+              }}
+            >
+              {mod.title}
+            </h1>
+            <p
+              style={{
+                fontSize: 14,
+                lineHeight: 1.5,
+                color: TRANSIT.white,
+                opacity: 0.92,
+                margin: "14px 0 0",
+                maxWidth: 520,
+                fontWeight: 500,
+              }}
+            >
+              {mod.description}
+            </p>
+          </div>
+        </div>
+
+        {/* The line + stations — joined to header, no top border */}
+        <div
+          style={{
+            background: TRANSIT.white,
+            border: `4px solid ${TRANSIT.rule}`,
+            borderTop: "none",
+            padding: "28px 36px 36px",
+            position: "relative",
+          }}
+        >
+          {/* Section label */}
+          <div
+            style={{
+              fontSize: 11,
+              fontWeight: 800,
+              letterSpacing: 2.5,
               textTransform: "uppercase",
-              marginBottom: 8,
+              color: TRANSIT.ink,
+              marginBottom: 20,
+              display: "inline-block",
+              background: TRANSIT.ink,
+              color: TRANSIT.white,
+              padding: "5px 10px",
             }}
           >
-            Module {MODULE_WORDS[modIndex]}
+            {mod.lessons.length} Stops →
           </div>
 
-          {/* Module title */}
-          <h1
-            style={{
-              fontFamily: T.fontSerif,
-              fontSize: 24,
-              fontWeight: 500,
-              color: T.ink,
-              margin: "0 0 10px",
-              lineHeight: 1.3,
-            }}
-          >
-            {mod.title}
-          </h1>
+          {/* Stations container */}
+          <div style={{ position: "relative" }}>
+            {/* The line itself */}
+            <div
+              style={{
+                position: "absolute",
+                left: STATION_X - LINE_WIDTH / 2,
+                top: 18,
+                bottom: 18,
+                width: LINE_WIDTH,
+                background: lineColor,
+              }}
+            />
 
-          {/* Module description */}
-          <p
-            style={{
-              fontFamily: T.fontSerif,
-              fontStyle: "italic",
-              fontSize: 14,
-              color: T.inkMuted,
-              margin: 0,
-              lineHeight: 1.6,
-            }}
-          >
-            {mod.description}
-          </p>
-        </div>
+            {mod.lessons.map((lesson, idx) => {
+              const isCompleted = progress[lesson.id]?.completed;
+              const isPersonalized = personalizedIds.has(lesson.id);
 
-        {/* Lesson list */}
-        <div>
-          {mod.lessons.map((lesson, idx) => {
-            const isCompleted = progress[lesson.id]?.completed;
-            const isPersonalized = personalizedIds.has(lesson.id);
-
-            return (
-              <div
-                key={lesson.id}
-                onClick={() => onNavigate({ course: courseId, lesson: lesson.id })}
-                style={{
-                  position: "relative",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "14px 0",
-                  borderBottom: `0.5px solid ${T.paperRule}`,
-                  cursor: "pointer",
-                }}
-                onMouseEnter={(e) => {
-                  const title = e.currentTarget.querySelector(".lesson-title") as HTMLElement;
-                  if (title) title.style.color = T.accentDark;
-                }}
-                onMouseLeave={(e) => {
-                  const title = e.currentTarget.querySelector(".lesson-title") as HTMLElement;
-                  if (title) title.style.color = T.ink;
-                }}
-              >
-                {/* Roman numeral in margin */}
+              return (
                 <div
+                  key={lesson.id}
+                  className="tm-lesson"
+                  onClick={() =>
+                    onNavigate({ course: courseId, lesson: lesson.id })
+                  }
                   style={{
-                    position: "absolute",
-                    left: -44,
-                    fontFamily: T.fontSerif,
-                    fontSize: 13,
-                    fontWeight: 400,
-                    color: T.inkMuted,
-                    textAlign: "right",
-                    width: 28,
-                    transform: "translateX(-50%)",
+                    position: "relative",
+                    display: "flex",
+                    alignItems: "flex-start",
+                    padding: "14px 0",
+                    cursor: "pointer",
                   }}
                 >
-                  {ROMAN[idx] ?? idx + 1}
-                </div>
-
-                {/* Lesson title + summary */}
-                <div style={{ flex: 1, minWidth: 0 }}>
+                  {/* Station marker */}
                   <div
-                    className="lesson-title"
                     style={{
-                      fontFamily: T.fontSerif,
-                      fontSize: 14,
-                      fontWeight: 500,
-                      color: T.ink,
-                      transition: "color 150ms ease",
+                      position: "relative",
+                      width: STATION_X * 2,
+                      flexShrink: 0,
+                      display: "flex",
+                      justifyContent: "center",
+                      paddingTop: 2,
                     }}
                   >
-                    {lesson.title}
-                  </div>
-                  {lesson.summary && (
                     <div
                       style={{
-                        fontFamily: T.fontSerif,
-                        fontStyle: "italic",
-                        fontSize: 13,
-                        color: T.inkMuted,
-                        marginTop: 4,
-                        lineHeight: 1.5,
+                        width: 30,
+                        height: 30,
+                        borderRadius: "50%",
+                        background: isCompleted ? lineColor : TRANSIT.white,
+                        border: `6px solid ${TRANSIT.rule}`,
+                        boxSizing: "border-box",
+                        zIndex: 1,
                       }}
-                    >
-                      {lesson.summary}
-                    </div>
-                  )}
-                </div>
+                    />
+                  </div>
 
-                {/* Right side status */}
-                <div style={{ flexShrink: 0, marginLeft: 16 }}>
-                  {isCompleted && !isPersonalized && (
-                    <span
+                  {/* Lesson content */}
+                  <div style={{ flex: 1, minWidth: 0, paddingRight: 12 }}>
+                    <div
                       style={{
-                        fontFamily: T.fontSerif,
-                        fontStyle: "italic",
-                        fontSize: 13,
-                        color: T.success,
+                        display: "flex",
+                        alignItems: "baseline",
+                        gap: 10,
+                        flexWrap: "wrap",
                       }}
                     >
-                      reviewed ✓
-                    </span>
-                  )}
-                  {isPersonalized && (
-                    <span
-                      style={{
-                        fontFamily: T.fontSerif,
-                        fontStyle: "italic",
-                        fontSize: 13,
-                        color: T.accentWarm,
-                      }}
-                    >
-                      tailored
-                    </span>
-                  )}
+                      <span
+                        style={{
+                          fontSize: 10,
+                          fontWeight: 800,
+                          letterSpacing: 1.5,
+                          color: TRANSIT.inkMuted,
+                        }}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className="tm-lesson-title"
+                        style={{
+                          fontSize: 22,
+                          fontWeight: 800,
+                          color: TRANSIT.ink,
+                          letterSpacing: -0.5,
+                          textTransform: "uppercase",
+                          lineHeight: 1.05,
+                        }}
+                      >
+                        {lesson.title}
+                      </span>
+                      {isPersonalized && (
+                        <span
+                          style={{
+                            display: "inline-block",
+                            background: TRANSIT.ink,
+                            color: TRANSIT.white,
+                            fontSize: 9,
+                            fontWeight: 800,
+                            letterSpacing: 1,
+                            textTransform: "uppercase",
+                            padding: "3px 7px",
+                          }}
+                        >
+                          Tailored
+                        </span>
+                      )}
+                      {isCompleted && (
+                        <span
+                          style={{
+                            display: "inline-block",
+                            border: `2px solid ${lineColor}`,
+                            color: lineColor,
+                            fontSize: 9,
+                            fontWeight: 800,
+                            letterSpacing: 1,
+                            textTransform: "uppercase",
+                            padding: "1px 6px",
+                          }}
+                        >
+                          ✓ Visited
+                        </span>
+                      )}
+                    </div>
+                    {lesson.summary && (
+                      <div
+                        style={{
+                          fontSize: 14,
+                          lineHeight: 1.5,
+                          color: TRANSIT.inkSoft,
+                          marginTop: 4,
+                        }}
+                      >
+                        {lesson.summary}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Interchange station: the exam */}
+            <div
+              onClick={() => onNavigate({ course: courseId, quiz: moduleId })}
+              style={{
+                position: "relative",
+                display: "flex",
+                alignItems: "flex-start",
+                padding: "18px 0 4px",
+                cursor: "pointer",
+              }}
+            >
+              <div
+                style={{
+                  position: "relative",
+                  width: STATION_X * 2,
+                  flexShrink: 0,
+                  display: "flex",
+                  justifyContent: "center",
+                  paddingTop: 2,
+                }}
+              >
+                {/* Interchange marker — larger, white-filled, black-ringed */}
+                <div
+                  style={{
+                    width: 44,
+                    height: 44,
+                    borderRadius: "50%",
+                    background: TRANSIT.white,
+                    border: `8px solid ${TRANSIT.rule}`,
+                    boxSizing: "border-box",
+                    zIndex: 1,
+                  }}
+                />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 800,
+                    letterSpacing: 2,
+                    textTransform: "uppercase",
+                    color: TRANSIT.inkMuted,
+                    marginBottom: 4,
+                  }}
+                >
+                  Interchange · Module exam
+                </div>
+                <div
+                  style={{
+                    fontSize: 26,
+                    fontWeight: 900,
+                    color: TRANSIT.ink,
+                    textTransform: "uppercase",
+                    letterSpacing: -0.6,
+                    lineHeight: 1,
+                  }}
+                >
+                  {quizProgress?.quizScore != null
+                    ? `Retake — ${quizProgress.quizScore}/${quizProgress.quizTotal}`
+                    : "Begin Exam →"}
                 </div>
               </div>
-            );
-          })}
+            </div>
+          </div>
         </div>
 
-        {/* Additional resources */}
+        {/* Further reading — collapsible */}
         {mod.resources.length > 0 && (
-          <div style={{ marginTop: 36 }}>
+          <div style={{ marginTop: 28 }}>
             <button
               onClick={() => setResourcesExpanded((v) => !v)}
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 8,
+                gap: 10,
                 background: "none",
                 border: "none",
                 padding: 0,
                 cursor: "pointer",
-                fontFamily: T.fontSans,
-                fontSize: 10,
+                fontFamily: TRANSIT.fontSans,
+                fontSize: 11,
+                fontWeight: 800,
                 letterSpacing: 1.5,
-                color: T.inkMuted,
+                color: TRANSIT.ink,
                 textTransform: "uppercase",
-                marginBottom: resourcesExpanded ? 16 : 0,
               }}
               aria-expanded={resourcesExpanded}
             >
               <span
                 style={{
                   display: "inline-block",
-                  transform: resourcesExpanded ? "rotate(90deg)" : "rotate(0deg)",
-                  transition: "transform 150ms ease",
-                  fontSize: 9,
+                  width: 14,
+                  height: 14,
+                  background: lineColor,
+                  color: TRANSIT.white,
+                  textAlign: "center",
+                  lineHeight: "14px",
+                  fontSize: 10,
                 }}
               >
-                ▶
+                {resourcesExpanded ? "−" : "+"}
               </span>
               Further reading ({mod.resources.length})
             </button>
 
-            {resourcesExpanded && mod.resources.map((resource, idx) => (
-              <a
-                key={idx}
-                href={resource.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "block",
-                  padding: "12px 0",
-                  borderBottom:
-                    idx < mod.resources.length - 1
-                      ? `0.5px solid ${T.paperRule}`
-                      : "none",
-                  textDecoration: "none",
-                  color: "inherit",
-                }}
-                onMouseEnter={(e) => {
-                  const title = e.currentTarget.querySelector(
-                    ".resource-title",
-                  ) as HTMLElement;
-                  if (title) title.style.color = T.accentDark;
-                }}
-                onMouseLeave={(e) => {
-                  const title = e.currentTarget.querySelector(
-                    ".resource-title",
-                  ) as HTMLElement;
-                  if (title) title.style.color = T.ink;
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                  <span
+            {resourcesExpanded && (
+              <div style={{ marginTop: 14 }}>
+                {mod.resources.map((resource, idx) => (
+                  <a
+                    key={idx}
+                    href={resource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tm-link"
                     style={{
-                      fontFamily: T.fontSerif,
-                      fontStyle: "italic",
-                      fontSize: 11,
-                      color: MODULE_COLORS[modIndex],
-                      flexShrink: 0,
+                      display: "block",
+                      padding: "12px 0",
+                      borderTop: `2px solid ${TRANSIT.rule}`,
+                      borderBottom:
+                        idx === mod.resources.length - 1
+                          ? `2px solid ${TRANSIT.rule}`
+                          : "none",
+                      textDecoration: "none",
+                      color: TRANSIT.ink,
                     }}
                   >
-                    {resource.type === "book" ? "book" : "article"}
-                  </span>
-                  <span
-                    className="resource-title"
-                    style={{
-                      fontFamily: T.fontSerif,
-                      fontSize: 14,
-                      fontWeight: 500,
-                      color: T.ink,
-                      transition: "color 150ms ease",
-                    }}
-                  >
-                    {resource.title}
-                  </span>
-                </div>
-                <div
-                  style={{
-                    fontFamily: T.fontSerif,
-                    fontSize: 13,
-                    color: T.inkLight,
-                    marginTop: 2,
-                    paddingLeft: 0,
-                  }}
-                >
-                  {resource.author}
-                </div>
-                <div
-                  style={{
-                    fontFamily: T.fontSerif,
-                    fontStyle: "italic",
-                    fontSize: 13,
-                    color: T.inkMuted,
-                    marginTop: 4,
-                    lineHeight: 1.5,
-                  }}
-                >
-                  {resource.description}
-                </div>
-              </a>
-            ))}
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "baseline",
+                        gap: 10,
+                      }}
+                    >
+                      <span
+                        style={{
+                          background: lineColor,
+                          color: TRANSIT.white,
+                          fontSize: 9,
+                          fontWeight: 800,
+                          letterSpacing: 1,
+                          textTransform: "uppercase",
+                          padding: "3px 7px",
+                        }}
+                      >
+                        {resource.type === "book" ? "Book" : "Article"}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: 15,
+                          fontWeight: 700,
+                          color: TRANSIT.ink,
+                        }}
+                      >
+                        {resource.title}
+                      </span>
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 13,
+                        color: TRANSIT.inkSoft,
+                        marginTop: 4,
+                      }}
+                    >
+                      {resource.author}
+                    </div>
+                    {resource.description && (
+                      <div
+                        style={{
+                          fontSize: 13,
+                          color: TRANSIT.inkSoft,
+                          marginTop: 4,
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        {resource.description}
+                      </div>
+                    )}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         )}
-
-        {/* Module exam */}
-        <div
-          style={{
-            background: T.paperAlt,
-            border: `0.5px solid ${T.paperRule}`,
-            borderRadius: 8,
-            padding: 20,
-            marginTop: 32,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <div>
-              {/* Label */}
-              <div
-                style={{
-                  fontFamily: T.fontSans,
-                  fontSize: 10,
-                  letterSpacing: 1.5,
-                  color: T.inkMuted,
-                  textTransform: "uppercase",
-                  marginBottom: 6,
-                }}
-              >
-                Module exam
-              </div>
-
-              {/* Details */}
-              <div
-                style={{
-                  fontFamily: T.fontSerif,
-                  fontStyle: "italic",
-                  fontSize: 13,
-                  color: T.inkMuted,
-                }}
-              >
-                {quizProgress?.quizScore != null
-                  ? `Score: ${quizProgress.quizScore}/${quizProgress.quizTotal}`
-                  : "3 questions"}
-              </div>
-            </div>
-
-            {/* Text link button */}
-            <div
-              onClick={() => onNavigate({ course: courseId, quiz: moduleId })}
-              style={{
-                fontFamily: T.fontSerif,
-                fontSize: 14,
-                color: T.accentDark,
-                cursor: "pointer",
-                textDecoration: "none",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.textDecoration = "underline";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.textDecoration = "none";
-              }}
-            >
-              {quizProgress?.quizScore != null ? "Retake" : "Begin exam"}
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );
