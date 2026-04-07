@@ -20,6 +20,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:1-1",
           moduleId: 1,
           title: "What is Product Management?",
+          summary:
+            "The intersection of business, technology, and UX — and why PMs lead through influence rather than authority.",
           content:
             "Product management sits at the intersection of business, technology, and user experience. A product manager is responsible for the strategy, roadmap, and feature definition of a product.\n\n• Business: PMs ensure the product delivers value to the company — revenue, retention, market share.\n• Technology: PMs work with engineers to understand what's feasible, estimate effort, and make trade-offs.\n• User Experience: PMs advocate for the user, ensuring the product solves real problems in an intuitive way.\n\nThe PM doesn't manage people — they manage the product. They influence through communication, data, and trust rather than authority. A PM's job is to make sure the right product gets built, for the right audience, at the right time.\n\nKey responsibilities include: defining the product vision, gathering and prioritizing requirements, working cross-functionally with engineering/design/marketing, and measuring success through metrics.",
           exercise:
@@ -47,6 +49,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:1-2",
           moduleId: 1,
           title: "Types of Product Managers",
+          summary:
+            "How the PM role shifts across startup, growth, and enterprise stages, and what specializations like Growth, Platform, and Technical PM actually do day-to-day.",
           content:
             "Not all PM roles are the same. The scope, focus, and day-to-day work vary significantly based on company stage and specialization.\n\nBy company stage:\n• Startup PM: Wears many hats. Closer to founder-mode — handles strategy, research, and sometimes design or marketing. Moves fast with less process.\n• Growth-stage PM: More defined role. Works within an established team structure. Focuses on scaling what works and finding new growth levers.\n• Enterprise PM: Operates in a large organization with many stakeholders. More process, more politics, more coordination. Often manages a specific feature area or platform.\n\nBy focus area:\n• Growth PM: Focuses on acquisition, activation, retention metrics. Runs experiments and optimizes funnels.\n• Platform PM: Manages internal tools, APIs, or infrastructure that other teams build on.\n• Data PM: Focuses on data products, analytics platforms, or ML-powered features.\n• Technical PM: Works on deeply technical products (developer tools, infrastructure). Often has an engineering background.\n\nUnderstanding these distinctions helps you identify where you fit and what skills to develop.",
           exercise:
@@ -74,6 +78,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:1-3",
           moduleId: 1,
           title: "The PM Toolkit",
+          summary:
+            "The Discover → Define → Prioritize → Measure lifecycle that every PM runs on repeat, plus the soft skills that hold it together.",
           content:
             "Every PM needs a core set of skills and practices that form a repeatable cycle. This toolkit isn't about specific tools (Jira, Figma, etc.) — it's about the underlying disciplines.\n\nThe PM Lifecycle:\n1. Discover: Understand the problem space. Talk to users, analyze data, study the market. The goal is to find problems worth solving.\n2. Define: Translate discovery insights into clear requirements. Write user stories, define success metrics, create wireframes or specs.\n3. Prioritize: You'll always have more ideas than capacity. Use frameworks (RICE, MoSCoW, Value vs. Effort) to decide what to build first.\n4. Measure: After shipping, measure the impact. Did it move the metrics you defined? What did you learn?\n\nThis cycle repeats continuously. Good PMs run multiple cycles in parallel across different features and timeframes.\n\nEssential soft skills:\n• Communication (written and verbal)\n• Stakeholder management\n• Decision-making under uncertainty\n• Saying \"no\" with empathy and data",
           exercise:
@@ -182,6 +188,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:2-1",
           moduleId: 2,
           title: "Why Discovery Matters",
+          summary:
+            "Why skipping discovery is the most common cause of product failure, and the four risks (value, usability, feasibility, viability) good discovery uncovers.",
           content:
             "Discovery is the process of understanding the problem before committing to a solution. It's the most important phase of product development — and the most commonly skipped.\n\nWhy teams skip discovery:\n• Pressure to ship quickly\n• Overconfidence in their understanding of the problem\n• Stakeholders who come with solutions, not problems\n• Fear that research will slow things down\n\nWhat happens without discovery:\n• You build the wrong thing (most common cause of product failure)\n• You solve a real problem but in a way users don't adopt\n• You invest months of engineering time on low-impact work\n\nThe risk curve: Risk is highest at the start of a project when you know the least. Discovery front-loads learning, reducing risk before you commit expensive engineering resources. Every hour of discovery can save 10-100 hours of building the wrong thing.\n\nGood discovery answers four questions:\n1. Is this a real problem? (Value risk)\n2. Can users figure out how to use it? (Usability risk)\n3. Can we build it? (Feasibility risk)\n4. Does it work for our business? (Viability risk)",
           exercise:
@@ -209,6 +217,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:2-2",
           moduleId: 2,
           title: "User Interview Fundamentals",
+          summary:
+            "How to structure a 60-minute interview that surfaces real pain points, and the principles — past behavior, follow the energy, use silence — that separate signal from noise.",
           content:
             "User interviews are the most powerful discovery tool available. A single well-conducted interview can reveal insights that months of analytics cannot.\n\nInterview structure (60 minutes):\n• Warm-up (5 min): Build rapport. Ask about their role, background.\n• Context (15 min): Understand their current workflow. \"Walk me through how you currently do X.\"\n• Deep dive (25 min): Explore pain points, workarounds, and unmet needs. \"What's the hardest part about that?\"\n• Wrap-up (10 min): Summarize what you heard. Ask if there's anything you missed.\n• Buffer (5 min): They often share the most valuable insight as they're leaving.\n\nKey principles:\n• Ask about past behavior, not future predictions (\"Tell me about the last time...\" not \"Would you use...\")\n• Follow the energy — when they get animated about something, go deeper\n• Silence is your friend — resist the urge to fill pauses\n• Never pitch your solution during an interview\n• Take verbatim notes — their exact words matter more than your interpretation\n\nHow many interviews? 5-8 interviews typically surface 80% of major themes. You'll know you've done enough when you stop hearing new information.",
           exercise:
@@ -236,6 +246,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:2-3",
           moduleId: 2,
           title: "Other Discovery Methods",
+          summary:
+            "The quantitative, qualitative, and market-research tools beyond interviews — and why triangulating across methods produces stronger insights than any single one.",
           content:
             "Interviews are powerful but they're just one tool. Strong discovery triangulates insights from multiple sources.\n\nQuantitative data:\n• Product analytics (usage patterns, drop-off points, feature adoption)\n• Surveys (large-sample validation of qualitative findings)\n• A/B tests (behavioral evidence of preferences)\n• Support ticket analysis (frequency and severity of reported issues)\n\nQualitative research:\n• User interviews (deep individual understanding)\n• Usability testing (watch users attempt tasks with your product)\n• Contextual inquiry (observe users in their natural environment)\n• Diary studies (users log their experiences over days/weeks)\n\nMarket research:\n• Competitive analysis (what alternatives exist, where do they fall short)\n• Market sizing (how big is the opportunity)\n• Industry reports and trends\n• Expert interviews\n\nTriangulation: No single method gives you the full picture. The strongest insights come from seeing the same pattern across multiple methods. If your analytics show a drop-off, your interviews reveal confusion, and your competitor solves it differently — you have a strong signal.\n\nChoose methods based on what you need to learn, not what's easiest to do.",
           exercise:
@@ -337,6 +349,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:3-1",
           moduleId: 3,
           title: "Why Prioritization is Hard",
+          summary:
+            "The four traps that derail prioritization — HiPPO, recency, squeaky wheel, sunk cost — and why 'just do everything' always loses.",
           content:
             "Prioritization is the skill that separates good PMs from great ones. It's hard because it requires saying \"no\" (or \"not now\") to things that seem valuable.\n\nCommon prioritization traps:\n\n• HiPPO (Highest Paid Person's Opinion): The CEO wants it, so it goes to the top. This feels safe but often leads to a roadmap driven by one person's intuition rather than data and user needs.\n\n• Recency Bias: The last customer call, the latest support ticket, or yesterday's competitor launch feels more urgent than it is. Recent inputs get disproportionate weight.\n\n• Squeaky Wheel: The loudest customer or stakeholder gets their feature prioritized, regardless of whether it represents the broader user base.\n\n• Sunk Cost: \"We've already invested so much in this\" is never a reason to continue. Evaluate every investment based on future value, not past spend.\n\nWhy \"just do everything\" doesn't work:\n• Teams that try to do everything do nothing well\n• Context switching destroys engineering velocity\n• Without focus, you can't measure what's actually working\n• Users get confused by unfocused products\n\nThe goal isn't to find the \"right\" answer — it's to make defensible decisions that you can articulate and revisit.",
           exercise:
@@ -364,6 +378,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:3-2",
           moduleId: 3,
           title: "Prioritization Frameworks",
+          summary:
+            "Three working frameworks — RICE, Value vs. Effort, and MoSCoW — and when each one earns its keep.",
           content:
             "Frameworks give you a structured way to compare options. No framework is perfect — the value is in forcing explicit trade-offs.\n\nRICE Scoring:\n• Reach: How many users will this impact in a given period?\n• Impact: How much will it impact each user? (Scored 1-3)\n• Confidence: How sure are you about these estimates? (Percentage)\n• Effort: How many person-months of work? (Lower is better)\n• Score = (Reach × Impact × Confidence) / Effort\n\nValue vs. Effort Matrix (2×2):\n• Plot features on a grid with Value (y-axis) and Effort (x-axis)\n• Quick Wins (high value, low effort) — do first\n• Big Bets (high value, high effort) — plan carefully\n• Fill-ins (low value, low effort) — do if time permits\n• Money Pit (low value, high effort) — avoid\n\nMoSCoW Method:\n• Must have: Non-negotiable for this release\n• Should have: Important but not critical\n• Could have: Nice to have\n• Won't have: Explicitly out of scope (this time)\n\nThe best PMs don't rely on a single framework. They use frameworks to structure thinking, then apply judgment.",
           exercise:
@@ -391,6 +407,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:3-3",
           moduleId: 3,
           title: "Communicating Priorities",
+          summary:
+            "The Now / Next / Later format, how to say 'no' without burning capital, and tactics for keeping stakeholders aligned as priorities shift.",
           content:
             "A prioritization decision is only as good as your ability to communicate it. The most rigorous RICE scoring is useless if stakeholders don't understand or trust it.\n\nThe Now / Next / Later framework:\n• Now: What we're building this sprint/cycle. Committed, in progress.\n• Next: What we're planning for the following cycle. Scoped, estimated, ready to go.\n• Later: Validated ideas we intend to pursue, but haven't committed to timing.\n\nThis is more effective than a Gantt chart or date-driven roadmap because it communicates intent without creating false precision about dates.\n\nSaying \"no\" effectively:\n• Acknowledge the value: \"I agree this is important.\"\n• Share the trade-off: \"If we do X, we'd need to delay Y.\"\n• Show the framework: \"Here's how we scored it against other options.\"\n• Offer an alternative: \"We could do a lighter version, or revisit it in Q3.\"\n\nStakeholder alignment tactics:\n• Share your prioritization criteria before sharing decisions\n• Invite stakeholders into the scoring process\n• Keep a public \"parking lot\" of deferred ideas (so they're not forgotten)\n• Review and re-prioritize regularly — priorities change as you learn more",
           exercise:
@@ -498,6 +516,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:4-1",
           moduleId: 4,
           title: "Outputs vs. Outcomes",
+          summary:
+            "Why measuring features shipped feels productive but misses the point, and how to reframe every initiative around the behavior change you expect it to create.",
           content:
             "The most important mindset shift in product management is moving from outputs (what you build) to outcomes (what changes as a result).\n\nOutputs are the things you ship:\n• Features, pages, APIs, bug fixes\n• Measurable: \"We shipped 12 features this quarter\"\n• Under your control\n\nOutcomes are the changes in user behavior or business results:\n• Increased retention, reduced support tickets, higher conversion\n• Measurable: \"30-day retention improved by 8%\"\n• Influenced by you, but not fully controlled\n\nWhy outcomes matter more:\n• You can ship 50 features and move no metrics (busy but not effective)\n• A single well-targeted change can transform a business metric\n• Outcomes force you to validate that your work actually matters\n\nThe trap: Teams that measure outputs feel productive but may not be creating value. Teams that measure outcomes sometimes ship less but create more impact.\n\nHow to shift to outcomes:\n1. For every feature, ask: \"What behavior change will this create?\"\n2. Define the success metric before you build\n3. Measure after launch — did the outcome happen?\n4. If not, diagnose why and iterate (don't just move to the next feature)",
           exercise:
@@ -525,6 +545,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:4-2",
           moduleId: 4,
           title: "OKRs and Goal Setting",
+          summary:
+            "How to write Objectives and Key Results that actually drive focus, and the common mistakes — KRs as tasks, sandbagged targets, no review rhythm — that hollow them out.",
           content:
             "OKRs (Objectives and Key Results) are the most widely used goal-setting framework in product organizations. They connect high-level ambition to measurable results.\n\nStructure:\n• Objective: Qualitative, inspirational, time-bound. Answers \"Where do we want to go?\"\n• Key Results (2-4 per Objective): Quantitative, specific, measurable. Answer \"How will we know we're getting there?\"\n\nExample:\n• Objective: Make onboarding so smooth that users reach value in their first session\n  - KR1: Increase day-1 activation rate from 40% to 65%\n  - KR2: Reduce median time-to-first-value from 12 minutes to 5 minutes\n  - KR3: Decrease onboarding support tickets by 50%\n\nCommon mistakes:\n• KRs that are really tasks (\"Launch new onboarding flow\" is an output, not a key result)\n• Too many OKRs (3 objectives with 3 KRs each is the sweet spot)\n• Setting KRs you're 100% confident you'll hit (good KRs should be ambitious — 70% achievement is often the target)\n• Not reviewing them regularly (OKRs need weekly or biweekly check-ins)\n\nOKRs vs. KPIs: KPIs are ongoing health metrics you always monitor (uptime, NPS, revenue). OKRs are time-bound goals that focus effort on specific improvements. They complement each other.",
           exercise:
@@ -552,6 +574,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:4-3",
           moduleId: 4,
           title: "Data-Informed Decision Making",
+          summary:
+            "The difference between data-informed and data-driven, and how to pick a North Star Metric along with the input metrics that move it.",
           content:
             "The best PMs are data-informed, not data-driven. Data is a powerful input, but it doesn't make decisions — you do.\n\nThe North Star Metric:\nA single metric that captures the core value your product delivers to users. Everything the team does should ultimately connect back to this metric.\n\n• Examples: Spotify → time spent listening; Airbnb → nights booked; Slack → messages sent in the first 7 days\n• The North Star has input metrics — the levers you can pull to influence it\n• Example: Slack's North Star (messages sent) ← input metrics: teams created, users invited per team, channels created\n\nBeing data-informed means:\n• Using data to identify problems and opportunities\n• Using data to evaluate solutions after shipping\n• Combining quantitative data with qualitative insights\n• Acknowledging when data is insufficient and using judgment\n\nBeing data-driven (the trap) means:\n• Only building things you can A/B test\n• Ignoring qualitative signals that don't show up in dashboards\n• Optimizing local metrics at the expense of the overall experience\n• Letting metrics make decisions instead of informing them\n\nThe framework: Data tells you what is happening. Research tells you why. Judgment decides what to do about it.",
           exercise:
@@ -658,6 +682,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:5-1",
           moduleId: 5,
           title: "Product Strategy Basics",
+          summary:
+            "The four questions every strategy must answer, and why a strategy without explicit trade-offs is really just a wish list.",
           content:
             "Strategy is a set of focused choices about where to play and how to win. It's not a plan — it's a framework for making consistent decisions.\n\nStrategy answers four questions:\n1. What is our winning aspiration? The purpose that inspires and guides.\n2. Where will we play? Which markets, segments, and geographies to focus on (and which to ignore).\n3. How will we win? The specific advantage or approach that differentiates us.\n4. What capabilities do we need? The skills, technology, and resources required.\n\nGood strategy vs. bad strategy:\n• Good strategy involves trade-offs. If your strategy doesn't exclude anything, it's not a strategy.\n• Bad strategy is a list of goals disguised as strategy (\"We will grow revenue 30% and expand to 5 new markets\").\n• Good strategy is specific enough that team members can use it to make daily decisions without escalating.\n\nProduct strategy connects to company strategy:\n• Company strategy defines the overall direction\n• Product strategy defines how the product contributes to that direction\n• Feature-level decisions should trace back to product strategy\n\nIf you can't explain how a feature connects to your strategy, either the feature or the strategy needs work.",
           exercise:
@@ -685,6 +711,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:5-2",
           moduleId: 5,
           title: "Roadmapping",
+          summary:
+            "Why Now / Next / Later beats timeline-based roadmaps, and what belongs on a roadmap versus what doesn't.",
           content:
             "A roadmap is a communication tool, not a project plan. Its purpose is to align the team and stakeholders on what you're building and why — without creating false precision about exactly when.\n\nThe Now / Next / Later roadmap:\n• Now: Actively being built. High confidence. Specific deliverables.\n• Next: Planned for the near future. Medium confidence. Defined themes or features.\n• Later: On the radar. Lower confidence. Broad themes or problem areas.\n\nThis format is preferred over timeline-based roadmaps because:\n• It avoids date commitments that create sandbagging or death marches\n• It communicates priority and sequence without false precision\n• It's easy to update as you learn more\n• It forces honest conversations about confidence levels\n\nWhat goes on a roadmap:\n• Themes or problems to solve (preferred over feature names)\n• The outcome you expect from each item\n• Rough effort sizing (S/M/L)\n• Dependencies or risks\n\nWhat doesn't go on a roadmap:\n• Exact dates (unless committed to external stakeholders)\n• Implementation details\n• Bug fixes and tech debt (track separately)\n\nReview cadence: Revisit the roadmap monthly or quarterly. It should evolve as you learn.",
           exercise:
@@ -712,6 +740,8 @@ export const PM_FOUNDATIONS: Course = {
           id: "pm-foundations:5-3",
           moduleId: 5,
           title: "Stakeholder Alignment",
+          summary:
+            "The Influence × Interest matrix, pre-wiring decisions, and the 'disagree and commit' habit that keeps cross-functional teams moving.",
           content:
             "Stakeholders are anyone who has a vested interest in your product's success — and the ability to influence its direction. Managing them well is as important as managing the product itself.\n\nThe Influence × Interest matrix:\n• High influence, high interest (Manage closely): Senior leaders, key customers, department heads who depend on your product. Meet regularly, involve in key decisions.\n• High influence, low interest (Keep satisfied): Executives who care about results but not details. Give concise updates, flag risks early.\n• Low influence, high interest (Keep informed): Power users, subject matter experts. Great source of feedback, but don't let them drive strategy.\n• Low influence, low interest (Monitor): Peripheral stakeholders. Occasional updates are sufficient.\n\nAlignment tactics:\n• Pre-wire important decisions: Share your thinking 1:1 with key stakeholders before a group meeting. Nobody likes surprises.\n• Speak their language: Engineers want technical details. Executives want business impact. Designers want user impact. Adapt your message.\n• Create artifacts: Written roadmaps, strategy docs, and decision logs reduce misalignment because everyone reads the same thing.\n• Disagree and commit: When stakeholders disagree, drive to a decision. Document the reasoning. Move forward. Relitigating hurts more than a suboptimal choice.\n\nThe PM's job is to build enough trust that stakeholders delegate product decisions to you — and enough transparency that they feel informed.",
           exercise:
