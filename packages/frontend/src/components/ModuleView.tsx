@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { findModule, quizKey } from "@pm-academy/shared";
 import type { PersonalizedContent, CaseStudyTierId } from "@pm-academy/shared";
 import { T, MODULE_COLORS } from "../theme";
@@ -37,6 +37,7 @@ export default function ModuleView({
   const quizProgress = progress[quizKey(courseId, mod.id)];
   const personalizedIds = new Set(personalizedContent.map((p) => p.lessonId));
   const modIndex = mod.id - 1;
+  const [resourcesExpanded, setResourcesExpanded] = useState(false);
 
   return (
     <div style={{ background: T.paperAlt, minHeight: "100vh", padding: "40px 24px" }}>
@@ -199,18 +200,34 @@ export default function ModuleView({
                   {ROMAN[idx] ?? idx + 1}
                 </div>
 
-                {/* Lesson title */}
-                <div
-                  className="lesson-title"
-                  style={{
-                    fontFamily: T.fontSerif,
-                    fontSize: 14,
-                    fontWeight: 500,
-                    color: T.ink,
-                    transition: "color 150ms ease",
-                  }}
-                >
-                  {lesson.title}
+                {/* Lesson title + summary */}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div
+                    className="lesson-title"
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 14,
+                      fontWeight: 500,
+                      color: T.ink,
+                      transition: "color 150ms ease",
+                    }}
+                  >
+                    {lesson.title}
+                  </div>
+                  {lesson.summary && (
+                    <div
+                      style={{
+                        fontFamily: T.fontSerif,
+                        fontStyle: "italic",
+                        fontSize: 13,
+                        color: T.inkMuted,
+                        marginTop: 4,
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {lesson.summary}
+                    </div>
+                  )}
                 </div>
 
                 {/* Right side status */}
@@ -248,20 +265,39 @@ export default function ModuleView({
         {/* Additional resources */}
         {mod.resources.length > 0 && (
           <div style={{ marginTop: 36 }}>
-            <div
+            <button
+              onClick={() => setResourcesExpanded((v) => !v)}
               style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                background: "none",
+                border: "none",
+                padding: 0,
+                cursor: "pointer",
                 fontFamily: T.fontSans,
                 fontSize: 10,
                 letterSpacing: 1.5,
                 color: T.inkMuted,
                 textTransform: "uppercase",
-                marginBottom: 16,
+                marginBottom: resourcesExpanded ? 16 : 0,
               }}
+              aria-expanded={resourcesExpanded}
             >
-              Further reading
-            </div>
+              <span
+                style={{
+                  display: "inline-block",
+                  transform: resourcesExpanded ? "rotate(90deg)" : "rotate(0deg)",
+                  transition: "transform 150ms ease",
+                  fontSize: 9,
+                }}
+              >
+                ▶
+              </span>
+              Further reading ({mod.resources.length})
+            </button>
 
-            {mod.resources.map((resource, idx) => (
+            {resourcesExpanded && mod.resources.map((resource, idx) => (
               <a
                 key={idx}
                 href={resource.url}

@@ -31,6 +31,7 @@ export interface Lesson {
   id: string;
   moduleId: number;
   title: string;
+  summary?: string;
   content: string;
   exercise: string;
   realWorldExamples?: RealWorldExample[];
