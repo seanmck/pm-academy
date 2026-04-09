@@ -11,6 +11,7 @@
     "dev:api": "npm run dev --workspace=@pm-academy/api",
     "dev:frontend": "npm run dev --workspace=@pm-academy/frontend",
     "build": "npm run build --workspace=@pm-academy/api && npm run build --workspace=@pm-academy/frontend",
+    "test": "npm test --workspaces --if-present",
     "docker:up": "docker compose up --build",
     "docker:down": "docker compose down"
   }
