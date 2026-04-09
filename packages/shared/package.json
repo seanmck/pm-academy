@@ -9,9 +9,13 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "build:content": "node scripts/build-content.mjs",
+    "prebuild": "npm run build:content",
+    "pretest": "npm run build:content",
     "build": "tsc",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "check:content": "npm run build:content && git diff --exit-code src/generated/content.ts"
   },
   "dependencies": {
     "zod": "^3.23.8"
