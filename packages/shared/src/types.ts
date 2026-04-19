@@ -1,3 +1,5 @@
+export type CourseDifficulty = "beginner" | "intermediate" | "advanced";
+
 export interface Course {
   id: string;
   title: string;
@@ -5,6 +7,10 @@ export interface Course {
   color: string;
   category: string;
   order: number;
+  difficulty?: CourseDifficulty;
+  estimatedMinutes?: number;
+  tags?: string[];
+  supportsTailoring?: boolean;
   modules: Module[];
   caseStudyTiers?: CaseStudyTier[];
 }
@@ -23,7 +29,7 @@ export interface Module {
   description: string;
   color: string;
   lessons: Lesson[];
-  quiz: Quiz;
+  quiz?: Quiz;
   resources: Resource[];
 }
 
@@ -31,9 +37,9 @@ export interface Lesson {
   id: string;
   moduleId: number;
   title: string;
-  summary?: string;
+  summary: string;
   content: string;
-  exercise: string;
+  exercise?: string;
   realWorldExamples?: RealWorldExample[];
 }
 

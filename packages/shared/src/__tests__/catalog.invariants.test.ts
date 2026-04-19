@@ -38,10 +38,12 @@ describe("CATALOG invariants", () => {
   it("each module's quiz.moduleId matches its parent module id", () => {
     for (const course of CATALOG) {
       for (const mod of course.modules) {
-        expect(
-          mod.quiz.moduleId,
-          `course ${course.id} module ${mod.id} quiz`,
-        ).toBe(mod.id);
+        if (mod.quiz) {
+          expect(
+            mod.quiz.moduleId,
+            `course ${course.id} module ${mod.id} quiz`,
+          ).toBe(mod.id);
+        }
       }
     }
   });

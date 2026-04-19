@@ -2,51 +2,66 @@
 
 exports[`CATALOG snapshot > matches a per-lesson content fingerprint 1`] = `
 {
-  "communication-and-stakeholders:1-1": 2502,
-  "communication-and-stakeholders:1-2": 2436,
-  "communication-and-stakeholders:1-3": 2830,
-  "communication-and-stakeholders:2-1": 2800,
-  "communication-and-stakeholders:2-2": 2775,
-  "communication-and-stakeholders:2-3": 3092,
-  "communication-and-stakeholders:3-1": 2776,
-  "communication-and-stakeholders:3-2": 3262,
-  "communication-and-stakeholders:3-3": 3648,
-  "communication-and-stakeholders:4-1": 3467,
-  "communication-and-stakeholders:4-2": 4026,
-  "communication-and-stakeholders:4-3": 4474,
-  "communication-and-stakeholders:5-1": 3728,
-  "communication-and-stakeholders:5-2": 4208,
-  "communication-and-stakeholders:5-3": 5357,
-  "gtm-and-launches:1-1": 1842,
-  "gtm-and-launches:1-2": 2075,
-  "gtm-and-launches:1-3": 2619,
-  "gtm-and-launches:2-1": 2313,
-  "gtm-and-launches:2-2": 2305,
-  "gtm-and-launches:2-3": 2362,
-  "gtm-and-launches:3-1": 2519,
-  "gtm-and-launches:3-2": 2509,
-  "gtm-and-launches:3-3": 2792,
-  "gtm-and-launches:4-1": 2948,
-  "gtm-and-launches:4-2": 3261,
-  "gtm-and-launches:4-3": 2983,
-  "gtm-and-launches:5-1": 3002,
-  "gtm-and-launches:5-2": 3693,
-  "gtm-and-launches:5-3": 3862,
-  "pm-foundations:1-1": 2521,
-  "pm-foundations:1-2": 2643,
-  "pm-foundations:1-3": 2603,
-  "pm-foundations:2-1": 2615,
-  "pm-foundations:2-2": 2796,
-  "pm-foundations:2-3": 2801,
-  "pm-foundations:3-1": 2759,
-  "pm-foundations:3-2": 2639,
-  "pm-foundations:3-3": 2701,
-  "pm-foundations:4-1": 2739,
-  "pm-foundations:4-2": 2800,
-  "pm-foundations:4-3": 2801,
-  "pm-foundations:5-1": 2900,
-  "pm-foundations:5-2": 2636,
-  "pm-foundations:5-3": 3147,
+  "communication-and-stakeholders:1-1": 2716,
+  "communication-and-stakeholders:1-2": 2674,
+  "communication-and-stakeholders:1-3": 3037,
+  "communication-and-stakeholders:2-1": 3008,
+  "communication-and-stakeholders:2-2": 2990,
+  "communication-and-stakeholders:2-3": 3277,
+  "communication-and-stakeholders:3-1": 2981,
+  "communication-and-stakeholders:3-2": 3518,
+  "communication-and-stakeholders:3-3": 3943,
+  "communication-and-stakeholders:4-1": 3667,
+  "communication-and-stakeholders:4-2": 4232,
+  "communication-and-stakeholders:4-3": 4692,
+  "communication-and-stakeholders:5-1": 3944,
+  "communication-and-stakeholders:5-2": 4455,
+  "communication-and-stakeholders:5-3": 5601,
+  "gtm-and-launches:1-1": 2072,
+  "gtm-and-launches:1-2": 2308,
+  "gtm-and-launches:1-3": 2864,
+  "gtm-and-launches:2-1": 2580,
+  "gtm-and-launches:2-2": 2595,
+  "gtm-and-launches:2-3": 2652,
+  "gtm-and-launches:3-1": 2747,
+  "gtm-and-launches:3-2": 2801,
+  "gtm-and-launches:3-3": 3053,
+  "gtm-and-launches:4-1": 3223,
+  "gtm-and-launches:4-2": 3530,
+  "gtm-and-launches:4-3": 3287,
+  "gtm-and-launches:5-1": 3289,
+  "gtm-and-launches:5-2": 4002,
+  "gtm-and-launches:5-3": 4171,
+  "ms-pm-history:1-1": 2383,
+  "ms-pm-history:1-2": 2536,
+  "ms-pm-history:1-3": 2692,
+  "ms-pm-history:2-1": 2368,
+  "ms-pm-history:2-2": 2605,
+  "ms-pm-history:2-3": 2990,
+  "ms-pm-history:3-1": 2463,
+  "ms-pm-history:3-2": 2639,
+  "ms-pm-history:3-3": 2855,
+  "ms-pm-history:4-1": 2671,
+  "ms-pm-history:4-2": 2630,
+  "ms-pm-history:4-3": 1663,
+  "ms-pm-history:5-1": 2692,
+  "ms-pm-history:5-2": 2687,
+  "ms-pm-history:5-3": 3644,
+  "pm-foundations:1-1": 2773,
+  "pm-foundations:1-2": 2885,
+  "pm-foundations:1-3": 2816,
+  "pm-foundations:2-1": 2834,
+  "pm-foundations:2-2": 2992,
+  "pm-foundations:2-3": 3049,
+  "pm-foundations:3-1": 2985,
+  "pm-foundations:3-2": 2875,
+  "pm-foundations:3-3": 2937,
+  "pm-foundations:4-1": 2963,
+  "pm-foundations:4-2": 3040,
+  "pm-foundations:4-3": 3024,
+  "pm-foundations:5-1": 3100,
+  "pm-foundations:5-2": 2857,
+  "pm-foundations:5-3": 3443,
 }
 `;
 
@@ -567,6 +582,8 @@ You need to make a compelling case that addresses the cannibalization concern he
     "category": "Foundations",
     "color": "#C4816E",
     "description": "A self-paced syllabus in five modules, tailored to your role",
+    "difficulty": "beginner",
+    "estimatedMinutes": 90,
     "id": "pm-foundations",
     "modules": [
       {
@@ -576,6 +593,8 @@ You need to make a compelling case that addresses the cannibalization concern he
         "lessons": [
           {
             "content": "Product management sits at the intersection of business, technology, and user experience. A product manager is responsible for the strategy, roadmap, and feature definition of a product.
+
+[diagram]
 
 • Business: PMs ensure the product delivers value to the company — revenue, retention, market share.
 • Technology: PMs work with engineers to understand what's feasible, estimate effort, and make trade-offs.
@@ -601,10 +620,13 @@ Key responsibilities include: defining the product vision, gathering and priorit
                 "title": "1 GB of storage in 2004",
               },
             ],
+            "summary": "Product management is the art of influencing without authority at the intersection of business, technology, and user experience — the PM's job is to ensure the right product gets built for the right audience at the right time.",
             "title": "What is Product Management?",
           },
           {
             "content": "Not all PM roles are the same. The scope, focus, and day-to-day work vary significantly based on company stage and specialization.
+
+[diagram]
 
 By company stage:
 • Startup PM: Wears many hats. Closer to founder-mode — handles strategy, research, and sometimes design or marketing. Moves fast with less process.
@@ -635,10 +657,13 @@ Understanding these distinctions helps you identify where you fit and what skill
                 "title": "Platform PMs who write API docs",
               },
             ],
+            "summary": "PM roles vary dramatically by company stage and specialization — a startup PM wearing every hat looks nothing like a platform PM obsessing over API contracts, and knowing where you fit shapes which skills to develop.",
             "title": "Types of Product Managers",
           },
           {
             "content": "Every PM needs a core set of skills and practices that form a repeatable cycle. This toolkit isn't about specific tools (Jira, Figma, etc.) — it's about the underlying disciplines.
+
+[diagram]
 
 The PM Lifecycle:
 1. Discover: Understand the problem space. Talk to users, analyze data, study the market. The goal is to find problems worth solving.
@@ -670,6 +695,7 @@ Essential soft skills:
                 "title": "Iterating with beta teams before launch",
               },
             ],
+            "summary": "The core PM discipline is a repeatable cycle of Discover, Define, Prioritize, and Measure — not any specific tool, but the underlying habit of continuously learning and shipping in loops.",
             "title": "The PM Toolkit",
           },
         ],
@@ -759,6 +785,8 @@ What happens without discovery:
 • You solve a real problem but in a way users don't adopt
 • You invest months of engineering time on low-impact work
 
+[diagram]
+
 The risk curve: Risk is highest at the start of a project when you know the least. Discovery front-loads learning, reducing risk before you commit expensive engineering resources. Every hour of discovery can save 10-100 hours of building the wrong thing.
 
 Good discovery answers four questions:
@@ -783,10 +811,13 @@ Good discovery answers four questions:
                 "title": "$1.75B with no discovery loop",
               },
             ],
+            "summary": "Discovery front-loads learning before you commit expensive engineering resources — every hour spent validating whether you have a real problem can save 10-100 hours of building the wrong thing.",
             "title": "Why Discovery Matters",
           },
           {
             "content": "User interviews are the most powerful discovery tool available. A single well-conducted interview can reveal insights that months of analytics cannot.
+
+[diagram]
 
 Interview structure (60 minutes):
 • Warm-up (5 min): Build rapport. Ask about their role, background.
@@ -820,10 +851,13 @@ How many interviews? 5-8 interviews typically surface 80% of major themes. You'l
                 "title": "The first QuickBooks interview",
               },
             ],
+            "summary": "Great interviews ask about past behavior rather than future predictions, and as few as 5-8 well-conducted sessions can surface 80% of the major themes you need to act on.",
             "title": "User Interview Fundamentals",
           },
           {
             "content": "Interviews are powerful but they're just one tool. Strong discovery triangulates insights from multiple sources.
+
+[diagram]
 
 Quantitative data:
 • Product analytics (usage patterns, drop-off points, feature adoption)
@@ -863,6 +897,7 @@ Choose methods based on what you need to learn, not what's easiest to do.",
                 "title": "Follow Me Home research",
               },
             ],
+            "summary": "No single research method gives you the full picture — the strongest product insights come from triangulating across quantitative data, qualitative research, and market analysis to find patterns that repeat across sources.",
             "title": "Other Discovery Methods",
           },
         ],
@@ -941,6 +976,8 @@ Choose methods based on what you need to learn, not what's easiest to do.",
           {
             "content": "Prioritization is the skill that separates good PMs from great ones. It's hard because it requires saying "no" (or "not now") to things that seem valuable.
 
+[diagram]
+
 Common prioritization traps:
 
 • HiPPO (Highest Paid Person's Opinion): The CEO wants it, so it goes to the top. This feels safe but often leads to a roadmap driven by one person's intuition rather than data and user needs.
@@ -975,10 +1012,13 @@ The goal isn't to find the "right" answer — it's to make defensible decisions 
                 "title": "Clippy's long goodbye",
               },
             ],
+            "summary": "Prioritization is hard because cognitive traps like HiPPO, recency bias, and sunk cost quietly distort decisions — and the alternative of trying to do everything destroys focus, velocity, and clarity.",
             "title": "Why Prioritization is Hard",
           },
           {
             "content": "Frameworks give you a structured way to compare options. No framework is perfect — the value is in forcing explicit trade-offs.
+
+[diagram]
 
 RICE Scoring:
 • Reach: How many users will this impact in a given period?
@@ -1018,10 +1058,13 @@ The best PMs don't rely on a single framework. They use frameworks to structure 
                 "title": "Shape Up's fixed appetite",
               },
             ],
+            "summary": "Frameworks like RICE, Value vs. Effort, and MoSCoW are valuable not because they produce a magic answer, but because they force you to make trade-offs explicit rather than letting intuition and politics decide.",
             "title": "Prioritization Frameworks",
           },
           {
             "content": "A prioritization decision is only as good as your ability to communicate it. The most rigorous RICE scoring is useless if stakeholders don't understand or trust it.
+
+[diagram]
 
 The Now / Next / Later framework:
 • Now: What we're building this sprint/cycle. Committed, in progress.
@@ -1058,6 +1101,7 @@ Stakeholder alignment tactics:
                 "title": "The six-pager instead of decks",
               },
             ],
+            "summary": "A prioritization decision is only as good as your ability to communicate it — using Now/Next/Later to convey intent without false precision, and saying 'no' by showing the trade-off rather than just the answer.",
             "title": "Communicating Priorities",
           },
         ],
@@ -1136,6 +1180,8 @@ Stakeholder alignment tactics:
           {
             "content": "The most important mindset shift in product management is moving from outputs (what you build) to outcomes (what changes as a result).
 
+[diagram]
+
 Outputs are the things you ship:
 • Features, pages, APIs, bug fixes
 • Measurable: "We shipped 12 features this quarter"
@@ -1175,6 +1221,7 @@ How to shift to outcomes:
                 "title": "Killing the features-shipped scoreboard",
               },
             ],
+            "summary": "Shipping features is not the same as creating value — teams that measure outcomes (behavior changes and business results) instead of outputs (features shipped) build less but create far more impact.",
             "title": "Outputs vs. Outcomes",
           },
           {
@@ -1183,6 +1230,8 @@ How to shift to outcomes:
 Structure:
 • Objective: Qualitative, inspirational, time-bound. Answers "Where do we want to go?"
 • Key Results (2-4 per Objective): Quantitative, specific, measurable. Answer "How will we know we're getting there?"
+
+[diagram]
 
 Example:
 • Objective: Make onboarding so smooth that users reach value in their first session
@@ -1214,6 +1263,7 @@ OKRs vs. KPIs: KPIs are ongoing health metrics you always monitor (uptime, NPS, 
                 "title": "Adopting OKRs from Intel",
               },
             ],
+            "summary": "OKRs connect inspirational objectives to quantitative key results — but they only work when the KRs measure real outcomes rather than tasks, and when the team reviews them weekly rather than setting and forgetting.",
             "title": "OKRs and Goal Setting",
           },
           {
@@ -1225,6 +1275,8 @@ A single metric that captures the core value your product delivers to users. Eve
 • Examples: Spotify → time spent listening; Airbnb → nights booked; Slack → messages sent in the first 7 days
 • The North Star has input metrics — the levers you can pull to influence it
 • Example: Slack's North Star (messages sent) ← input metrics: teams created, users invited per team, channels created
+
+[diagram]
 
 Being data-informed means:
 • Using data to identify problems and opportunities
@@ -1256,6 +1308,7 @@ The framework: Data tells you what is happening. Research tells you why. Judgmen
                 "title": "The North Star of 'engaged hours'",
               },
             ],
+            "summary": "Data tells you what is happening and research tells you why, but judgment decides what to do about it — being data-informed means combining all three, not letting dashboards make decisions for you.",
             "title": "Data-Informed Decision Making",
           },
         ],
@@ -1334,6 +1387,8 @@ The framework: Data tells you what is happening. Research tells you why. Judgmen
           {
             "content": "Strategy is a set of focused choices about where to play and how to win. It's not a plan — it's a framework for making consistent decisions.
 
+[diagram]
+
 Strategy answers four questions:
 1. What is our winning aspiration? The purpose that inspires and guides.
 2. Where will we play? Which markets, segments, and geographies to focus on (and which to ignore).
@@ -1368,10 +1423,13 @@ If you can't explain how a feature connects to your strategy, either the feature
                 "title": "Killing DVDs to save the company",
               },
             ],
+            "summary": "Strategy is a set of focused choices about where to play and how to win — if your strategy doesn't tell the team what to say no to, it's not a strategy, it's a list of goals.",
             "title": "Product Strategy Basics",
           },
           {
             "content": "A roadmap is a communication tool, not a project plan. Its purpose is to align the team and stakeholders on what you're building and why — without creating false precision about exactly when.
+
+[diagram]
 
 The Now / Next / Later roadmap:
 • Now: Actively being built. High confidence. Specific deliverables.
@@ -1413,10 +1471,13 @@ Review cadence: Revisit the roadmap monthly or quarterly. It should evolve as yo
                 "title": "No roadmap at all",
               },
             ],
+            "summary": "A roadmap is a communication tool, not a project plan — use Now/Next/Later to convey priority and sequence without creating false precision about dates that leads to sandbagging or death marches.",
             "title": "Roadmapping",
           },
           {
             "content": "Stakeholders are anyone who has a vested interest in your product's success — and the ability to influence its direction. Managing them well is as important as managing the product itself.
+
+[diagram]
 
 The Influence × Interest matrix:
 • High influence, high interest (Manage closely): Senior leaders, key customers, department heads who depend on your product. Meet regularly, involve in key decisions.
@@ -1448,6 +1509,7 @@ The PM's job is to build enough trust that stakeholders delegate product decisio
                 "title": "Braintrust candor",
               },
             ],
+            "summary": "The PM's job is to build enough trust that stakeholders delegate product decisions to you and enough transparency that they feel informed — alignment comes from pre-wiring decisions, speaking each audience's language, and separating feedback rights from decision rights.",
             "title": "Stakeholder Alignment",
           },
         ],
@@ -1520,12 +1582,22 @@ The PM's job is to build enough trust that stakeholders delegate product decisio
       },
     ],
     "order": 1,
+    "supportsTailoring": true,
+    "tags": [
+      "fundamentals",
+      "pm-role",
+      "prioritization",
+      "metrics",
+      "roadmapping",
+    ],
     "title": "Product Management Foundations",
   },
   {
     "category": "Go-to-Market",
     "color": "#8B5E83",
     "description": "Plan, position, and ship launches that actually move the needle — from pre-launch beta through post-launch iteration.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 90,
     "id": "gtm-and-launches",
     "modules": [
       {
@@ -1553,6 +1625,7 @@ A useful test: before you start building, can you answer "who will adopt this fi
             "exercise": "Pick a feature your team has shipped recently. Write one-sentence answers for each of the four GTM components (audience, positioning, channels, timing). Which component was weakest, and what did that cost you?",
             "id": "gtm-and-launches:1-1",
             "moduleId": 1,
+            "summary": "GTM is the set of decisions about audience, positioning, channels, and timing that determine whether a product gets adopted or ships to silence. The best PMs treat it as part of the product, not a post-build hand-off.",
             "title": "What is Go-to-Market?",
           },
           {
@@ -1587,6 +1660,7 @@ A good signal that the partnership is broken: the PMM learns about the feature a
             "exercise": "Draw a simple two-column table: PM responsibilities and PMM responsibilities. Fill it in for your current team (or a team you work with). Identify one item that's currently in the wrong column or falling through the cracks.",
             "id": "gtm-and-launches:1-2",
             "moduleId": 1,
+            "summary": "PMs own the problem and solution; PMMs own positioning, messaging, and sales enablement. The partnership breaks when PMMs are brought in at code-freeze instead of at problem definition, so co-develop the narrative early.",
             "title": "The PM / PMM Partnership",
           },
           {
@@ -1616,6 +1690,7 @@ Know your motion before you plan the launch.",
             "exercise": "Identify your company's primary GTM motion (PLG, sales-led, or hybrid). Name one launch decision you'd make differently if the motion were the opposite. What does this tell you about where your launch work should focus?",
             "id": "gtm-and-launches:1-3",
             "moduleId": 1,
+            "summary": "Your company's GTM motion -- product-led, sales-led, or hybrid -- dictates which channels, metrics, and launch tactics apply. Launching with the wrong motion's playbook means you either underinvest or overinvest in the wrong places.",
             "title": "GTM Motions: PLG, Sales-Led, and Hybrid",
           },
         ],
@@ -1712,6 +1787,7 @@ Positioning is reversible but expensive to change. Teams that skip it ship fast 
             "exercise": "For your product, write a one-sentence answer to each of Dunford's five components. Which one was hardest to answer clearly? That's the component most likely to be dragging your GTM down.",
             "id": "gtm-and-launches:2-1",
             "moduleId": 2,
+            "summary": "Positioning defines how your product is the best in the world at something a specific audience deeply cares about. Every downstream GTM decision derives from it, so launches that 'feel off' almost always trace back to positioning problems, not execution.",
             "title": "Positioning Fundamentals",
           },
           {
@@ -1739,6 +1815,7 @@ Messaging is never finished. It evolves as you learn what lands and what doesn't
             "exercise": "Take your product's current headline. Show it to someone unfamiliar with your product and ask them to explain what the product does and who it's for. Note where they struggled. Rewrite the headline to fix the weakest part.",
             "id": "gtm-and-launches:2-2",
             "moduleId": 2,
+            "summary": "Messaging translates positioning into language scanners actually read -- headline, subhead, three pillars, and proof points. Lead with value over mechanism, use the customer's words, be ruthlessly specific, and treat launch day as the start of messaging iteration, not the end.",
             "title": "Writing Clear Messaging",
           },
           {
@@ -1763,6 +1840,7 @@ The integrity rule: never lie about competitors. Inaccurate battlecards and misl
             "exercise": "Pick your top competitor. Write one sentence that honestly explains the dimension where you are dramatically better than them. If you can't write a confident sentence, your differentiation needs work before your next launch.",
             "id": "gtm-and-launches:2-3",
             "moduleId": 2,
+            "summary": "Effective competitive positioning requires choosing between naming competitors directly, referencing the category, or creating a new category entirely. If you can't articulate a dimension where you're dramatically better -- not just different -- your positioning is underbaked.",
             "title": "Differentiation and Competitive Framing",
           },
         ],
@@ -1874,6 +1952,7 @@ The signal of a healthy launch function: most launches are Tier 2 or Tier 3, and
             "exercise": "List the last 5 things your team shipped. Assign each a tier (1, 2, or 3). How many were Tier 1 according to your classification? If the answer is more than one, your tier discipline is probably loose — what would you reclassify?",
             "id": "gtm-and-launches:3-1",
             "moduleId": 3,
+            "summary": "A tiering system (Tier 1 for story-changing, Tier 2 for meaningful, Tier 3 for incremental) matches launch investment to actual impact. Over-launching minor features erodes trust and trains the market to ignore you.",
             "title": "Launch Tiers",
           },
           {
@@ -1908,6 +1987,7 @@ The anti-pattern: launch plans that become formatting exercises. If you're spend
             "exercise": "Draft a one-page launch plan for a feature your team is working on (real or hypothetical). Include all 8 sections. Which section was hardest to fill in? That gap is probably your biggest launch risk.",
             "id": "gtm-and-launches:3-2",
             "moduleId": 3,
+            "summary": "The best launch plans fit on one page and answer eight questions: what/why, goals, audience, positioning, channels/timeline, named owners, risks, and post-launch. The plan's value comes from people trusting it to be current, so keep it living and strip away formatting exercises.",
             "title": "The Launch Plan Document",
           },
           {
@@ -1943,6 +2023,7 @@ A useful heuristic: if a function would be surprised to see their deliverable on
             "exercise": "For a launch you're planning (or your team's last launch), list every function that needs to be involved. Put a star next to the ones that were brought in late or missed. For each starred function, write one sentence on what you'd do differently next time.",
             "id": "gtm-and-launches:3-3",
             "moduleId": 3,
+            "summary": "A launch is the most cross-functional thing a PM does, easily spanning 15+ people across 8 functions. The biggest coordination failure is when every function thinks they're aligned because they talked to the PM individually but never to each other.",
             "title": "Cross-Functional Coordination",
           },
         ],
@@ -2052,6 +2133,7 @@ The pre-launch anti-pattern: assuming everything will come together in the last 
             "exercise": "For a recent (or upcoming) launch, list the three most important beta learnings — what did the beta teach you that you didn't know before? If you can't name three, the beta was probably underdesigned. What would you change next time?",
             "id": "gtm-and-launches:4-1",
             "moduleId": 4,
+            "summary": "The pre-launch phase is where launches are won or lost. A well-designed beta with 10-30 engaged users from the target segment produces better signal than 1,000 passive ones, and a rigorous readiness checklist prevents the last-week scramble that derails quality.",
             "title": "Pre-Launch: Beta, Early Access, and Readiness",
           },
           {
@@ -2101,6 +2183,7 @@ The graceful failure principle: things will go wrong on launch day. An engineeri
             "exercise": "Sketch the launch-day sequence for your next launch (or the last one). List the first 5 things that happen, in order, with approximate times. Where would a mistake in ordering do the most damage? That's where you should have a written plan, not just an assumption.",
             "id": "gtm-and-launches:4-2",
             "moduleId": 4,
+            "summary": "Launch day is about coordinating owned, earned, and paid channels in the right sequence -- enterprise customers before blog posts, partners before press, employees before customers. Get the order wrong and you lose goodwill with the people who matter most.",
             "title": "Launch Day: Channels and Sequencing",
           },
           {
@@ -2146,6 +2229,7 @@ The harsh truth: a launch is only as successful as the sustained behavior change
             "exercise": "For your last launch, write down one leading metric and one lagging metric you actually tracked. If you only tracked leading metrics, why? What would you have done differently if you'd known the lagging metric at week 4?",
             "id": "gtm-and-launches:4-3",
             "moduleId": 4,
+            "summary": "The best teams treat launch day as the starting line, not the finish line. Measuring only leading metrics and declaring victory is the biggest post-launch mistake -- a launch with huge day-1 signups but no week-4 retention is just a successful marketing campaign for a product nobody wanted.",
             "title": "Post-Launch: Measurement and Iteration",
           },
         ],
@@ -2256,6 +2340,7 @@ The organizational challenge: sustaining momentum is unsexy work. There's no lau
             "exercise": "For the last feature your team launched, what happened in weeks 3-8 after launch? If the answer is 'we moved on,' what one tactic from this lesson could have been applied to drive a second wave? Why wasn't it?",
             "id": "gtm-and-launches:5-1",
             "moduleId": 5,
+            "summary": "Most launches die in week 3 because the team moves on, not because the product is bad. The second wave of adoption -- driven by lifecycle messaging, contextual nudges, real case studies, and sales enablement refreshes -- is the highest-leverage post-launch work a PM can do.",
             "title": "Sustaining Momentum After Launch",
           },
           {
@@ -2296,6 +2381,7 @@ The transferable principle: don't launch in a style mismatched to the audience. 
             "exercise": "Identify your product's primary audience (enterprise, SMB, consumer, developer). Now list one launch tactic from a different audience category that your team has mistakenly used. What did it cost you?",
             "id": "gtm-and-launches:5-2",
             "moduleId": 5,
+            "summary": "Enterprise, SMB, consumer, and developer audiences each have fundamentally different launch playbooks -- different channels, timelines, and success patterns. Launching in a style mismatched to the audience (enterprise trying to be cool, consumer pretending to be enterprise) fails on both fronts.",
             "title": "Launches for Different Audiences",
           },
           {
@@ -2351,6 +2437,7 @@ A sign of a healthy product culture: the team can honestly say "the launch didn'
             "exercise": "Think about a launch (yours or someone else's) that you'd describe as a flop. Diagnose it as product, positioning, or distribution. What's your evidence? If you had been the PM, what would you have done in the first 2 weeks after realizing it wasn't working?",
             "id": "gtm-and-launches:5-3",
             "moduleId": 5,
+            "summary": "Launch failures fall into three distinct categories -- product, positioning, or distribution -- and each requires a completely different recovery. Diagnose by examining where users drop off in the funnel, then either relaunch with new framing, iterate the product, or have the maturity to sunset.",
             "title": "When Launches Fail (and How to Recover)",
           },
         ],
@@ -2423,12 +2510,22 @@ A sign of a healthy product culture: the team can honestly say "the launch didn'
       },
     ],
     "order": 5,
+    "supportsTailoring": true,
+    "tags": [
+      "go-to-market",
+      "launches",
+      "positioning",
+      "beta",
+      "post-launch",
+    ],
     "title": "Go-to-Market & Product Launches",
   },
   {
     "category": "Communication",
     "color": "#B07278",
     "description": "The highest-leverage PM skill — from everyday writing and stakeholder mapping through executive alignment and influence without authority.",
+    "difficulty": "intermediate",
+    "estimatedMinutes": 90,
     "id": "communication-and-stakeholders",
     "modules": [
       {
@@ -2456,6 +2553,7 @@ The encouraging news: communication is a trainable skill. It's also the PM skill
             "exercise": "Estimate what percentage of your last working week was spent on communication (writing, meetings, messages, docs). Now identify the single highest-leverage piece of communication you produced that week. If you couldn't name one, what does that tell you about where your time went?",
             "id": "communication-and-stakeholders:1-1",
             "moduleId": 1,
+            "summary": "Communication is the PM's highest-leverage tool because PMs have no formal authority — their entire ability to drive outcomes depends on how clearly and honestly they write, speak, and frame decisions.",
             "title": "Why Communication is the PM's Core Skill",
           },
           {
@@ -2479,6 +2577,7 @@ A useful discipline: before writing, write down the single sentence "After readi
             "exercise": "Take a doc or email you sent recently. Write the sentence: "After reading this, [my audience] should [specific action]." How well did the actual doc serve that sentence? What would you cut or reframe if you rewrote it?",
             "id": "communication-and-stakeholders:1-2",
             "moduleId": 1,
+            "summary": "Every piece of PM communication should start not with what you want to say, but with who will read it and what specific action they should take afterward — if you can't name that action, you don't yet know why you're writing.",
             "title": "Audience-First Communication",
           },
           {
@@ -2513,6 +2612,7 @@ Mediums have opinions. Choose deliberately.",
             "exercise": "Think about the last meeting you attended that felt unnecessary. Which medium would have served the same purpose better, and why? Now think about the last async thread that dragged on too long. Would a 20-minute synchronous conversation have resolved it faster?",
             "id": "communication-and-stakeholders:1-3",
             "moduleId": 1,
+            "summary": "The medium you choose shapes the outcome as much as the content itself — matching synchronous vs. async and written vs. verbal to the situation prevents wasted meetings and unresolved conflicts.",
             "title": "Choosing the Right Medium",
           },
         ],
@@ -2626,6 +2726,7 @@ The most common PRD failure: length. A PRD that takes 30 minutes to read will no
             "exercise": "Take a PRD (or similar spec) you wrote recently. Count how many of the 8 essential sections it has. Which section was weakest or missing? What would adding it have changed about how the team received the doc?",
             "id": "communication-and-stakeholders:2-1",
             "moduleId": 2,
+            "summary": "A good PRD aligns a team on the problem and solution in a document short enough to actually be read — it is a living reference for shared understanding, not a contract or a bureaucratic exercise.",
             "title": "PRDs and Product Specs",
           },
           {
@@ -2661,6 +2762,7 @@ The common mistake: writing a strategy doc as a narrative of the PM's thinking p
             "exercise": "Pick a decision your team is currently working through. Draft a one-pager for it using the 7-section structure. Pay attention to where you're tempted to add more detail — that's usually a sign that your thinking isn't yet crisp enough to compress.",
             "id": "communication-and-stakeholders:2-2",
             "moduleId": 2,
+            "summary": "The one-pager is the most underused format in PM work because its word-count constraint forces ruthless clarity — if you can't compress your argument into 800 words, the thinking isn't crisp enough yet.",
             "title": "Strategy Docs and One-Pagers",
           },
           {
@@ -2699,6 +2801,7 @@ The biggest narrative anti-pattern: writing a narrative that's really a slide de
             "exercise": "For your most recent major proposal, sketch what it would look like as a 6-page narrative. Which section would be the hardest to write honestly? That's usually where your argument is weakest and where the narrative format would most improve the decision.",
             "id": "communication-and-stakeholders:2-3",
             "moduleId": 2,
+            "summary": "Narrative memos produce better decisions than slide decks because full sentences force clearer thinking and prevent writers from hiding weak arguments behind bullet points.",
             "title": "Narratives and Decision Memos",
           },
         ],
@@ -2825,6 +2928,7 @@ Mapping exercise: for any significant initiative, write the list of stakeholders
             "exercise": "For your current major project, write out your stakeholder map across the four categories. Then ask a teammate "who am I missing?" Note who gets added. What does it tell you about the parts of the organization you don't yet have good visibility into?",
             "id": "communication-and-stakeholders:3-1",
             "moduleId": 3,
+            "summary": "Most PMs define their stakeholder set too narrowly, and the hidden stakeholders they miss — legal, finance, security, regional ops — are the single biggest source of preventable launch delays.",
             "title": "Identifying and Mapping Stakeholders",
           },
           {
@@ -2872,6 +2976,7 @@ Common anti-patterns to watch for:
             "exercise": "Draw the Influence × Interest matrix for your current project with 6-10 named people placed on it. For the "manage closely" quadrant, write one specific engagement action you will take in the next week for each person. For the "keep satisfied" quadrant, write what your update rhythm should be.",
             "id": "communication-and-stakeholders:3-2",
             "moduleId": 3,
+            "summary": "The Influence x Interest matrix is only useful if it produces a concrete engagement plan — who gets what communication, when, and in what format — and that plan must be revisited as people's roles and interest shift over the project lifecycle.",
             "title": "The Influence × Interest Matrix in Practice",
           },
           {
@@ -2904,6 +3009,7 @@ The long-term payoff: stakeholders trust PMs who understand what they're actuall
             "exercise": "Pick a stakeholder who recently made a request that felt frustrating or off-target. Write one sentence describing what they literally asked for. Now write one sentence guessing what they actually need (what job-pressure is behind the ask). If you don't know, set up a conversation this week to find out.",
             "id": "communication-and-stakeholders:3-3",
             "moduleId": 3,
+            "summary": "A stakeholder's stated request is rarely what they actually need — understanding the job pressures behind their asks lets you satisfy the real need without necessarily building the specific thing they asked for, which transforms the relationship from transactional to collaborative.",
             "title": "Understanding What Each Stakeholder Actually Wants",
           },
         ],
@@ -3010,6 +3116,7 @@ The reciprocity principle: the best managers also manage down well. If your mana
             "exercise": "Write a one-paragraph status update you could send your manager this week, structured as: (1) what you shipped, (2) what's coming next, (3) what's at risk, (4) what you need. If you couldn't fill in one of those sections, that's the part of your work you and your manager are least aligned on.",
             "id": "communication-and-stakeholders:4-1",
             "moduleId": 4,
+            "summary": "Managing up means making your manager's job easier by eliminating surprises, providing clear and reliable updates, and staying explicitly aligned on priorities — not flattery or politics.",
             "title": "Managing Up",
           },
           {
@@ -3050,6 +3157,7 @@ The hardest test of managing across: when a peer PM's work partially undermines 
             "exercise": "Identify the peer or partner team that is most critical to your success this quarter. Rate your "favor balance" with them — are you net positive (they owe you), net negative (you owe them), or neutral? If you're net negative or neutral, what's one thing you could do in the next two weeks to shift it to net positive?",
             "id": "communication-and-stakeholders:4-2",
             "moduleId": 4,
+            "summary": "Cross-team relationships run on an informal ledger of favors, and PMs who invest in helping peers before they need anything build the cooperation capital that makes large-scale impact possible.",
             "title": "Managing Across (Peers and Partner Teams)",
           },
           {
@@ -3087,6 +3195,7 @@ The least healthy response — and the one that ends careers — is to passive-a
             "exercise": "Pick one significant decision at your company that you believe was wrong. Which of the five levers (expertise, data, relationships, framing, persistence) did you use to argue your position, and which ones didn't you use? What would you do differently if you could re-run the argument?",
             "id": "communication-and-stakeholders:4-3",
             "moduleId": 4,
+            "summary": "PMs move organizations through five levers — expertise, data, relationships, framing, and persistence — and of these, relationships compound most powerfully over time, while manipulation destroys all five.",
             "title": "Influence Without Authority",
           },
         ],
@@ -3193,6 +3302,7 @@ The exec communication skill that takes longest to develop: saying less. Most PM
             "exercise": "Take a recent email or Slack message you sent to a senior leader. Count the sentences. Now rewrite it with half as many sentences while preserving the main point. What did you cut, and was anything you cut actually necessary?",
             "id": "communication-and-stakeholders:5-1",
             "moduleId": 5,
+            "summary": "Executive communication demands the same skills applied with greater discipline: lead with the conclusion, compress ruthlessly, calibrate your confidence explicitly, and surface risks before anyone asks.",
             "title": "Executive Communication Principles",
           },
           {
@@ -3247,6 +3357,7 @@ All five of these are mostly preventable with pre-wiring, a clear agenda, and di
             "exercise": "For your next exec decision meeting, write down: (1) the specific decision being made, (2) who you need to pre-wire before the meeting, (3) what you'll do if the decision can't be reached on the day. If you can't answer any of these, the meeting isn't ready.",
             "id": "communication-and-stakeholders:5-2",
             "moduleId": 5,
+            "summary": "The difference between a productive exec review and a career-damaging one is almost entirely preparation — pre-wiring the decision with each attendee beforehand so the meeting confirms an outcome rather than debating one from scratch.",
             "title": "Running Exec Reviews and Decision Meetings",
           },
           {
@@ -3306,6 +3417,7 @@ That's the outcome this course is aimed at.",
             "exercise": "Pick one professional relationship where trust is currently strong and one where it is currently weak. For the strong one, identify what you did over time that built it — so you can keep doing it. For the weak one, identify one specific action you could take in the next two weeks to begin rebuilding. If the answer is "nothing," consider whether you've written that relationship off prematurely.",
             "id": "communication-and-stakeholders:5-3",
             "moduleId": 5,
+            "summary": "Trust is built through hundreds of small moments of follow-through, honest mistake-ownership, and generous credit-sharing — it compounds silently over years and ultimately determines which PMs organizations build themselves around.",
             "title": "Handling Disagreement and Building Long-Term Trust",
           },
         ],
@@ -3378,7 +3490,432 @@ That's the outcome this course is aimed at.",
       },
     ],
     "order": 10,
+    "supportsTailoring": true,
+    "tags": [
+      "communication",
+      "stakeholders",
+      "influence",
+      "writing",
+      "alignment",
+    ],
     "title": "Communication and Stakeholder Management",
+  },
+  {
+    "category": "History",
+    "color": "#4A6FA5",
+    "description": "How Microsoft invented the Program Manager role in 1984 and shaped product management for the entire tech industry",
+    "difficulty": "beginner",
+    "estimatedMinutes": 75,
+    "id": "ms-pm-history",
+    "modules": [
+      {
+        "color": "#5B8C5A",
+        "description": "How a gap in the Mac Excel team led to the invention of the Program Manager role.",
+        "id": 1,
+        "lessons": [
+          {
+            "content": "In 1984, Microsoft was building Excel for the Macintosh — codenamed "Odyssey." The Mac was a brand-new platform with a graphical user interface, and Microsoft was betting heavily on it. The development team faced a problem that nobody had a name for yet: the engineers were consumed with making printing, display, graphics, and calculation algorithms work on unfamiliar hardware, and nobody was systematically thinking about what the product should actually do from the customer's perspective.
+
+![Groundbreaking at Microsoft's Redmond campus, 1985](https://msftstories.thesourcemediaassets.com/sites/358/2019/06/RedmondGroundBreaking_2038-605x630.jpg)
+
+Before the PM role existed, Microsoft tried other approaches. Charles Simonyi — the Hungarian-American architect who had come from Xerox PARC and built Word and Multiplan at Microsoft — attempted a "master programmer" model. One senior programmer would handle top-level design and delegate implementation to junior programmers. It failed. As Simonyi later admitted, "nobody wanted to be a grunt junior programmer." The model created resentment without solving the core problem: someone needed to own the customer's experience full-time, and that person couldn't also be writing code all day.
+
+The gap was real and growing. Engineers made feature decisions based on what was technically interesting or feasible, not on what users needed. Marketing had opinions about features but no mechanism to translate them into specifications that engineers could build from. Design decisions happened ad hoc — in hallway conversations, in meetings where the loudest voice won, or by default when nobody decided at all.
+
+This wasn't unique to Microsoft. In the early 1980s, most software companies organized around programmers who both designed and built the product, with marketing providing input from the side. The idea that someone should sit between the customer and the engineering team as a dedicated, full-time role simply didn't exist yet in the software industry. Microsoft was about to invent it.",
+            "id": "ms-pm-history:1-1",
+            "moduleId": 1,
+            "summary": "The PM role was born because early software teams had no one systematically owning the customer experience — engineers optimized for technical feasibility while design decisions happened by accident or not at all.",
+            "title": "The Problem That Created the Role",
+          },
+          {
+            "content": "Jabe Blumenthal was a Yale graduate (class of 1982, Applied Mathematics) working as a marketing manager on the Mac Excel team. He wasn't an engineer, but he was deeply technical and obsessed with how the product should work from the user's perspective. Without anyone giving the role a formal title, Blumenthal started doing something new: writing functional specifications that described how every feature should look and behave to the user, without dictating how engineers should implement it.
+
+Early in Excel's development, Blumenthal, lead developer Doug Klunder, Charles Simonyi, and Bill Gates sequestered themselves at Seattle's Red Lion Inn for three days to plot Excel's design. Blumenthal named the project "Odyssey" — both because it aimed to be a "Lotus-eater" (the team's goal was to dethrone Lotus 1-2-3, the dominant spreadsheet) and because he privately doubted the overly optimistic development schedule would hold.
+
+What Blumenthal did at that offsite — and in the months that followed — became the template for the Program Manager role. He owned the functional specification: a document that described everything the user would see and interact with, without touching implementation details. He served as "the voice of the customer," bridging the gap between what users needed and what engineers were building. He coordinated across teams, made design trade-offs, and managed the project schedule.
+
+The key insight was the separation of concerns. Engineers could focus on making things work. Blumenthal focused on making sure they were building the right things. This division of labor turned out to be extraordinarily productive. Excel for Macintosh launched on September 30, 1985, and it was a hit — the first serious challenger to Lotus 1-2-3.
+
+[diagram]
+
+Blumenthal is widely credited as Microsoft's first Program Manager. After the role proved its value on Excel, Microsoft began hiring more people into this new discipline. Blumenthal himself eventually left the tech industry — he went on to teach high school math and physics, and later became involved in climate and clean energy advocacy, including work with Bill Gates on energy initiatives.",
+            "id": "ms-pm-history:1-2",
+            "moduleId": 1,
+            "summary": "Jabe Blumenthal created the PM role by separating 'what to build' from 'how to build it' — writing functional specs that described the user experience without dictating implementation, a division of labor that proved extraordinarily productive.",
+            "title": "Jabe Blumenthal and Mac Excel",
+          },
+          {
+            "content": "The functional specification became the defining artifact of the Microsoft PM. Where other companies relied on informal requirements or verbal agreements, Microsoft PMs wrote detailed specs that described how every feature looked to the user — every dialog box, every menu item, every error message, every edge case in the interaction flow.
+
+[diagram]
+
+The spec-writing process followed a pattern. First, the PM would create a vision statement: a broad document laying out the approach, the target customer, the competitive landscape, and the high-level goals. Then came the functional specification itself — a granular document that an engineer could build from without needing to ask "but what should happen when the user does X?" The spec answered those questions in advance.
+
+This was a radical departure from how most software was built in the 1980s. At many companies, the programmer was the designer. They decided what the menus said, how dialogs were laid out, what happened on error. The result was software designed by people optimizing for implementation convenience rather than user experience. Microsoft's bet was that separating design ownership from implementation ownership would produce better products — and it worked.
+
+The spec culture had a compounding effect on organizational quality. Specs forced PMs to think through edge cases before engineering began, reducing wasted work. They created a shared reference point that engineering, test, and marketing could all point to. They made it possible to review and debate design decisions on paper rather than in code, when changes were cheap rather than expensive.
+
+The spec also served as a coordination mechanism. In a growing company with teams that needed to integrate their work, the spec was the contract. If your feature's spec said it would expose a certain API or behave a certain way, other teams could build against that promise. This became critical as Microsoft's products grew more complex and interdependent.
+
+By the late 1980s, spec-writing wasn't just a PM activity — it was a cultural expectation. A PM who couldn't write a clear, thorough spec wasn't a PM. Joel Spolsky, who later joined the Excel team, would call the functional specification "the single most important piece of planning you do" and write an influential four-part essay series on how to write them well.",
+            "id": "ms-pm-history:1-3",
+            "moduleId": 1,
+            "summary": "The functional specification became the PM's defining artifact because it forced rigorous upfront thinking, created a shared contract across disciplines, and made design debates cheap by moving them from code to paper.",
+            "title": "The Spec-Writing Culture",
+          },
+        ],
+        "resources": [
+          {
+            "author": "Todd Bishop",
+            "description": "GeekWire interview with the original Excel team, including details on the development process and team dynamics.",
+            "title": "Recalc or Die: Excel 1.0 Vets Recount a Project That Defied the Odds",
+            "type": "article",
+            "url": "https://www.geekwire.com/2015/recalc-or-die-30-years-later-microsoft-excel-1-0-vets-recount-a-project-that-defied-the-odds/",
+          },
+          {
+            "author": "Joel Spolsky",
+            "description": "The first in Spolsky's classic four-part series on how to write functional specs, rooted in his experience as a Microsoft PM.",
+            "title": "Painless Functional Specifications – Part 1: Why Bother?",
+            "type": "article",
+            "url": "https://www.joelonsoftware.com/2000/10/02/painless-functional-specifications-part-1-why-bother/",
+          },
+        ],
+        "title": "Origins: Excel and the First PM",
+      },
+      {
+        "color": "#E07A5F",
+        "description": "How PM, Dev, and Test operated as three peer disciplines — and the rituals that defined their culture.",
+        "id": 2,
+        "lessons": [
+          {
+            "content": "By the late 1980s, Microsoft had formalized its engineering organization around a structure that would define the company for the next 25 years: the triad. Every product team was organized into three disciplines operating as peers:
+
+[diagram]
+
+Program Management (PM) owned the "what" and "why." PMs defined customer needs, designed features, wrote specifications, managed schedules, and served as the customer advocate. They decided what the product should do and why it mattered.
+
+Development (Dev/SDE) owned the "how." Software Development Engineers wrote the production code that shipped to customers. They made architectural decisions, optimized performance, and turned specifications into working software.
+
+Test (SDET) owned quality. Software Development Engineers in Test wrote automated tests, built test infrastructure, and validated that the product worked correctly. They were engineers in their own right — they wrote code, but their code's purpose was to break and validate the production code.
+
+The critical organizational principle was that these three disciplines were peers, not a hierarchy. PMs did not manage developers. Developers did not manage testers. Each discipline had its own management chain — a PM lead, a dev lead, and a test lead — and at every level of the organization, a committee of three would make decisions together.
+
+The staffing ratio was roughly 1 PM to 4 developers, with testers at a similar ratio to developers (sometimes 1:1 on critical products). This meant PMs were always outnumbered by engineers, which forced them to be efficient with their time and influence.
+
+The triad operated fractally. At the team level, a PM, dev lead, and test lead collaborated on a feature area. At the group level, a group PM manager, group dev manager, and group test manager coordinated across feature areas. This pattern repeated all the way up to the VP level. The structure ensured that customer perspective, implementation quality, and product reliability all had a seat at every decision-making table.",
+            "id": "ms-pm-history:2-1",
+            "moduleId": 2,
+            "summary": "The triad model made customer perspective, implementation quality, and product reliability equal peers at every level of the organization, ensuring that no single discipline could dominate decisions.",
+            "title": "PM, Dev, Test: The Three Disciplines",
+          },
+          {
+            "content": "The peer relationship between PMs and developers was the triad's most distinctive — and most debated — feature. PMs had no formal authority over developers. They couldn't assign work, approve code, or override technical decisions. Their only tools were persuasion, data, and the quality of their specifications.
+
+Joel Spolsky, who was a PM on the Excel team from 1991 to 1994, captured this dynamic perfectly. He tells a story of a developer who complained to him about a PM: "This person is making my life miserable. They keep telling me what to do." Spolsky's response: "Who checks things into source control? You do. You have absolute control over the state of each and every bit in the final product. What else do you need? A tiara?"
+
+[diagram]
+
+The point was that developers had ultimate power — they controlled the code. PMs had to earn influence through the quality of their thinking. A PM with a brilliant spec and strong customer evidence could move mountains. A PM with weak reasoning would be ignored, regardless of their title. This forced a meritocracy of ideas rather than a hierarchy of authority.
+
+In practice, this meant that the best PMs at Microsoft were superb communicators and debaters. They had to convince skeptical engineers that their design decisions were sound. They had to back up feature requests with customer data, competitive analysis, and clear reasoning. When a PM and a developer disagreed, they argued it out on merits — and the PM didn't always win.
+
+This peer dynamic had real advantages. It prevented PMs from becoming autocratic product dictators. It kept engineering concerns — performance, maintainability, technical debt — on equal footing with customer-facing features. And it produced PMs who were genuinely skilled at influence rather than command.
+
+But it also had drawbacks. Decision-making could be slow when PM and dev leads couldn't agree. Some teams developed passive-aggressive dynamics where developers would technically comply with specs while undermining their intent. And the system depended heavily on the quality of the individuals — a weak PM on a team with strong developers could become irrelevant, while a strong PM paired with a weak dev lead could dominate decisions in unhealthy ways.",
+            "id": "ms-pm-history:2-2",
+            "moduleId": 2,
+            "summary": "Because PMs had no formal authority over developers — who controlled the code — they had to earn influence through the quality of their thinking, producing a meritocracy of ideas that rewarded persuasion over command.",
+            "title": "The Peer Dynamic: Influence Without Authority",
+          },
+          {
+            "content": "Perhaps no ritual better captured Microsoft's PM culture than the BillG Review — the roughly twice-yearly meeting where every major product team presented their plans to Bill Gates. For PMs, this was the ultimate test.
+
+![Bill Gates in the early days of Microsoft](https://achievement.org/wp-content/uploads/2016/05/2-gat0-0015-gates-1975-Gates3-1.jpg)
+
+The process worked like this: weeks before the review, the PM team would send a thick stack of printed specifications to Gates's office. Gates would read them — all of them, thoroughly — annotating them with questions, objections, and ideas. Then the team would file into a conference room for what could be a grueling multi-hour session.
+
+Gates was famous for his preparation and his intensity. He would ask deeply technical questions to test whether PMs truly understood their products — not just the surface-level design, but the underlying technical constraints and trade-offs. He would push teams outside their comfort zones, steering the conversation into areas they were less prepared to discuss. He was confrontational — someone reportedly kept count of how many times he used the F-word during reviews, and a low count was considered a good sign.
+
+Joel Spolsky wrote about his first BillG Review in a widely-read 2006 essay. He described sending a hundred-page spec for the Excel macro strategy to Gates's office on a Friday, only to get a summons for Monday morning. Gates had read the entire thing over the weekend and opened with detailed questions about specific paragraphs. The message was clear: if Bill Gates could find time to read your spec that carefully, you had better know it cold.
+
+The BillG Review set the cultural tone for PMs across the company. It established that PMs must have deep technical understanding — not just surface-level knowledge of their features, but genuine comprehension of the engineering underneath. It rewarded clear thinking and punished hand-waving. And critically, Gates was willing to change his mind when presented with a convincing argument. The review wasn't a rubber stamp or a hazing ritual — it was a genuine intellectual stress test where the best ideas could win regardless of who proposed them.
+
+This culture rippled outward. Managers throughout Microsoft adopted similar review processes for their teams. PMs internalized the expectation that they should be the most prepared person in any room, with the deepest understanding of their product's design, technical constraints, competitive landscape, and customer needs. The BillG Review was eventually retired after Gates transitioned away from his day-to-day role, but its cultural legacy persisted for years.",
+            "id": "ms-pm-history:2-3",
+            "moduleId": 2,
+            "summary": "The BillG Review set the cultural standard that PMs must be the most prepared person in any room, with deep technical understanding and clear reasoning — because Gates would read every page and test every claim.",
+            "title": "The BillG Review",
+          },
+        ],
+        "resources": [
+          {
+            "author": "Joel Spolsky",
+            "description": "Spolsky's definitive essay on the PM role's history and philosophy, drawn from his years on the Excel team.",
+            "title": "How to Be a Program Manager",
+            "type": "article",
+            "url": "https://www.joelonsoftware.com/2009/03/09/how-to-be-a-program-manager/",
+          },
+          {
+            "author": "Joel Spolsky",
+            "description": "A vivid first-person account of presenting to Bill Gates — the intensity, preparation, and intellectual rigor the review demanded.",
+            "title": "My First BillG Review",
+            "type": "article",
+            "url": "https://www.joelonsoftware.com/2006/06/16/my-first-billg-review/",
+          },
+        ],
+        "title": "The Triad Model",
+      },
+      {
+        "color": "#F2CC8F",
+        "description": "PMs at the center of Microsoft's most important battles — IE, Office, and the peak of PM culture.",
+        "id": 3,
+        "lessons": [
+          {
+            "content": "The mid-1990s were the golden era for the PM role at Microsoft. The company was growing explosively — from roughly 14,000 employees in 1994 to over 30,000 by 1999 — and PMs were at the center of the most strategically important work in the industry.
+
+The browser wars were the defining battle. When Netscape Navigator launched in 1994 and quickly captured 80%+ of the browser market, Microsoft faced an existential threat. The web browser could become the new platform, reducing Windows to a commodity utility underneath. Bill Gates wrote his famous "Internet Tidal Wave" memo in May 1995, and the company pivoted hard.
+
+The Internet Explorer team became the hottest assignment at Microsoft. Hadi Partovi was one of the original 9 people on the IE project and eventually became Group Program Manager for IE, responsible for the IE 5.0 release. Scott Berkun joined around the same time and worked as a PM on IE 1.0 through 5.0.
+
+For PMs, the browser wars were a trial by fire. Every one of the approximately 100 teams in the company wanted something from the IE team — integration with their product, APIs for their scenarios, shelf space in the browser UI. The PM role required navigating intense political pressure, shipping on extremely aggressive schedules (IE went through five major versions in about four years), and making high-stakes product decisions with incomplete information.
+
+The IE team also pushed the boundaries of what PMs did. Scott Berkun described his role as "UI PM" — a hybrid of interaction design and project management that was more hands-on with design than the traditional spec-writing PM. The velocity of the browser wars demanded PMs who could make design decisions in real time, not PMs who spent months writing hundred-page specifications. This planted the seeds for how the PM role would evolve in the next decade.
+
+The period cemented the PM as a high-status role at Microsoft. PMs on IE, Office, and Windows were seen as the people driving the company's most important products. Getting hired as a PM at Microsoft was intensely competitive, and the PM interview loop became legendary in the industry.",
+            "id": "ms-pm-history:3-1",
+            "moduleId": 3,
+            "summary": "The browser wars forced PMs to evolve from spec writers to real-time decision makers, shipping five major releases in four years under intense cross-company pressure and cementing the PM as a high-status role at Microsoft.",
+            "title": "The Browser Wars",
+          },
+          {
+            "content": "While the browser wars grabbed headlines, the Office division was where the PM role was arguably perfected. Steven Sinofsky joined Microsoft in 1989 as a software design engineer, then served as Bill Gates's technical assistant during the Windows 95/NT development period — a role that gave him a front-row seat to how the company's biggest products were managed.
+
+In 1994, Sinofsky became Group Program Manager for the newly formed Office Product Unit. This was a massive job: Office was becoming Microsoft's most profitable franchise, and the PM organization had to coordinate across Word, Excel, PowerPoint, and eventually Outlook, Access, Visio, OneNote, and SharePoint.
+
+[diagram]
+
+Sinofsky's approach to PM leadership became a model for the company. He emphasized discipline, planning, and what he called "the vision/spec cascade" — a structured process where the product vision flowed down into feature specs, which flowed into engineering schedules, which flowed into ship milestones. Every PM in the Office organization knew exactly where their work fit in the larger plan.
+
+Under Sinofsky's leadership, Office shipped some of its most successful and most controversial versions. Office 97 shipped Clippy — the animated assistant that became the most mocked feature in software history and an enduring lesson in how well-intentioned PM decisions can go wrong. The research behind Clippy was sound (users struggled to discover features), but the implementation violated the PM principle of respecting the user's workflow.
+
+Sinofsky was promoted to VP of Office in 1998, then SVP in 2000. He led Office through versions 2000, XP, and 2003, building one of the most effective PM organizations Microsoft had ever seen. The Office PM team became a talent factory — many PMs who trained under Sinofsky's system went on to leadership roles across the industry.
+
+In 2006, Sinofsky moved to the Windows division, where he applied the same PM discipline to Windows 7 (widely considered a success) and Windows 8 (controversial for its radical Metro UI and removal of the Start menu). He left Microsoft in November 2012 and later wrote "Hardcore Software," a detailed first-person history of the PM role and Microsoft's product development culture from the 1980s through the 2010s.",
+            "id": "ms-pm-history:3-2",
+            "moduleId": 3,
+            "summary": "Sinofsky perfected PM discipline at scale through a 'vision/spec cascade' that translated strategy into feature specs into schedules, building the Office PM org into a talent factory whose alumni became leaders across the industry.",
+            "title": "Steven Sinofsky and the Office Machine",
+          },
+          {
+            "content": "The late 1990s produced a distinct PM culture at Microsoft — part meritocracy, part cult, entirely unique in the tech industry. Scott Berkun, who was a PM at Microsoft from 1994 to 2003 (employee number roughly 14,000), wrote about this culture in his influential 2009 essay "The Lost Cult of Microsoft Program Managers."
+
+The culture was built on a few core beliefs.
+
+• **PMs should be the smartest generalists in the room.** They weren't expected to out-code the developers or out-design the designers, but they were expected to hold their own in technical discussions, design reviews, and business strategy conversations. A PM who couldn't debug a basic code issue or sketch a coherent UI flow wouldn't survive.
+• **PMs should drive, not coordinate.** There was a sharp distinction between a PM who led — who had a vision, fought for it, and made things happen — and a PM who merely scheduled meetings and tracked status. The culture valorized the former and had little patience for the latter. Berkun described the best PMs as people who "drove, led, ran, persuaded, hunted, fought and stuck their necks out."
+• **PMs should own the customer relationship end-to-end.** This meant conducting customer research, understanding the competitive landscape, defining the product strategy, writing the spec, negotiating with engineering, and then going on the road to present to enterprise customers and gather feedback for the next version. It was an extraordinarily broad role.
+
+[diagram]
+
+Joe Belfiore exemplified this culture. At Microsoft since August 1990, Belfiore was a key figure in introducing the Start Menu, Taskbar, and Explorer to Windows — three of the most consequential PM decisions in the history of personal computing. Later, as Director of Program Management, he led Windows Phone 7's Metro UI design, which drew from the same design language as the Xbox 360's "New Xbox Experience" dashboard and later shaped Windows 8. He also led the creation of Cortana. Belfiore retired from Microsoft in summer 2023.
+
+The PM culture also had a competitive edge. Microsoft's hiring process for PMs was notoriously rigorous — full-day interview loops with brain teasers, design exercises, and technical questions. Getting a PM offer was a badge of honor, and the people who made it through self-selected for intensity and intellectual confidence. This produced teams with high capability but sometimes low humility — a trait that would cause problems as the company grew.",
+            "id": "ms-pm-history:3-3",
+            "moduleId": 3,
+            "summary": "At its peak, Microsoft's PM culture demanded smart generalists who drove product vision rather than merely coordinating — but the same intellectual intensity and competitive hiring that produced great PMs also bred overconfidence that would cause problems at scale.",
+            "title": "PM Culture at Its Peak",
+          },
+        ],
+        "resources": [
+          {
+            "author": "Steven Sinofsky",
+            "description": "First-person history of Microsoft's product development from the 1980s through the 2010s, with deep coverage of how the PM role evolved.",
+            "title": "Hardcore Software: Inside the Rise and Fall of the PC Revolution",
+            "type": "book",
+            "url": "https://hardcoresoftware.learningbyshipping.com/about",
+          },
+          {
+            "author": "Scott Berkun",
+            "description": "Berkun's influential essay on the rise and decline of PM culture at Microsoft, written from 9 years of experience on IE and Windows.",
+            "title": "The Lost Cult of Microsoft Program Managers",
+            "type": "article",
+            "url": "https://scottberkun.com/2009/the-lost-cult-of-microsoft-program-managers/",
+          },
+          {
+            "author": "Scott Berkun",
+            "description": "Practical guide to project leadership drawn from Berkun's years as a PM on Internet Explorer and Windows.",
+            "title": "Making Things Happen: Mastering Project Management",
+            "type": "book",
+            "url": "https://scottberkun.com/making-things-happen/",
+          },
+        ],
+        "title": "The Golden Era: Browser Wars and Windows",
+      },
+      {
+        "color": "#81B29A",
+        "description": "How growth, bureaucracy, and Satya Nadella's reorganization transformed the PM role.",
+        "id": 4,
+        "lessons": [
+          {
+            "content": "By the early 2000s, the PM role at Microsoft was showing cracks. The same culture that had produced brilliant products in the 1990s was struggling under the weight of a company that had ballooned to nearly 90,000 employees.
+
+[diagram]
+
+Scott Berkun identified the core problem: "Program Manager" had become a catch-all title. Any role that didn't fit neatly into development or testing got labeled as PM. People doing project scheduling, vendor management, documentation, and internal tools work all carried the PM title, diluting the role's authority and clarity. When everyone is a Program Manager, the title means nothing.
+
+The numbers told the story. In the 1990s, a PM team of 3-5 people might own a major product area. By the 2000s, the same area might have 15-20 PMs, each owning a narrow slice. Feature teams that once had a single PM making decisions now required meetings of 8 or 10 or 15 people to reach alignment. Decision-making slowed to a crawl.
+
+The bureaucracy manifested in layers of review. Where Bill Gates used to review specs directly with the people who wrote them, decisions now passed through multiple layers of management. A junior PM's spec might be reviewed by their lead, then their group manager, then a director, then a VP — each adding their own feedback and requests for changes. By the time a spec survived this gauntlet, it was often a consensus document that nobody loved rather than a bold vision that one person owned.
+
+The broader market was shifting too. Google, founded in 1998, was building products with small, autonomous teams and a different kind of product thinker — the Product Manager, not Program Manager. Google PMs were more technical (many had CS degrees and could code), worked with smaller teams, and shipped faster. The comparison was not flattering to Microsoft's increasingly process-heavy approach.
+
+Microsoft was also losing PM talent. Many of the best PMs from the 1990s — people like Joel Spolsky, Scott Berkun, and Hadi Partovi — left the company to start their own ventures or join startups. Spolsky founded Fog Creek Software and later created Stack Overflow. Partovi co-founded iLike and later founded Code.org. The PM alumni network became a powerful force in the broader tech industry, but it was a brain drain for Microsoft.",
+            "id": "ms-pm-history:4-1",
+            "moduleId": 4,
+            "summary": "As Microsoft grew from 14,000 to 90,000 employees, 'Program Manager' became a catch-all title applied to any non-engineering role, diluting the PM's authority and replacing bold individual ownership with slow, consensus-driven decision-making.",
+            "title": "Growing Pains: Title Inflation and Bureaucracy",
+          },
+          {
+            "content": "When Satya Nadella became CEO in February 2014, he inherited a company that many observers considered stagnant. The stock price had been flat for over a decade. The mobile strategy had failed. Internal fiefdoms fought each other for resources and credit. Nadella's reorganization would fundamentally reshape the PM role.
+
+The most dramatic change came in mid-2014: Microsoft eliminated the Software Development Engineer in Test (SDET) role entirely. The company introduced a unified "Software Engineer" (SE) designation and announced that developers would be responsible for writing automated tests of their own code. Microsoft called this "Combined Engineering."
+
+[diagram]
+
+The rationale was straightforward. The web teams at Microsoft — particularly Bing — had independently discovered that merging dev and test roles improved velocity. When the same person writes the code and the tests, they catch bugs earlier, write more testable code, and ship faster. The separate SDET role, with its own management chain and career ladder, had created organizational overhead without a corresponding quality benefit. Cloud services that shipped daily couldn't afford the multi-month test cycles that the old model required.
+
+Existing SDETs were given a transition period to move to the SDE track, but the message was clear — the testing discipline as a separate career was over at Microsoft.
+
+This broke the triad. The Dev-Test-PM three-legged stool that had defined Microsoft engineering for 25 years was now a two-legged model: Engineering and PM. The implications for PMs were significant. Without a dedicated test organization, PMs lost one of their three peer relationships. The PM-Dev dynamic became the primary axis of product development. Some PMs found this liberating — fewer stakeholders, faster decisions. Others found it disorienting — the triad had provided a structured framework for how decisions were made, and removing one leg made the whole system less predictable.
+
+The Visual Studio team's experience was illustrative. They replaced thousands of complex end-to-end tests with more granular unit and integration tests, fundamentally changing how quality was measured. PMs had to adjust their specifications and acceptance criteria to work with this new testing model.",
+            "id": "ms-pm-history:4-2",
+            "moduleId": 4,
+            "summary": "Eliminating the dedicated test discipline in 2014 broke the 25-year-old triad model, collapsing PM's three peer relationships into two and forcing PMs to adapt to a faster, less structured decision-making dynamic.",
+            "title": "Combined Engineering and the End of the Triad",
+          },
+          {
+            "content": "Nadella's changes went beyond eliminating the SDET role. The shift to cloud and SaaS reshaped what PMs did day to day.
+
+[diagram]
+
+The old model — 2-3 year release cycles with a big spec phase, a long development phase, and a testing phase — was replaced by continuous delivery. Azure teams shipped daily. Office 365 shipped monthly. PMs had to move from writing comprehensive upfront specifications to working in shorter cycles with more iteration.
+
+This demanded new PM skills. Data literacy became essential — cloud products generated telemetry that could answer questions about user behavior in hours rather than months. A/B testing replaced spec debates. PMs who thrived in the old model by writing brilliant 50-page specs sometimes struggled in a world where the answer was "let's ship both versions and see which one wins."
+
+The cultural shift was also profound. Nadella's emphasis on "growth mindset" — borrowed from Carol Dweck's research — replaced the combative "know-it-all" culture that had defined the company. PMs were now expected to be curious and humble rather than the smartest person in the room. The BillG Review's confrontational energy was replaced by a culture that valued learning from failure. For some longtime PMs, this felt like a loss of identity. For others, it was a long-overdue correction.",
+            "id": "ms-pm-history:4-3",
+            "moduleId": 4,
+            "summary": "Nadella's shift to continuous delivery and growth mindset replaced the PM's core toolkit: comprehensive specs gave way to A/B tests and telemetry, and being the smartest person in the room gave way to being the most curious.",
+            "title": "The Nadella Transformation",
+          },
+        ],
+        "resources": [
+          {
+            "author": "Gergely Orosz",
+            "description": "Pragmatic Engineer deep-dive on the 2014 SDET elimination and the transition to combined engineering.",
+            "title": "How Microsoft Does Quality Assurance",
+            "type": "article",
+            "url": "https://newsletter.pragmaticengineer.com/p/how-microsoft-does-quality-assurance",
+          },
+          {
+            "author": "Satya Nadella",
+            "description": "Nadella's own account of the cultural and organizational transformation he led at Microsoft starting in 2014.",
+            "title": "Hit Refresh",
+            "type": "book",
+            "url": "https://www.amazon.com/Hit-Refresh-Rediscover-Microsofts-Everyone/dp/0062652508",
+          },
+        ],
+        "title": "Scale, Decline, and Reinvention",
+      },
+      {
+        "color": "#9B72AA",
+        "description": "From cloud-era PMs to the 2023 role split, and how Microsoft's model shaped product management worldwide.",
+        "id": 5,
+        "lessons": [
+          {
+            "content": "The post-2014 PM role at Microsoft looked fundamentally different from its 1990s predecessor. Cloud-first development, continuous delivery, and the elimination of the test discipline created a new operating model that PMs had to adapt to — or leave.
+
+In the Azure organization, PMs became deeply technical. Azure's customers are developers and IT professionals who evaluate products by reading API documentation, running benchmarks, and testing edge cases. Azure PMs often have computer science backgrounds and can discuss distributed systems architecture, networking protocols, and security models at a level that would have been unusual for a 1990s PM. The "voice of the customer" in Azure often means understanding what a cloud architect needs at 2 AM when a production system is down.
+
+In the Microsoft 365 organization, PMs became more data-driven than ever. With hundreds of millions of users generating telemetry, PMs could measure the impact of every feature change with statistical precision. The days of debating whether a UI change was better based on spec arguments were largely over — you shipped both variants and measured. This shifted the PM skill set from persuasive writing toward experimental design, data analysis, and rapid iteration.
+
+The rise of Microsoft Teams — which went from zero to 270+ million monthly active users between 2017 and 2022 — showcased the new PM model. Teams PMs operated in short sprint cycles, shipping features weekly, monitoring usage data in real time, and iterating based on what they learned. The contrast with the old model was stark: Office 97's PMs had spent months writing specifications for features that wouldn't ship for a year. Teams PMs could go from idea to shipped feature to usage data in days.
+
+GitHub's acquisition in 2018 brought another PM culture into the Microsoft ecosystem. GitHub PMs had a more developer-centric, community-driven approach — they worked in the open, engaged with open-source contributors, and prioritized developer experience above all else. This influenced how other Microsoft teams thought about their PM practices, particularly around transparency and community engagement.
+
+LinkedIn, acquired in 2016, similarly maintained its own PM culture with a stronger emphasis on growth metrics, A/B testing infrastructure, and data science integration than traditional Microsoft PM teams.",
+            "id": "ms-pm-history:5-1",
+            "moduleId": 5,
+            "summary": "Cloud-era PMs became deeply technical in Azure and intensely data-driven in Microsoft 365, shifting from months-long spec cycles to shipping features in days and measuring impact with telemetry rather than debate.",
+            "title": "PM in the Cloud Age",
+          },
+          {
+            "content": "In mid-2023, Microsoft made the most significant change to the PM role since Jabe Blumenthal created it nearly 40 years earlier: the company retired the unified "Program Manager" title and split it into two distinct career tracks.
+
+[diagram]
+
+Product Manager focuses on business strategy, customer advocacy, and product vision. Product Managers own the "what" and "why" — they define the product direction, conduct customer research, prioritize the roadmap, and measure business outcomes. This maps closely to how Product Manager roles work at Google, Meta, Amazon, and most of the tech industry.
+
+Technical Program Manager (TPM) focuses on execution, project planning, and cross-functional technical coordination. TPMs own the "how" and "when" — they manage complex engineering programs, coordinate dependencies across teams, drive schedules, and ensure that large initiatives land on time. This maps to the TPM role at Google and Amazon.
+
+The split was driven by a recognition that the original Program Manager role had been trying to do two fundamentally different jobs. Some PMs were primarily strategists who thrived on customer empathy, market analysis, and product vision. Others were primarily operators who thrived on managing complex technical programs, tracking dependencies, and driving execution. Forcing both types into a single role meant that neither job was done as well as it could be.
+
+Program Manager Directors in each organization decided which track their teams would move to. Both roles maintained the same compensation bands — there was no pay difference between Product Manager and TPM at the same level. The transition was managed over several months, with individual PMs choosing (or being guided toward) the track that best matched their skills and interests.
+
+The motivation was also about industry alignment. For decades, Microsoft had been an outlier — the only major tech company that combined product strategy and technical program management into a single "Program Manager" role. This made it harder to recruit experienced PMs from other companies (who expected a Product Manager title and scope) and harder for Microsoft PMs to translate their experience when leaving (their "Program Manager" title didn't map cleanly to industry-standard roles). The split resolved this friction.",
+            "id": "ms-pm-history:5-2",
+            "moduleId": 5,
+            "summary": "After nearly 40 years, Microsoft acknowledged that the original PM role had been forcing two fundamentally different jobs — product strategy and technical program execution — into one title, and split them to let each be done well.",
+            "title": "The 2023 Split: Product Manager vs. TPM",
+          },
+          {
+            "content": "Microsoft's invention of the Program Manager role in 1984 didn't just shape Microsoft — it influenced how the entire tech industry thinks about product development. The ideas that Jabe Blumenthal, Joel Spolsky, Steven Sinofsky, and others pioneered at Microsoft spread outward through alumni, blog posts, books, and imitation.
+
+Google's Associate Product Manager (APM) program, created by Marissa Mayer in 2002, was arguably the most direct descendant. Mayer designed the APM program as a rotational track for early-career product thinkers — people who would own product strategy and customer advocacy without writing code. The program has produced roughly 500 alumni who became Silicon Valley leaders, including Bret Taylor (co-CEO of Salesforce, now at Sierra AI) and Jess Lee (partner at Sequoia Capital). The APM model borrowed Microsoft's core insight — that someone should own the customer experience full-time — but adapted it for Google's engineering-heavy culture by requiring APMs to be more technically hands-on.
+
+Amazon, Facebook, and other major tech companies adopted product manager roles but split the responsibilities that Microsoft had kept unified. Amazon's product managers focus on business strategy and customer obsession (aligned with Amazon's Leadership Principles), while Technical Program Managers handle execution and cross-team coordination. Meta's product managers work in small, autonomous teams with much more direct authority over engineering priorities than Microsoft PMs traditionally had. Each company took the seed of the Microsoft PM idea and grew it in their own soil.
+
+Joel Spolsky's influence deserves special mention. His blog "Joel on Software," launched in 2000, became one of the most widely-read sources on software development practices. His essays on functional specifications, the PM role, and the BillG Review were read by an entire generation of product managers and engineering leaders — many of whom had never worked at Microsoft. Spolsky later founded Stack Overflow, which became the world's largest developer community, and Trello, which became one of the most popular project management tools. His writing was the primary vector through which Microsoft PM practices spread to the broader industry.
+
+Scott Berkun's books, particularly "Making Things Happen," brought Microsoft PM practices to a wider audience in a more structured form. Steven Sinofsky's "Hardcore Software" provided the most comprehensive insider account of how the PM role evolved from the 1980s through the 2010s.
+
+The 40-year arc of the PM role at Microsoft tells a larger story about how organizations build products. The fundamental insight — that someone should own the customer experience as a full-time job, separate from writing code — proved to be one of the most important organizational innovations in the history of the software industry. The specific implementation evolved dramatically, from Blumenthal's spec-writing on Excel to cloud-era data-driven product management, but the core idea endured. Every Product Manager working in tech today, whether they know it or not, is working in a role that traces its lineage back to a marketing manager on the Mac Excel team in 1984.",
+            "id": "ms-pm-history:5-3",
+            "moduleId": 5,
+            "summary": "The insight that someone should own the customer experience full-time, separate from writing code, proved to be one of the most important organizational innovations in software history — and every PM working in tech today inherits that lineage from a marketing manager on the Mac Excel team in 1984.",
+            "title": "How Microsoft Shaped Product Management",
+          },
+        ],
+        "resources": [
+          {
+            "author": "Steven Sinofsky",
+            "description": "Sinofsky's original description of how the PM role was created and how it evolved, written while he was still at Microsoft.",
+            "title": "PM at Microsoft",
+            "type": "article",
+            "url": "https://web.eecs.umich.edu/~weimerw/2019-481W/readings/PM%20at%20Microsoft%20%E2%80%93%20Steven%20Sinofsky's%20Microsoft%20TechTalk.html",
+          },
+          {
+            "author": "Joel Spolsky",
+            "description": "The blog that spread Microsoft PM practices to an entire generation of software teams — essential reading on specs, PM culture, and software development.",
+            "title": "Joel on Software",
+            "type": "article",
+            "url": "https://www.joelonsoftware.com/",
+          },
+        ],
+        "title": "The Modern Era and Industry Legacy",
+      },
+    ],
+    "order": 4,
+    "tags": [
+      "microsoft",
+      "history",
+      "program-manager",
+      "product-management",
+      "organizational-design",
+    ],
+    "title": "History of the PM Role at Microsoft",
   },
 ]
 `;

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { CATALOG } from "@pm-academy/shared";
-import { T, MODULE_COLORS } from "../theme";
+import { T, getModuleColor } from "../theme";
 
 export default function SplashPage() {
   const { loginWithMicrosoft, loginWithGitHub, enterAsGuest } = useAuth();
@@ -274,7 +274,7 @@ export default function SplashPage() {
                     fontWeight: 500,
                     textAlign: "right",
                     width: 28,
-                    color: MODULE_COLORS[i],
+                    color: getModuleColor(i),
                     opacity: 0.45,
                   }}
                 >

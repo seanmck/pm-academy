@@ -1,10 +1,9 @@
-import React, { useState } from "react";
-import { findModule, quizKey } from "@pm-academy/shared";
+import React from "react";
+import { findCourse, findModule, quizKey } from "@pm-academy/shared";
 import type { PersonalizedContent, CaseStudyTierId } from "@pm-academy/shared";
-import { T, MODULE_COLORS } from "../theme";
-
-const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE"];
-const ROMAN = ["i", "ii", "iii", "iv", "v"];
+import { T, getModuleColor } from "../theme";
+import { moduleWord, toRoman } from "../utils/formatters";
+import Breadcrumb from "./Breadcrumb";
 
 type ViewState =
   | "onboarding"
@@ -33,7 +32,11 @@ export default function ModuleView({
   onNavigate,
   onOpenCoach,
 }: ModuleViewProps) {
+  const course = findCourse(courseId)!;
   const mod = findModule(courseId, moduleId)!;
+  const modIdx = course.modules.findIndex((m) => m.id === moduleId);
+  const prevMod = course.modules[modIdx - 1];
+  const nextMod = course.modules[modIdx + 1];
   const quizProgress = progress[quizKey(courseId, mod.id)];
   const personalizedIds = new Set(personalizedContent.map((p) => p.lessonId));
   const modIndex = mod.id - 1;
@@ -72,26 +75,13 @@ export default function ModuleView({
           }}
         />
 
-        {/* Breadcrumb */}
-        <div
-          onClick={() => onNavigate({ course: courseId })}
-          style={{
-            color: T.accentDark,
-            cursor: "pointer",
-            fontSize: 14,
-            fontFamily: T.fontSerif,
-            marginBottom: 32,
-            display: "inline-block",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.textDecoration = "underline";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.textDecoration = "none";
-          }}
-        >
-          ← Syllabus
-        </div>
+        <Breadcrumb
+          segments={[
+            { label: "Catalog", onClick: () => onNavigate("catalog") },
+            { label: course.title, onClick: () => onNavigate({ course: courseId }) },
+            { label: `Module ${mod.id}: ${mod.title}` },
+          ]}
+        />
 
         {/* Module header */}
         <div style={{ marginBottom: 40, position: "relative" }}>
@@ -104,7 +94,7 @@ export default function ModuleView({
               fontFamily: T.fontSerif,
               fontSize: 32,
               fontWeight: 500,
-              color: MODULE_COLORS[modIndex],
+              color: getModuleColor(modIndex),
               lineHeight: 1,
               transform: "translateX(-50%)",
             }}
@@ -123,7 +113,7 @@ export default function ModuleView({
               marginBottom: 8,
             }}
           >
-            Module {MODULE_WORDS[modIndex]}
+            Module {moduleWord(modIndex)}
           </div>
 
           {/* Module title */}
@@ -197,7 +187,7 @@ export default function ModuleView({
                     transform: "translateX(-50%)",
                   }}
                 >
-                  {ROMAN[idx] ?? idx + 1}
+                  {toRoman(idx + 1)}
                 </div>
 
                 {/* Lesson title + summary */}
@@ -332,7 +322,7 @@ export default function ModuleView({
                       fontFamily: T.fontSerif,
                       fontStyle: "italic",
                       fontSize: 11,
-                      color: MODULE_COLORS[modIndex],
+                      color: getModuleColor(modIndex),
                       flexShrink: 0,
                     }}
                   >
@@ -380,6 +370,7 @@ export default function ModuleView({
         )}
 
         {/* Module exam */}
+        {mod.quiz && (
         <div
           style={{
             background: T.paperAlt,
@@ -422,7 +413,7 @@ export default function ModuleView({
               >
                 {quizProgress?.quizScore != null
                   ? `Score: ${quizProgress.quizScore}/${quizProgress.quizTotal}`
-                  : "3 questions"}
+                  : `${mod.quiz.questions.length} questions`}
               </div>
             </div>
 
@@ -447,6 +438,64 @@ export default function ModuleView({
             </div>
           </div>
         </div>
+        )}
+
+        {/* Module navigation */}
+        {(prevMod || nextMod) && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginTop: 40,
+              paddingTop: 24,
+              borderTop: `0.5px solid ${T.paperRule}`,
+            }}
+          >
+            <div>
+              {prevMod && (
+                <span
+                  onClick={() => onNavigate({ course: courseId, module: prevMod.id })}
+                  style={{
+                    fontFamily: T.fontSerif,
+                    color: T.accentDark,
+                    fontSize: 14,
+                    cursor: "pointer",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.textDecoration = "underline";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.textDecoration = "none";
+                  }}
+                >
+                  {"\u2190"} Module {prevMod.id}: {prevMod.title}
+                </span>
+              )}
+            </div>
+            <div>
+              {nextMod && (
+                <span
+                  onClick={() => onNavigate({ course: courseId, module: nextMod.id })}
+                  style={{
+                    fontFamily: T.fontSerif,
+                    color: T.accentDark,
+                    fontSize: 14,
+                    cursor: "pointer",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.textDecoration = "underline";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.textDecoration = "none";
+                  }}
+                >
+                  Module {nextMod.id}: {nextMod.title} {"\u2192"}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

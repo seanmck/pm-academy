@@ -1,8 +1,10 @@
 import React from "react";
-import { VIDEOS, parseLessonId, findModule } from "@pm-academy/shared";
+import { VIDEOS, parseLessonId, findCourse, findModule } from "@pm-academy/shared";
 import type { PersonalizedContent, CaseStudyTierId } from "@pm-academy/shared";
 import { DIAGRAMS } from "../diagrams/index";
-import { T, MODULE_COLORS } from "../theme";
+import { T, getModuleColor } from "../theme";
+import { toRoman } from "../utils/formatters";
+import Breadcrumb from "./Breadcrumb";
 
 type ViewState =
   | "onboarding"
@@ -16,6 +18,7 @@ type ViewState =
 
 interface LessonViewProps {
   lessonId: string;
+  isGuest: boolean;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
   personalizedContent: PersonalizedContent[];
   onNavigate: (view: ViewState) => void;
@@ -23,11 +26,10 @@ interface LessonViewProps {
   onOpenCoach: (context?: { topic?: string; exercise?: string }) => void;
 }
 
-const ROMAN_UPPER = ["I", "II", "III", "IV", "V"];
-const ROMAN_LOWER = ["i", "ii", "iii", "iv", "v"];
 
 export default function LessonView({
   lessonId,
+  isGuest,
   progress,
   personalizedContent,
   onNavigate,
@@ -37,6 +39,7 @@ export default function LessonView({
   const parsed = parseLessonId(lessonId)!;
   const courseId = parsed.courseId;
   const moduleId = parsed.moduleId;
+  const course = findCourse(courseId)!;
   const mod = findModule(courseId, moduleId)!;
   const lesson = mod.lessons.find((l) => l.id === lessonId)!;
   const isCompleted = progress[lessonId]?.completed;
@@ -51,7 +54,7 @@ export default function LessonView({
 
   const contentText = personalized?.content ?? lesson.content;
   const exerciseText = personalized?.exercise ?? lesson.exercise;
-  const accentColor = MODULE_COLORS[moduleId - 1];
+  const accentColor = getModuleColor(moduleId - 1);
 
   // Inline parser: supports **bold** and an optional leading "Label:" auto-bold.
   const renderInline = (text: string, autoBoldLabel = false): React.ReactNode => {
@@ -90,12 +93,71 @@ export default function LessonView({
     const lines = text.split("\n");
     const blocks: React.ReactNode[] = [];
     let i = 0;
-    let paraIdx = 0;
     const isBullet = (l: string) => l.startsWith("• ") || l.startsWith("- ");
     const isNumbered = (l: string) => /^\d+\.\s/.test(l);
+    let diagramRendered = false;
     while (i < lines.length) {
       const raw = lines[i];
       if (!raw.trim()) {
+        i++;
+        continue;
+      }
+      // Inline diagram marker
+      if (raw.trim() === "[diagram]" && DiagramComponent && !diagramRendered) {
+        diagramRendered = true;
+        blocks.push(
+          <div
+            key={`diagram-${blocks.length}`}
+            style={{
+              borderRadius: 8,
+              overflow: "hidden",
+              border: `0.5px solid ${T.paperRule}`,
+              margin: "28px 0",
+            }}
+          >
+            <DiagramComponent />
+          </div>
+        );
+        i++;
+        continue;
+      }
+      // Markdown image: ![alt/caption](url)
+      const imgMatch = raw.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (imgMatch) {
+        const caption = imgMatch[1];
+        blocks.push(
+          <figure
+            key={`img-${blocks.length}`}
+            style={{
+              margin: "28px 0",
+              textAlign: "center",
+            }}
+          >
+            <img
+              src={imgMatch[2]}
+              alt={caption}
+              style={{
+                maxWidth: "100%",
+                maxHeight: 400,
+                borderRadius: 8,
+                objectFit: "contain",
+              }}
+            />
+            {caption && (
+              <figcaption
+                style={{
+                  fontSize: 13,
+                  color: T.inkLight,
+                  fontFamily: T.fontSans,
+                  marginTop: 8,
+                  fontStyle: "italic",
+                }}
+              >
+                {caption}
+              </figcaption>
+            )}
+          </figure>
+        );
         i++;
         continue;
       }
@@ -222,18 +284,15 @@ export default function LessonView({
         i++;
         continue;
       }
-      // Paragraph — first one gets lead styling
-      const isLead = paraIdx === 0;
-      paraIdx++;
+      // Paragraph
       blocks.push(
         <p
           key={`p-${blocks.length}`}
           style={{
-            fontSize: isLead ? 17 : 15,
-            lineHeight: isLead ? 1.7 : 1.8,
-            color: isLead ? T.ink : T.inkLight,
+            fontSize: 15,
+            lineHeight: 1.8,
+            color: T.inkLight,
             margin: "0 0 1.5em",
-            fontWeight: isLead ? 400 : 400,
           }}
         >
           {renderInline(raw)}
@@ -278,25 +337,14 @@ export default function LessonView({
           }}
         />
 
-        {/* Breadcrumb */}
-        <div
-          onClick={() => onNavigate({ course: courseId, module: moduleId })}
-          style={{
-            color: T.accentDark,
-            fontFamily: T.fontSerif,
-            fontSize: 14,
-            cursor: "pointer",
-            marginBottom: 32,
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.textDecoration = "underline";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.textDecoration = "none";
-          }}
-        >
-          {"\u2190"} Module {moduleId}: {mod.title}
-        </div>
+        <Breadcrumb
+          segments={[
+            { label: "Catalog", onClick: () => onNavigate("catalog") },
+            { label: course.title, onClick: () => onNavigate({ course: courseId }) },
+            { label: `Module ${mod.id}`, onClick: () => onNavigate({ course: courseId, module: moduleId }) },
+            { label: lesson.title },
+          ]}
+        />
 
         {/* Header */}
         <div style={{ marginBottom: 32 }}>
@@ -307,11 +355,11 @@ export default function LessonView({
               letterSpacing: 1.5,
               textTransform: "uppercase",
               fontVariant: "small-caps",
-              color: MODULE_COLORS[moduleId - 1],
+              color: getModuleColor(moduleId - 1),
               marginBottom: 8,
             }}
           >
-            MODULE {ROMAN_UPPER[moduleId - 1]} {"\u00B7"} SECTION {ROMAN_LOWER[lessonIndex]}
+            MODULE {toRoman(moduleId).toUpperCase()} {"\u00B7"} SECTION {toRoman(lessonIndex + 1)}
           </div>
           <h1
             style={{
@@ -352,8 +400,8 @@ export default function LessonView({
           </div>
         </div>
 
-        {/* Diagram */}
-        {DiagramComponent && (
+        {/* Fallback: diagram at top if no [diagram] marker in content */}
+        {DiagramComponent && !contentText.includes("[diagram]") && (
           <div
             style={{
               borderRadius: 8,
@@ -366,6 +414,28 @@ export default function LessonView({
           </div>
         )}
 
+        {/* Summary */}
+        <div
+          style={{
+            borderLeft: `2px solid ${accentColor}`,
+            paddingLeft: 20,
+            marginBottom: 28,
+          }}
+        >
+          <p
+            style={{
+              fontFamily: T.fontSerif,
+              fontStyle: "italic",
+              fontSize: 16,
+              lineHeight: 1.7,
+              color: T.ink,
+              margin: 0,
+            }}
+          >
+            {lesson.summary}
+          </p>
+        </div>
+
         {/* Content */}
         <div
           style={{
@@ -376,7 +446,7 @@ export default function LessonView({
             marginBottom: 28,
           }}
         >
-          {!isPersonalized && !personalized && (
+          {!isPersonalized && !personalized && !isGuest && course.supportsTailoring && (
             <div
               style={{
                 fontFamily: T.fontSerif,
@@ -401,7 +471,7 @@ export default function LessonView({
                 fontSize: 11,
                 letterSpacing: 1,
                 textTransform: "uppercase",
-                color: MODULE_COLORS[moduleId - 1],
+                color: getModuleColor(moduleId - 1),
                 marginBottom: 16,
               }}
             >
@@ -547,6 +617,7 @@ export default function LessonView({
         )}
 
         {/* Exercise */}
+        {exerciseText && (
         <div
           style={{
             borderLeft: `2px solid ${T.accent}`,
@@ -597,6 +668,7 @@ export default function LessonView({
             Discuss with your tutor {"\u2192"}
           </span>
         </div>
+        )}
 
         {/* Bottom navigation */}
         <div

@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { findModule } from "@pm-academy/shared";
+import { findCourse, findModule } from "@pm-academy/shared";
 import type { CaseStudyTierId } from "@pm-academy/shared";
-import { T, MODULE_COLORS } from "../theme";
+import { T, getModuleColor } from "../theme";
+import Breadcrumb from "./Breadcrumb";
 
 type ViewState =
   | "onboarding"
@@ -28,6 +29,7 @@ export default function QuizView({
   onComplete,
   onNavigate,
 }: QuizViewProps) {
+  const course = findCourse(courseId)!;
   const mod = findModule(courseId, moduleId)!;
   const questions = mod.quiz.questions;
 
@@ -70,7 +72,7 @@ export default function QuizView({
     setShowResults(false);
   };
 
-  const moduleColor = MODULE_COLORS[mod.id - 1];
+  const moduleColor = getModuleColor(mod.id - 1);
 
   const outerStyle: React.CSSProperties = {
     background: T.paperAlt,
@@ -226,27 +228,14 @@ export default function QuizView({
       <div style={cardStyle}>
         <div className="margin-line" style={marginLineStyle} />
 
-        {/* Breadcrumb */}
-        <div
-          onClick={() => onNavigate({ course: courseId, module: moduleId })}
-          style={{
-            fontFamily: T.fontSerif,
-            fontSize: 14,
-            color: T.accentDark,
-            cursor: "pointer",
-            marginBottom: 32,
-            display: "inline-block",
-            textDecoration: "none",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLDivElement).style.textDecoration = "underline";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLDivElement).style.textDecoration = "none";
-          }}
-        >
-          ← Module {moduleId}: {mod.title}
-        </div>
+        <Breadcrumb
+          segments={[
+            { label: "Catalog", onClick: () => onNavigate("catalog") },
+            { label: course.title, onClick: () => onNavigate({ course: courseId }) },
+            { label: `Module ${mod.id}`, onClick: () => onNavigate({ course: courseId, module: moduleId }) },
+            { label: "Exam" },
+          ]}
+        />
 
         {/* Progress */}
         <div

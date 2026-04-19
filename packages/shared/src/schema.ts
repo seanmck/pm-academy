@@ -29,8 +29,9 @@ export const lessonSchema = z.object({
   id: nonEmpty("lesson.id"),
   moduleId: z.number().int().positive(),
   title: nonEmpty("lesson.title"),
+  summary: nonEmpty("lesson.summary"),
   content: nonEmpty("lesson.content"),
-  exercise: nonEmpty("lesson.exercise"),
+  exercise: nonEmpty("lesson.exercise").optional(),
   realWorldExamples: z.array(realWorldExampleSchema).optional(),
 });
 
@@ -64,7 +65,7 @@ export const moduleSchema = z.object({
   description: nonEmpty("module.description"),
   color: hexColor,
   lessons: z.array(lessonSchema).min(1),
-  quiz: quizSchema,
+  quiz: quizSchema.optional(),
   resources: z.array(resourceSchema),
 });
 
@@ -108,6 +109,10 @@ export const courseSchema = z.object({
   color: hexColor,
   category: nonEmpty("course.category"),
   order: z.number().int().positive(),
+  difficulty: z.enum(["beginner", "intermediate", "advanced"]).optional(),
+  estimatedMinutes: z.number().int().positive().optional(),
+  tags: z.array(nonEmpty("tag")).optional(),
+  supportsTailoring: z.boolean().optional(),
   modules: z.array(moduleSchema).min(1),
   caseStudyTiers: z.array(caseStudyTierSchema).optional(),
 });

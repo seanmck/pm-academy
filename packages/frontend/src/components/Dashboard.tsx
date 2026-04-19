@@ -6,7 +6,9 @@ import type {
   CaseStudyProgress,
   CaseStudyTierId,
 } from "@pm-academy/shared";
-import { T, MODULE_COLORS } from "../theme";
+import { T, getModuleColor } from "../theme";
+import { moduleWord } from "../utils/formatters";
+import Breadcrumb from "./Breadcrumb";
 
 type ViewState =
   | "onboarding"
@@ -29,7 +31,6 @@ interface DashboardProps {
   onChangeDomain?: () => void;
 }
 
-const MODULE_WORDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN"];
 
 const TIER_COLORS: Record<string, string> = {
   foundations: "#C4816E",
@@ -97,26 +98,12 @@ export default function Dashboard({
           }}
         />
 
-        {/* Breadcrumb */}
-        <div
-          onClick={() => onNavigate("catalog")}
-          style={{
-            fontFamily: T.fontSerif,
-            fontSize: 14,
-            color: T.accentDark,
-            cursor: "pointer",
-            marginBottom: 24,
-            display: "inline-block",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLDivElement).style.textDecoration = "underline";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLDivElement).style.textDecoration = "none";
-          }}
-        >
-          ← Catalog
-        </div>
+        <Breadcrumb
+          segments={[
+            { label: "Catalog", onClick: () => onNavigate("catalog") },
+            { label: course.title },
+          ]}
+        />
 
         {/* Header */}
         <div style={{ marginBottom: 32 }}>
@@ -314,7 +301,7 @@ export default function Dashboard({
                     fontWeight: 500,
                     textAlign: "right" as const,
                     width: 28,
-                    color: MODULE_COLORS[i],
+                    color: getModuleColor(i),
                     opacity: 0.45,
                     transition: "opacity 150ms ease",
                   }}
@@ -334,7 +321,7 @@ export default function Dashboard({
                       marginBottom: 4,
                     }}
                   >
-                    MODULE {MODULE_WORDS[i]}
+                    MODULE {moduleWord(i)}
                   </div>
                   <div
                     style={{
