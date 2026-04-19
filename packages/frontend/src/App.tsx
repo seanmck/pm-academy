@@ -42,6 +42,39 @@ type ViewState =
   | { course: string; caseStudy: CaseStudyTierId }
   | { course: string; simulation: string };
 
+function viewToPath(view: ViewState): string {
+  if (view === "onboarding") return "/onboarding";
+  if (view === "catalog") return "/catalog";
+  const c = encodeURIComponent(view.course);
+  if ("lesson" in view) return `/${c}/lesson/${encodeURIComponent(view.lesson)}`;
+  if ("module" in view) return `/${c}/module/${view.module}`;
+  if ("quiz" in view) return `/${c}/quiz/${view.quiz}`;
+  if ("caseStudy" in view) return `/${c}/case-study/${encodeURIComponent(view.caseStudy)}`;
+  if ("simulation" in view) return `/${c}/simulation/${encodeURIComponent(view.simulation)}`;
+  return `/${c}`;
+}
+
+function pathToView(path: string): ViewState | null {
+  const trimmed = path.replace(/^#?\/?/, "");
+  if (!trimmed || trimmed === "catalog") return "catalog";
+  if (trimmed === "onboarding") return "onboarding";
+
+  const parts = trimmed.split("/").map(decodeURIComponent);
+  const [courseId, kind, value] = parts;
+  if (!courseId || !findCourse(courseId)) return null;
+
+  if (!kind) return { course: courseId };
+  if (kind === "lesson" && value) return { course: courseId, lesson: value };
+  if (kind === "module" && value && !Number.isNaN(Number(value)))
+    return { course: courseId, module: Number(value) };
+  if (kind === "quiz" && value && !Number.isNaN(Number(value)))
+    return { course: courseId, quiz: Number(value) };
+  if (kind === "case-study" && value)
+    return { course: courseId, caseStudy: value as CaseStudyTierId };
+  if (kind === "simulation" && value) return { course: courseId, simulation: value };
+  return null;
+}
+
 function AuthBar() {
   const { isAuthenticated, user, logout, loginWithMicrosoft, loginWithGitHub } = useAuth();
   const [showMenu, setShowMenu] = useState(false);
@@ -171,33 +204,9 @@ function AuthBar() {
 function AppContent() {
   const { isAuthenticated, user } = useAuth();
 
-  const [view, _setView] = useState<ViewState>("catalog");
-
-  // Wrap setView to push browser history so the back button works within the app
-  const setView = useCallback((newView: ViewState, { replace = false } = {}) => {
-    _setView(newView);
-    const state = JSON.parse(JSON.stringify(newView));
-    if (replace) {
-      window.history.replaceState({ view: state }, "");
-    } else {
-      window.history.pushState({ view: state }, "");
-    }
-  }, []);
-
-  // Listen for browser back/forward
-  useEffect(() => {
-    const onPopState = (e: PopStateEvent) => {
-      if (e.state && e.state.view !== undefined) {
-        _setView(e.state.view as ViewState);
-      } else {
-        _setView("catalog");
-      }
-    };
-    window.addEventListener("popstate", onPopState);
-    // Seed the initial history entry so the first back press stays in the app
-    window.history.replaceState({ view: "catalog" }, "");
-    return () => window.removeEventListener("popstate", onPopState);
-  }, []);
+  const [view, _setView] = useState<ViewState>(
+    () => pathToView(window.location.hash) ?? "catalog",
+  );
   const [profile, setProfile] = useState<{ domain: string | null } | null>(null);
   const [personalizedCourses, setPersonalizedCourses] = useState<Set<string>>(
     new Set()
@@ -217,19 +226,31 @@ function AppContent() {
   const [loginPromptOpen, setLoginPromptOpen] = useState(false);
   const [loginPromptFeature, setLoginPromptFeature] = useState("");
 
+  // Wrap setView so navigation writes the view into the URL hash, making
+  // refresh and deep-links land on the same view.
+  const setView = useCallback((newView: ViewState, { replace = false } = {}) => {
+    _setView(newView);
+    const target = `#${viewToPath(newView)}`;
+    if (window.location.hash === target) return;
+    if (replace) {
+      window.history.replaceState(null, "", target);
+    } else {
+      window.history.pushState(null, "", target);
+    }
+  }, []);
+
+  // Listen for browser back/forward and restore view from the hash
+  useEffect(() => {
+    const onPopState = () => {
+      _setView(pathToView(window.location.hash) ?? "catalog");
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
   // Track page views on navigation
   useEffect(() => {
-    let path: string;
-    if (view === "onboarding") path = "/onboarding";
-    else if (view === "catalog") path = "/catalog";
-    else if (typeof view === "object" && "lesson" in view) path = `/${view.course}/lesson/${view.lesson}`;
-    else if (typeof view === "object" && "module" in view) path = `/${view.course}/module/${view.module}`;
-    else if (typeof view === "object" && "quiz" in view) path = `/${view.course}/quiz/${view.quiz}`;
-    else if (typeof view === "object" && "caseStudy" in view) path = `/${view.course}/case-study/${view.caseStudy}`;
-    else if (typeof view === "object" && "simulation" in view) path = `/${view.course}/simulation/${view.simulation}`;
-    else if (typeof view === "object" && "course" in view) path = `/${view.course}`;
-    else path = "/unknown";
-    trackPageView(path);
+    trackPageView(viewToPath(view));
   }, [view]);
 
   useEffect(() => {
@@ -245,7 +266,6 @@ function AppContent() {
             setView("onboarding", { replace: true });
           } else {
             identifyUser("profile", { domain: p.domain, provider: user?.provider });
-            setView("catalog", { replace: true });
           }
         } catch {
           setView("onboarding", { replace: true });
@@ -281,7 +301,13 @@ function AppContent() {
         setProgress(getGuestProgress());
         setCaseStudyProgress(getGuestCaseStudyProgress());
         setPersonalizedContent([]);
-        setView("catalog", { replace: true });
+        const hashView = pathToView(window.location.hash);
+        if (
+          hashView === "onboarding" ||
+          (hashView && typeof hashView === "object" && "simulation" in hashView)
+        ) {
+          setView("catalog", { replace: true });
+        }
       }
 
       setLoading(false);
