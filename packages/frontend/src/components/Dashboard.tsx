@@ -295,7 +295,7 @@ export default function Dashboard({
                   data-margin-num
                   style={{
                     position: "absolute",
-                    left: -44,
+                    left: -68,
                     fontFamily: T.fontSerif,
                     fontSize: 20,
                     fontWeight: 500,
