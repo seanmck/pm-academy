@@ -71,7 +71,7 @@ export default function LessonView({
     let working = text;
     let leadLabel: string | null = null;
     if (autoBoldLabel) {
-      const m = working.match(/^([^:.\n]{1,40}):\s+/);
+      const m = working.match(/^([^:.\n]{1,60}):\s+/);
       if (m) {
         leadLabel = m[1];
         working = working.slice(m[0].length);
@@ -91,7 +91,7 @@ export default function LessonView({
     if (leadLabel) {
       return (
         <>
-          <strong style={{ color: T.ink, fontWeight: 600 }}>{leadLabel}.</strong>{" "}
+          <strong style={{ color: T.ink, fontWeight: 600 }}>{leadLabel}:</strong>{" "}
           {rendered}
         </>
       );
@@ -104,12 +104,10 @@ export default function LessonView({
     const blocks: React.ReactNode[] = [];
     let i = 0;
     let firstParagraphRendered = false;
-    let pullQuoteRendered = false;
     let diagramRendered = false;
     const isBullet = (l: string) => l.startsWith("• ") || l.startsWith("- ");
     const isNumbered = (l: string) => /^\d+\.\s/.test(l);
-    const isQuote = (l: string) => l.startsWith("> ");
-
+    const isVignette = (l: string) => l.startsWith("> ") || l === ">";
     while (i < lines.length) {
       const raw = lines[i];
       if (!raw.trim()) {
@@ -174,39 +172,47 @@ export default function LessonView({
         i++;
         continue;
       }
-
-      // Pull-quote (markdown blockquote)
-      if (isQuote(raw) && !pullQuoteRendered) {
-        const quoteLines: string[] = [];
-        while (i < lines.length && isQuote(lines[i])) {
-          quoteLines.push(lines[i].slice(2));
-          i++;
+      // Vignette group (markdown-style blockquote, set apart with a tinted card)
+      if (isVignette(raw)) {
+        const paras: string[] = [];
+        while (i < lines.length) {
+          if (isVignette(lines[i])) {
+            const content = lines[i] === ">" ? "" : lines[i].slice(2);
+            if (content) paras.push(content);
+            i++;
+          } else if (!lines[i].trim()) {
+            let j = i + 1;
+            while (j < lines.length && !lines[j].trim()) j++;
+            if (j < lines.length && isVignette(lines[j])) {
+              i = j;
+            } else {
+              break;
+            }
+          } else {
+            break;
+          }
         }
-        pullQuoteRendered = true;
         blocks.push(
           <blockquote
-            key={`pq-${blocks.length}`}
+            key={`vq-${blocks.length}`}
             style={{
-              margin: "32px 0",
-              padding: "20px 0",
-              borderTop: `2px solid ${T.ink}`,
-              borderBottom: `0.5px solid ${T.ink}`,
+              margin: "0 0 2em",
+              padding: "24px 28px",
+              background: T.paperAlt,
+              borderLeft: `3px solid ${T.accent}`,
+              borderRadius: 2,
+              fontFamily: T.fontSerif,
+              fontSize: 16,
+              lineHeight: 1.85,
+              color: T.ink,
             }}
           >
-            <div
-              style={{
-                fontFamily: T.fontDisplay,
-                fontSize: 38,
-                lineHeight: 1.15,
-                fontStyle: "italic",
-                fontWeight: 500,
-                color: T.ink,
-                textWrap: "balance" as React.CSSProperties["textWrap"],
-              }}
-            >
-              “{quoteLines.join(" ")}”
-            </div>
-          </blockquote>,
+            {paras.map((p, j) => (
+              <p key={j} style={{ margin: j === 0 ? 0 : "1em 0 0 0" }}>
+                {renderInline(p)}
+              </p>
+            ))}
+          </blockquote>
         );
         continue;
       }

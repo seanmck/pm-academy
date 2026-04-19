@@ -3,6 +3,159 @@
 //   npm run build:content --workspace=@pm-academy/shared
 
 const LESSON_CONTENT: Record<string, string> = {
+  "cognitive-biases:1-1": `> Samira had read Thinking, Fast and Slow twice. She could explain the difference between availability bias and confirmation bias in her sleep, and she kept a list of the twenty biases she considered most important stuck to the wall above her desk.
+
+> Three months into her first principal PM role, she walked out of a Q3 planning meeting feeling great. The team had aligned on a bold bet — rebuilding the notifications system from scratch — and she had pushed the decision through a skeptical room. Her director had praised her judgment. Her tech lead had finally come around.
+
+> Two weeks later, looking at the discovery data with fresh eyes, she saw it. The three customer quotes that supported the rebuild were from her favorite accounts. The quantitative data she'd cited was based on a seven-day window that happened to include an outage. The "skeptical" tech lead had actually raised three specific concerns she had dismissed as "implementation details." She had done the bias she could name. She had done it while the list was on her wall.
+
+That's the uncomfortable truth about cognitive biases: knowing the name doesn't protect you from the thing.
+
+A cognitive bias is a systematic, predictable deviation in judgment. "Systematic" is the key word — it means the deviation happens in the same direction across many different situations, across many different people, even when the people know it's happening. It is not a moral failure, not a lapse in effort, not ignorance of the facts. It is the default output of the mental machinery we use to make fast decisions.
+
+Three things distinguish bias from adjacent problems:
+• Bias vs. error: an error is a one-off mistake — you misread a chart, you forgot a meeting. A bias produces the same kind of mistake again and again, because the underlying mental shortcut that produced it is still running.
+• Bias vs. ignorance: ignorance is not knowing something. Bias is misweighting or misinterpreting things you already know. Samira wasn't missing the data; she was weighting it in a way that matched what she already wanted to be true.
+• Bias vs. dishonesty: a biased judgment feels rigorous to the person making it. There is no moment of "I am choosing to deceive" — the whole experience is of careful analysis arriving at the right answer.
+
+Why PMs are unusually exposed:
+• Speed: PMs make dozens of judgment calls a week — prioritization, estimation, customer signal interpretation, exec readouts. Few of those decisions get the benefit of slow, deliberate analysis. Biases live in fast thinking, and the PM job is mostly fast thinking.
+• Ambiguity: the inputs PMs work with are rarely clean. Customer interviews give you quotes, not conclusions. A/B tests give you numbers, not answers. Ambiguity gives biases room to operate because the same evidence can support multiple stories.
+• Ego investment: PMs are often the person who proposed a bet, championed a feature, or pitched a strategy. Every bet is partly a bet on themselves. When the evidence starts to look mixed, the bias doesn't have to push hard to tilt the judgment — the motivation is already there.
+
+What the rest of this course is for:
+• You cannot delete biases. They are the architecture of how humans make fast decisions, and even expert-level knowledge of biases does not remove them from your own thinking.
+• You can recognize the situations where each bias tends to fire. That is recognition, not immunity — it gives you a chance to slow down when a specific pattern is present.
+• You can build practices that catch biases externally — kill criteria, premortems, structured disagreement, decision journals — so the bias doesn't have to be caught internally to be countered. That is what Module V covers.
+
+The goal isn't to become someone who doesn't have biases. The goal is to become a PM whose decisions are less distorted by biases than they would be otherwise — because you know where to look, and because you've set up your process to check the places you would otherwise miss.`,
+  "cognitive-biases:1-2": `> Javier was the PM on a payments team, and on a Tuesday afternoon the head of sales pulled him into a five-minute meeting to ask one question: could they enable wire transfers for a specific enterprise prospect by end of quarter? Javier thought about it for maybe eight seconds. "Yeah, I think we can. It's mostly plumbing on top of what we already have." The head of sales thanked him and left.
+
+> That Saturday, Javier sat down with his laptop to actually scope the work. He opened the payments architecture diagram, listed the systems wire transfers would touch, and started walking through the compliance requirements. Two hours in, his estimate had gone from "end of quarter" to "probably two quarters, and that's if we don't hit anything ugly with the banking partner." The facts hadn't changed. The data had been available Tuesday afternoon too. But the answer that came out of eight seconds of thinking was a completely different answer from the one that came out of two hours.
+
+That's the dual-process mind at work. The Tuesday answer came from System 1. The Saturday answer came from System 2.
+
+Daniel Kahneman's framework — laid out in Thinking, Fast and Slow — describes human thinking as two loosely-coupled systems:
+
+System 1 is fast, automatic, low effort, and always running. It's what lets you read a face, catch a ball, complete the sentence "bread and ___." It's also what produced Javier's eight-second estimate. It doesn't feel like estimation — it feels like *knowing*. System 1 outputs an answer that arrives with confidence attached, and most of the time, the confidence is justified.
+
+System 2 is slow, deliberate, effortful, and lazy. It activates when a problem demands concentration — doing long division, parallel parking in a tight space, or sitting down on a Saturday to actually scope the wire transfer work. System 2 can override System 1, but it has to be consciously engaged, and it tires quickly.
+
+The reason this matters for biases:
+• Biases live in System 1. Almost every cognitive bias is a System 1 shortcut that usually works well enough but systematically fails in certain situations. Confirmation bias is a System 1 pattern-matching shortcut. Availability bias is a System 1 salience shortcut. Anchoring is a System 1 reference-point shortcut.
+• System 2 can catch biases — but only if it's engaged. Knowing about anchoring doesn't save you if you never slow down long enough to check whether you're anchored.
+• System 1 produces fluent, confident answers even to questions it shouldn't be answering. The feeling of confidence is not a signal that the answer is right. It's a signal that System 1 had a quick pattern to match against.
+
+Where PMs default to System 1 without noticing:
+• Hallway questions and drive-by asks: "hey, quick question — can we add X to the roadmap?" The expectation of a quick answer is the expectation of a System 1 answer.
+• Gut-check pricing, sizing, and estimation: "this feels like a two-week project." That feeling is a pattern match, not an analysis.
+• Customer signal interpretation: a single vivid anecdote triggers System 1 ("users hate this flow!") with a confidence that a careful review of the data would not support.
+• Meetings and exec updates: social pressure and time pressure both push thinking into System 1. Slowing down to actually think looks like hesitation.
+
+How to notice when you're in System 1:
+• The answer arrived in under ten seconds. If the question was non-trivial and the answer came fast, System 1 produced it. That doesn't automatically make it wrong, but it means the answer is unchecked.
+• You can state the conclusion but not the inputs. If you know what you think but can't list the three things that led you there, System 2 wasn't involved.
+• The answer feels *obvious*. Obviousness is a System 1 signature. Real analysis rarely feels obvious, because real analysis involves noticing tradeoffs.
+
+What to do with this:
+• Treat fast answers as drafts, not conclusions. The eight-second answer is useful as a starting point — it tells you where System 1 landed — but it needs System 2 before it becomes a commitment.
+• Build rituals that force System 2 on the decisions that matter most: written strategy docs, pre-registered kill criteria, structured reviews. These are not about being slow for its own sake. They are about getting System 2 into the loop for decisions that System 1 cannot be trusted to make.
+• Do not rely on willpower alone. You will default to System 1 again tomorrow, and next week, and in three years. The only durable fix is process.`,
+  "cognitive-biases:2-1": `> Priya had been running discovery on a redesigned onboarding flow for three weeks. Twelve customer interviews, a synthesis doc due Friday. She pulled quotes for the writeup and found her narrative almost wrote itself — nine users had called the current flow "confusing," "overwhelming," "too many steps." She led with those. Near the bottom, in a single line, she noted that three users had said the flow was "pretty straightforward."
+
+> The redesign shipped. Activation dropped four percent.
+
+> Six months later, her manager asked her to re-read the interview notes. Something jumped out: the three users who said the flow was fine were in the company's highest-LTV segment. Priya hadn't lied. She hadn't ignored them. But when she'd sat down to synthesize, the quotes that supported the redesign had felt vivid, and the ones that didn't had felt like noise — edge cases, users "who weren't really the target anyway."
+
+That's confirmation bias. Not a failure of honesty. A failure of weighting.
+
+Confirmation bias is the tendency to seek, interpret, and remember information in ways that align with what you already believe. Your brain marks confirming evidence as signal and disconfirming evidence as noise, and you don't notice the labels being applied.
+
+What makes it dangerous for PMs:
+• Ambiguity: discovery, strategy, and prioritization all produce evidence that's rarely clean enough to force one conclusion, which gives the bias room to operate.
+• Motivated belief: a PM has hypotheses they want to be true. A hypothesis championed to leadership, or built a roadmap around, is one they're motivated to see validated.
+
+Where it shows up:
+• Discovery synthesis: quotes that support the hypothesis feel vivid; the ones that don't get labeled as edge cases.
+• A/B test readouts: a flat result gets framed as "directionally positive" if the team wants the feature to ship.
+• Roadmap justification: a PM builds the case for a feature, then only looks for data that supports it.
+• Post-launch narratives: an underperforming feature gets re-storied as "early adoption lag" instead of "wrong bet."
+
+What actually works:
+• Pre-register hypothesis and kill criteria: before the data arrives, write down what would make you abandon the idea. "If fewer than 30% of users in segment X complete activation, we stop." This locks in the weighting before motivation kicks in.
+• Assign someone to argue the opposite: not as a formality — as a real job. Reward them for finding disconfirming evidence.
+• Count disconfirming evidence as equal weight: when synthesizing research, list the disconfirming quotes first. If that changes the feel of the writeup, the original weighting was off.`,
+  "cognitive-biases:2-2": `> Marcus, a senior PM at a logistics SaaS company, was preparing for Q3 planning. The previous Tuesday, one of the company's largest customers had escalated a billing reconciliation bug all the way to the CEO. Marcus had spent three days on the war room call. The incident was resolved, but the scars were fresh.
+
+> When he sat down to draft the Q3 roadmap, "billing reliability" ended up as the top initiative. He carved out two engineers for the quarter. He wrote the narrative for leadership: recent customer escalations have shown that billing reconciliation is the company's single biggest trust risk.
+
+> A junior PM on his team, Anushka, pulled the actual data the following week. Over the last twelve months, billing reconciliation had accounted for 2.1% of customer support tickets and one escalation. Integration setup — the thing that had not had a loud incident recently — was generating 34% of tickets and was the top reason deals stalled in procurement.
+
+> Marcus had built a quarter of roadmap around the bug he could still feel.
+
+That's availability bias.
+
+Availability bias — and its close cousin, recency bias — is the tendency to judge how important or frequent something is based on how easily examples come to mind. Vivid, recent, or emotionally loaded events feel more representative than they actually are.
+
+For PMs, the bias compounds because the most vivid inputs tend to come from the highest-status sources: the CEO's anecdote, the loud customer, the incident personally responded to, the critical tweet from a prominent user. These are available because they're loud, not because they're representative.
+
+Where it shows up:
+• Planning after a postmortem: the most recent incident takes on outsized weight in the next cycle, crowding out chronic but quieter problems.
+• Customer interviews: a PM does five calls, and the two most memorable dominate the synthesis.
+• Competitive response: a competitor ships a flashy feature, and the next sprint tilts toward matching it regardless of whether users care.
+• Exec pet requests: a leader mentions a feature idea in a 1:1, it stays available in the PM's brain for weeks, and it gets over-prioritized relative to its actual impact.
+
+What works:
+• Ground every roadmap input in counts, not anecdotes: "How many customers? How often? What percent of tickets?" Ask the question before the anecdote shapes the decision.
+• Delay decisions after vivid events: a major incident is the worst time to reprioritize. Write down the temptation, then revisit it in two weeks when the emotion has faded. If it still looks right, proceed.
+• Weight by base rate, not salience: integration setup tickets don't trend on Slack, but they're what's actually killing adoption.`,
+  "cognitive-biases:2-3": `> Elena was the head of product at a Series B edtech startup, trying to figure out why their teacher-facing product had plateaued at 40,000 schools. She spent two weeks reading case studies on the three companies that had broken through similar plateaus — their go-to-market playbooks, their pricing moves, their product bets.
+
+> She came back to her team with a confident synthesis: the pattern was clear. All three companies had leaned hard into district-level sales, repriced around seat-based models, and built teacher community features. They should do all three.
+
+> Six months later, the plays hadn't worked. The repricing had actually lost them customers on the margin.
+
+> What Elena hadn't looked at was the graveyard: the fifteen edtech companies that had tried district-level sales in the same period and gone out of business. A few had tried all three of her "proven" moves. The surviving companies weren't successful because of those moves — they had survived despite them, carried by other factors Elena hadn't studied because the failed companies were invisible.
+
+That's survivorship bias.
+
+Survivorship bias is the tendency to draw conclusions from the things that made it through a selection process while ignoring the ones that didn't — because the ones that didn't are no longer visible. Case studies, best-seller lists, and "how the top 10 companies did it" articles are survivorship bias in structural form.
+
+PMs hit it most dangerously in strategy work, where the sample is tiny and the losers are hard to find.
+
+Where it shows up:
+• Competitive research: studying Stripe, Figma, and Linear tells you how those specific winners did it. It tells you almost nothing about whether their moves reliably produce winners.
+• Customer interviews with active users: talking only to existing users tells you what kept them. It tells you nothing about the people who churned or never activated, which is usually where the real insight lives.
+• Win/loss analysis: a deep dive on closed-won deals that misses the pattern in closed-lost deals, and especially the prospects who never entered the funnel at all.
+• Career advice from successful PMs: every "I got to VP by doing X" story comes from the survivors. The PMs who did X and didn't make it don't write blog posts.
+
+What works:
+• Study the graveyard: for any "successful companies did X" claim, hunt for companies that did X and failed. If failures outnumber winners — and in strategy, they usually do — X isn't the cause of success; it's a coincidence you're reading into the survivors.
+• Actively seek non-survivors: interview churned customers. Talk to prospects who didn't buy. Review past initiatives that were killed, not just ones that shipped.
+• Weight strategy by the full distribution, not the winners: "This worked for Figma" is a data point of one. "This was tried by 50 companies, 3 of which became Figma" is a base rate.`,
+  "cognitive-biases:2-4": `> Daniel was the PM for an internal tools team at a large e-commerce company, scoping a new permissions system. In the kickoff meeting, he asked the lead engineer what it would take to build it. The engineer, before anyone had really dug in, said "rough guess — six months, plus or minus."
+
+> Over the next two weeks, Daniel wrote the project brief, briefed his director, and negotiated resourcing. He built everything around six months. When engineering came back with a more detailed breakdown of four months, Daniel felt relieved — they'd come in under his estimate. When design raised concerns that would add two months, he pushed back hard because it would break his six-month commitment.
+
+> The permissions system shipped in nine months. In the retro, the team realized the four-month breakdown had been accurate. The two-month design concerns had been legitimate. The six-month number had been a gut feel from the first five minutes of a meeting — and it had anchored every decision afterward.
+
+That's anchoring.
+
+Anchoring is the tendency for the first number or framing introduced into a decision to disproportionately influence everything that comes after, even when the anchor is known to be arbitrary or low-quality.
+
+PMs are constantly anchored — by other people, by themselves, and by the structure of the decisions they're making. The anchor often doesn't feel like a commitment; it feels like a starting point. But starting points shape ending points.
+
+Where it shows up:
+• Estimation: the first engineering estimate, however rough, becomes the reference. Later refinements feel like deltas from the anchor rather than independent assessments.
+• Pricing: a customer floats a number in a discovery call, and the pricing conversation never really leaves that range.
+• Prioritization: the first feature discussed in a planning meeting sets the bar for what "important" looks like; everything else is judged relative to it.
+• Stakeholder negotiation: an exec opens with "I want X by Q2," and the conversation becomes about adjusting X or Q2 — not whether X is the right thing at all.
+• Your own prior estimates: a PM who guessed a feature would take a month will resist revising to three months even as evidence accumulates.
+
+What works:
+• Delay anchors deliberately: in planning meetings, ask each person to write their estimate independently before anyone speaks. This kills the first-person anchor.
+• Generate multiple anchors: force three estimates from three different angles — top-down, bottom-up, analogy. The spread tells you how much the anchor was doing.
+• Re-anchor when evidence shifts: actively re-estimate from scratch rather than adjusting from the prior number. "If I were seeing this for the first time today, what would I say?"`,
   "communication-and-stakeholders:1-1": `Product managers have almost no formal authority. They don't manage engineers, they don't control budgets, they rarely hire. What they have is influence — and influence is almost entirely a function of communication.
 
 Studies and internal surveys at major tech companies consistently show that PMs spend 60-80% of their working time communicating: writing docs, running meetings, sending Slack messages, giving updates, negotiating priorities, explaining decisions. A PM who is technically brilliant but a weak communicator is usually a weak PM. A PM who is a strong communicator, even with average technical chops, usually outperforms.
