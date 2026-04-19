@@ -31,7 +31,7 @@ export default function QuizView({
 }: QuizViewProps) {
   const course = findCourse(courseId)!;
   const mod = findModule(courseId, moduleId)!;
-  const questions = mod.quiz.questions;
+  const questions = mod.quiz!.questions;
 
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<(number | null)[]>(

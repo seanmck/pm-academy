@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { findCourse, findModule, quizKey } from "@pm-academy/shared";
 import type { PersonalizedContent, CaseStudyTierId } from "@pm-academy/shared";
 import { T, getModuleColor } from "../theme";
@@ -256,7 +256,7 @@ export default function ModuleView({
         {mod.resources.length > 0 && (
           <div style={{ marginTop: 36 }}>
             <button
-              onClick={() => setResourcesExpanded((v) => !v)}
+              onClick={() => setResourcesExpanded((v: boolean) => !v)}
               style={{
                 display: "flex",
                 alignItems: "center",
