@@ -18,7 +18,7 @@ spec:
       serviceAccountName: pm-academy-api
       containers:
         - name: api
-          image: seanmckplayground.azurecr.io/pm-academy-api:e0ba67d753a8ca10c15715c1c499b6a6836f3bbd
+          image: seanmckplayground.azurecr.io/pm-academy-api:9ec78258918153eb02ebb41523942ac9fb8ef642
           ports:
             - containerPort: 3001
           env:
