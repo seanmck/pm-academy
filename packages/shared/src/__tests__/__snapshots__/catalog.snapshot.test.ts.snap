@@ -44,7 +44,7 @@ exports[`CATALOG snapshot > matches a per-lesson content fingerprint 1`] = `
   "ms-pm-history:4-1": 2671,
   "ms-pm-history:4-2": 2630,
   "ms-pm-history:4-3": 1663,
-  "ms-pm-history:5-1": 2692,
+  "ms-pm-history:5-1": 3168,
   "ms-pm-history:5-2": 2687,
   "ms-pm-history:5-3": 3644,
   "pm-foundations:1-1": 2773,
@@ -3837,15 +3837,17 @@ The cultural shift was also profound. Nadella's emphasis on "growth mindset" —
           {
             "content": "The post-2014 PM role at Microsoft looked fundamentally different from its 1990s predecessor. Cloud-first development, continuous delivery, and the elimination of the test discipline created a new operating model that PMs had to adapt to — or leave.
 
-In the Azure organization, PMs became deeply technical. Azure's customers are developers and IT professionals who evaluate products by reading API documentation, running benchmarks, and testing edge cases. Azure PMs often have computer science backgrounds and can discuss distributed systems architecture, networking protocols, and security models at a level that would have been unusual for a 1990s PM. The "voice of the customer" in Azure often means understanding what a cloud architect needs at 2 AM when a production system is down.
+The scale of the shift was staggering. Azure grew from a modest also-ran in cloud infrastructure to a $75 billion revenue business by 2022, second only to AWS. Microsoft 365 moved hundreds of millions of users from boxed software to cloud subscriptions. The company's entire revenue center of gravity had moved, and PMs moved with it.
 
-In the Microsoft 365 organization, PMs became more data-driven than ever. With hundreds of millions of users generating telemetry, PMs could measure the impact of every feature change with statistical precision. The days of debating whether a UI change was better based on spec arguments were largely over — you shipped both variants and measured. This shifted the PM skill set from persuasive writing toward experimental design, data analysis, and rapid iteration.
+In March 2018, Nadella announced a reorganization that removed Windows from its position at the center of the company. There would no longer be a single executive responsible for all of Windows. Instead, Microsoft restructured around cloud and AI. For PMs, this was the final signal that the old world — where shipping a Windows release was the defining event of a PM's career — was over.
 
-The rise of Microsoft Teams — which went from zero to 270+ million monthly active users between 2017 and 2022 — showcased the new PM model. Teams PMs operated in short sprint cycles, shipping features weekly, monitoring usage data in real time, and iterating based on what they learned. The contrast with the old model was stark: Office 97's PMs had spent months writing specifications for features that wouldn't ship for a year. Teams PMs could go from idea to shipped feature to usage data in days.
+The same year, Microsoft acquired GitHub for $7.5 billion. Rather than absorbing GitHub into its existing structure, Microsoft let it operate as an independent subsidiary — the same approach it had taken with LinkedIn after its 2016 acquisition and with Mojang (Minecraft) before that. Both companies retained their own engineering practices and product cultures. The result was that Microsoft now contained multiple distinct product organizations, each with their own approach to building software, rather than the single unified engineering culture that had defined the company for decades.
 
-GitHub's acquisition in 2018 brought another PM culture into the Microsoft ecosystem. GitHub PMs had a more developer-centric, community-driven approach — they worked in the open, engaged with open-source contributors, and prioritized developer experience above all else. This influenced how other Microsoft teams thought about their PM practices, particularly around transparency and community engagement.
+![From left: Chris Wanstrath, GitHub CEO and co-founder; Satya Nadella, Microsoft CEO; and Nat Friedman, Microsoft corporate vice president, Developer Services](https://news.microsoft.com/wp-content/uploads/prod/2018/06/IMG_0329-Edit.jpg)
 
-LinkedIn, acquired in 2016, similarly maintained its own PM culture with a stronger emphasis on growth metrics, A/B testing infrastructure, and data science integration than traditional Microsoft PM teams.",
+Internally, the One Engineering System (1ES) team — established in 2014 with a mandate to standardize engineering practices — drove adoption of modern DevOps tooling across the company. Their initial focus was on standardized build systems and source control, but the effort expanded to include processes and culture. Teams that adopted the new practices reported shipping faster and higher employee satisfaction — one prominent team saw a 93% improvement in satisfaction scores.
+
+Microsoft Teams became the most visible proof that the new model worked at scale. Launched in 2017 with roughly 2 million daily active users, Teams exploded during the pandemic to reach 270 million monthly active users by 2022, generating $7.7 billion in revenue. The contrast with the old model was stark: Office 97's PMs had spent months writing specifications for features that wouldn't ship for a year. Teams was a cloud service that could be updated continuously, measured through telemetry, and iterated on without waiting for the next boxed release.",
             "id": "ms-pm-history:5-1",
             "moduleId": 5,
             "summary": "Cloud-era PMs became deeply technical in Azure and intensely data-driven in Microsoft 365, shifting from months-long spec cycles to shipping features in days and measuring impact with telemetry rather than debate.",
