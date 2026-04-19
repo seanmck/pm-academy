@@ -23,3 +23,7 @@ export const MODULE_COLORS = [
   "#C4A860", // Module 4: Muted ochre
   "#8295AD", // Module 5: Muted steel blue
 ];
+
+export function getModuleColor(index: number): string {
+  return MODULE_COLORS[index % MODULE_COLORS.length];
+}

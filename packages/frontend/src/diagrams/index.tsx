@@ -391,6 +391,306 @@ function Diagram5_3() {
   );
 }
 
+// ms-pm-history:1-2 — Excel Timeline
+function MsHistory1_2() {
+  const col = "#5B8C5A";
+  const events = [
+    { year: "1983", label: "Odyssey kicks off" },
+    { year: "1984", label: "Blumenthal joins" },
+    { year: "1985", label: "Excel ships on Mac" },
+    { year: "1986", label: "PM role formalized" },
+  ];
+  const startX = 60, endX = 460, y = 140;
+  const segW = (endX - startX) / (events.length - 1);
+
+  return (
+    <svg width="100%" viewBox="0 0 520 260" style={{ background: "#13132a", borderRadius: 14, display: "block" }}>
+      <text x="260" y="40" fill="#eee" fontSize="16" fontFamily="Playfair Display" fontWeight="600" textAnchor="middle">Birth of the Program Manager</text>
+      <line x1={startX} y1={y} x2={endX} y2={y} stroke={col} strokeWidth="2" opacity="0.5" />
+      {events.map((e, i) => {
+        const x = startX + i * segW;
+        const above = i % 2 === 0;
+        return (
+          <g key={i}>
+            <circle cx={x} cy={y} r={6} fill={col} />
+            <text x={x} y={above ? y - 30 : y + 45} fill="#eee" fontSize="13" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">{e.year}</text>
+            <text x={x} y={above ? y - 14 : y + 62} fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">{e.label}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ms-pm-history:2-1 — The Triad Model
+function MsHistory2_1() {
+  const col = "#E07A5F";
+  const cx = 260, topY = 100, botY = 250;
+  const leftX = 110, rightX = 410;
+
+  return (
+    <svg width="100%" viewBox="0 0 520 310" style={{ background: "#13132a", borderRadius: 14, display: "block" }}>
+      <text x="260" y="32" fill="#eee" fontSize="16" fontFamily="Playfair Display" fontWeight="600" textAnchor="middle">The Triad Model</text>
+      <text x="260" y="52" fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">Three equal peer disciplines</text>
+      {/* Triangle edges */}
+      <line x1={cx} y1={topY} x2={leftX} y2={botY} stroke={col} strokeWidth="1.5" opacity="0.4" />
+      <line x1={cx} y1={topY} x2={rightX} y2={botY} stroke={col} strokeWidth="1.5" opacity="0.4" />
+      <line x1={leftX} y1={botY} x2={rightX} y2={botY} stroke={col} strokeWidth="1.5" opacity="0.4" />
+      {/* Nodes */}
+      <circle cx={cx} cy={topY} r={36} fill="#1a1a2e" stroke={col} strokeWidth="1.5" />
+      <text x={cx} y={topY - 5} fill={col} fontSize="13" fontFamily="DM Sans" fontWeight="700" textAnchor="middle">PM</text>
+      <text x={cx} y={topY + 12} fill="#888" fontSize="10" fontFamily="DM Sans" textAnchor="middle">What & Why</text>
+      <circle cx={leftX} cy={botY} r={36} fill="#1a1a2e" stroke={col} strokeWidth="1.5" />
+      <text x={leftX} y={botY - 5} fill={col} fontSize="13" fontFamily="DM Sans" fontWeight="700" textAnchor="middle">Dev</text>
+      <text x={leftX} y={botY + 12} fill="#888" fontSize="10" fontFamily="DM Sans" textAnchor="middle">How</text>
+      <circle cx={rightX} cy={botY} r={36} fill="#1a1a2e" stroke={col} strokeWidth="1.5" />
+      <text x={rightX} y={botY - 5} fill={col} fontSize="13" fontFamily="DM Sans" fontWeight="700" textAnchor="middle">Test</text>
+      <text x={rightX} y={botY + 12} fill="#888" fontSize="10" fontFamily="DM Sans" textAnchor="middle">Quality</text>
+    </svg>
+  );
+}
+
+// ms-pm-history:4-2 — Combined Engineering: Triad → Two Disciplines
+function MsHistory4_2() {
+  const colOld = "#81B29A";
+  const colNew = "#81B29A";
+  const arrowCol = "#F2CC8F";
+
+  return (
+    <svg width="100%" viewBox="0 0 520 280" style={{ background: "#13132a", borderRadius: 14, display: "block" }}>
+      <text x="260" y="35" fill="#eee" fontSize="16" fontFamily="Playfair Display" fontWeight="600" textAnchor="middle">Combined Engineering (2014)</text>
+      {/* Before */}
+      <text x="130" y="70" fill="#888" fontSize="11" fontFamily="DM Sans" fontWeight="600" textAnchor="middle" letterSpacing="1">BEFORE</text>
+      {["PM", "Dev", "Test"].map((role, i) => (
+        <g key={i}>
+          <rect x={50 + i * 60} y={85} width={50} height={50} rx="8" fill="#1a1a2e" stroke={colOld} strokeWidth="1.5" opacity={0.8} />
+          <text x={75 + i * 60} y={115} fill="#eee" fontSize="12" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">{role}</text>
+        </g>
+      ))}
+      {/* Arrow */}
+      <line x1="255" y1="110" x2="300" y2="110" stroke={arrowCol} strokeWidth="2" markerEnd="url(#arrowCE)" />
+      <defs>
+        <marker id="arrowCE" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+          <path d="M0,0 L10,4 L0,8" fill={arrowCol} />
+        </marker>
+      </defs>
+      {/* After */}
+      <text x="400" y="70" fill="#888" fontSize="11" fontFamily="DM Sans" fontWeight="600" textAnchor="middle" letterSpacing="1">AFTER</text>
+      {["PM", "Engineering"].map((role, i) => {
+        const width = i === 0 ? 65 : 100;
+        const x = i === 0 ? 320 : 400;
+        return (
+          <g key={i}>
+            <rect x={x} y={85} width={width} height={50} rx="8" fill="#1a1a2e" stroke={colNew} strokeWidth="1.5" />
+            <text x={x + width / 2} y={115} fill="#eee" fontSize="12" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">{role}</text>
+          </g>
+        );
+      })}
+      {/* Annotation */}
+      <text x="260" y="175" fill="#888" fontSize="12" fontFamily="DM Sans" textAnchor="middle">Developers own their own testing.</text>
+      <text x="260" y="195" fill="#888" fontSize="12" fontFamily="DM Sans" textAnchor="middle">SDET role eliminated.</text>
+    </svg>
+  );
+}
+
+// ms-pm-history:1-3 — From Vision to Spec (cascade)
+function MsHistory1_3() {
+  const col = "#5B8C5A";
+  const bg = "#1a1a2e";
+
+  return (
+    <svg width="100%" viewBox="0 0 520 340" style={{ background: "#13132a", borderRadius: 14, display: "block" }}>
+      <text x="260" y="35" fill="#eee" fontSize="16" fontFamily="Playfair Display" fontWeight="600" textAnchor="middle">
+        From Vision to Spec
+      </text>
+      <text x="260" y="55" fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">
+        The PM's cascade: broad strategy narrows into a shared contract
+      </text>
+
+      {/* Vision Statement */}
+      <rect x="160" y="75" width="200" height="46" rx="10" fill={bg} stroke={col} strokeWidth="1.5" />
+      <text x="260" y="95" fill={col} fontSize="13" fontFamily="DM Sans" fontWeight="700" textAnchor="middle">Vision Statement</text>
+      <text x="260" y="112" fill="#888" fontSize="10" fontFamily="DM Sans" textAnchor="middle">Goals, customers, competitive landscape</text>
+
+      {/* Arrow down */}
+      <line x1="260" y1="121" x2="260" y2="148" stroke={col} strokeWidth="1.5" opacity="0.5" />
+      <polygon points="254,145 260,155 266,145" fill={col} opacity="0.5" />
+
+      {/* Functional Spec */}
+      <rect x="120" y="158" width="280" height="46" rx="10" fill={bg} stroke={col} strokeWidth="2" />
+      <text x="260" y="178" fill={col} fontSize="14" fontFamily="DM Sans" fontWeight="700" textAnchor="middle">Functional Specification</text>
+      <text x="260" y="196" fill="#888" fontSize="10" fontFamily="DM Sans" textAnchor="middle">Every dialog, menu, edge case — the PM's defining artifact</text>
+
+      {/* Fan-out arrows */}
+      <line x1="190" y1="204" x2="110" y2="248" stroke={col} strokeWidth="1.5" opacity="0.4" />
+      <line x1="260" y1="204" x2="260" y2="248" stroke={col} strokeWidth="1.5" opacity="0.4" />
+      <line x1="330" y1="204" x2="410" y2="248" stroke={col} strokeWidth="1.5" opacity="0.4" />
+
+      {/* Consumer boxes */}
+      {[
+        { x: 40, label: "Engineering", sub: "Builds from spec" },
+        { x: 195, label: "Test", sub: "Validates against spec" },
+        { x: 345, label: "Marketing", sub: "Positions from spec" },
+      ].map((item, i) => (
+        <g key={i}>
+          <rect x={item.x} y="252" width="130" height="46" rx="8" fill={bg} stroke={col} strokeWidth="1" opacity="0.7" />
+          <text x={item.x + 65} y="272" fill="#eee" fontSize="12" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">{item.label}</text>
+          <text x={item.x + 65} y="289" fill="#888" fontSize="10" fontFamily="DM Sans" textAnchor="middle">{item.sub}</text>
+        </g>
+      ))}
+
+      {/* Annotation */}
+      <text x="260" y="330" fill="#666" fontSize="10" fontFamily="DM Sans" fontStyle="italic" textAnchor="middle">
+        "Debate on paper, not in code — when changes are cheap."
+      </text>
+    </svg>
+  );
+}
+
+// Reusable photo component for historical images
+function HistoricalPhoto({
+  src,
+  alt,
+  caption,
+  credit,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+}) {
+  return (
+    <div
+      style={{
+        background: "#13132a",
+        borderRadius: 14,
+        padding: "16px 16px 12px",
+        textAlign: "center",
+      }}
+    >
+      <img
+        src={src}
+        alt={alt}
+        style={{
+          maxWidth: "100%",
+          maxHeight: 320,
+          borderRadius: 8,
+          objectFit: "contain",
+        }}
+      />
+      <p
+        style={{
+          color: "#ccc",
+          fontSize: 13,
+          fontFamily: "DM Sans, sans-serif",
+          margin: "10px 0 2px",
+        }}
+      >
+        {caption}
+      </p>
+      <p
+        style={{
+          color: "#666",
+          fontSize: 10,
+          fontFamily: "DM Sans, sans-serif",
+          margin: 0,
+        }}
+      >
+        {credit}
+      </p>
+    </div>
+  );
+}
+
+// ms-pm-history:2-2 — Joel Spolsky
+function MsHistory2_2() {
+  return (
+    <HistoricalPhoto
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Joel_spolsky_on_20_sept_2007.jpg/400px-Joel_spolsky_on_20_sept_2007.jpg"
+      alt="Joel Spolsky in 2007"
+      caption="Joel Spolsky, PM on the Excel team (1991–1994). His blog 'Joel on Software' spread Microsoft PM practices across the industry."
+      credit="Photo: Wikimedia Commons, CC BY-SA 3.0"
+    />
+  );
+}
+
+// ms-pm-history:3-2 — Steven Sinofsky (Office PM leadership)
+function MsHistory3_2() {
+  return (
+    <HistoricalPhoto
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/7_by_Steven_Sinofsky.jpg/400px-7_by_Steven_Sinofsky.jpg"
+      alt="Steven Sinofsky at the Windows 7 launch"
+      caption="Steven Sinofsky at the Windows 7 launch (2009). Before leading Windows, Sinofsky shaped PM culture as Group Program Manager and VP of Office, where his vision/spec cascade became the model for the discipline."
+      credit="Photo: Wikimedia Commons, CC BY-SA 3.0"
+    />
+  );
+}
+
+// ms-pm-history:3-3 — Joe Belfiore (PM culture exemplar)
+function MsHistory3_3() {
+  return (
+    <HistoricalPhoto
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Joe_Belfiore.jpg/400px-Joe_Belfiore.jpg"
+      alt="Joe Belfiore presenting at MIX10"
+      caption="Joe Belfiore at Microsoft's MIX10 conference (2010). At Microsoft since 1990, Belfiore introduced the Start Menu, Taskbar, and Explorer to Windows — and later led Windows Phone and Cortana."
+      credit="Photo: Wikimedia Commons, CC BY 2.0"
+    />
+  );
+}
+
+// ms-pm-history:4-1 — Bill Gates deposition (antitrust era)
+function MsHistory4_1() {
+  return (
+    <HistoricalPhoto
+      src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Bill_Gates_-_United_States_v._Microsoft.jpg"
+      alt="Bill Gates during the United States v. Microsoft deposition, 1998"
+      caption="Bill Gates during his videotaped deposition in the United States v. Microsoft antitrust trial (1998). The trial marked a turning point for Microsoft's era of dominance."
+      credit="Photo: U.S. Department of Justice, public domain"
+    />
+  );
+}
+
+// ms-pm-history:4-3 — Satya Nadella
+function MsHistory4_3() {
+  return (
+    <HistoricalPhoto
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Satya_Nadella.jpg/400px-Satya_Nadella.jpg"
+      alt="Satya Nadella at LeWeb 2013"
+      caption="Satya Nadella at LeWeb 2013, two months before becoming Microsoft's third CEO. His 'growth mindset' transformation reshaped the PM role."
+      credit="Photo: LeWeb / Wikimedia Commons, CC BY 2.0"
+    />
+  );
+}
+
+// ms-pm-history:5-2 — The 2023 Role Split
+function MsHistory5_2() {
+  const col = "#9B72AA";
+
+  return (
+    <svg width="100%" viewBox="0 0 520 280" style={{ background: "#13132a", borderRadius: 14, display: "block" }}>
+      <text x="260" y="35" fill="#eee" fontSize="16" fontFamily="Playfair Display" fontWeight="600" textAnchor="middle">The 2023 Role Split</text>
+      {/* Original role */}
+      <rect x="180" y="55" width="160" height="50" rx="10" fill="#1a1a2e" stroke={col} strokeWidth="1.5" />
+      <text x="260" y="85" fill={col} fontSize="14" fontFamily="DM Sans" fontWeight="700" textAnchor="middle">Program Manager</text>
+      {/* Split lines */}
+      <line x1="220" y1="105" x2="130" y2="150" stroke={col} strokeWidth="1.5" opacity="0.5" />
+      <line x1="300" y1="105" x2="390" y2="150" stroke={col} strokeWidth="1.5" opacity="0.5" />
+      {/* Product Manager */}
+      <rect x="40" y="150" width="180" height="90" rx="10" fill="#1a1a2e" stroke={col} strokeWidth="1.5" />
+      <text x="130" y="178" fill={col} fontSize="14" fontFamily="DM Sans" fontWeight="700" textAnchor="middle">Product Manager</text>
+      <text x="130" y="198" fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">Strategy & Vision</text>
+      <text x="130" y="215" fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">Customer Advocacy</text>
+      <text x="130" y="232" fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">The What & Why</text>
+      {/* TPM */}
+      <rect x="300" y="150" width="180" height="90" rx="10" fill="#1a1a2e" stroke={col} strokeWidth="1.5" />
+      <text x="390" y="178" fill={col} fontSize="14" fontFamily="DM Sans" fontWeight="700" textAnchor="middle">Technical PM</text>
+      <text x="390" y="198" fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">Execution & Coordination</text>
+      <text x="390" y="215" fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">Cross-team Dependencies</text>
+      <text x="390" y="232" fill="#888" fontSize="11" fontFamily="DM Sans" textAnchor="middle">The How & When</text>
+    </svg>
+  );
+}
+
 export const DIAGRAMS: Record<string, React.FC> = {
   "pm-foundations:1-1": Diagram1_1,
   "pm-foundations:1-2": Diagram1_2,
@@ -407,4 +707,14 @@ export const DIAGRAMS: Record<string, React.FC> = {
   "pm-foundations:5-1": Diagram5_1,
   "pm-foundations:5-2": Diagram5_2,
   "pm-foundations:5-3": Diagram5_3,
+  "ms-pm-history:1-2": MsHistory1_2,
+  "ms-pm-history:1-3": MsHistory1_3,
+  "ms-pm-history:2-1": MsHistory2_1,
+  "ms-pm-history:2-2": MsHistory2_2,
+  "ms-pm-history:3-2": MsHistory3_2,
+  "ms-pm-history:3-3": MsHistory3_3,
+  "ms-pm-history:4-1": MsHistory4_1,
+  "ms-pm-history:4-2": MsHistory4_2,
+  "ms-pm-history:4-3": MsHistory4_3,
+  "ms-pm-history:5-2": MsHistory5_2,
 };

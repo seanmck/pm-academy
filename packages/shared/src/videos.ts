@@ -46,4 +46,19 @@ export const VIDEOS: Record<string, VideoInfo> = {
     title: "Product Leadership & Stakeholders",
     source: "Mind the Product",
   },
+  "ms-pm-history:2-3": {
+    id: "NWHfY_lvKIQ",
+    title: "Joel Spolsky on Stack Overflow at Google",
+    source: "Google Tech Talks",
+  },
+  "ms-pm-history:3-1": {
+    id: "Gh6N1uPjGno",
+    title: "Download: The True Story of the Internet — Browser Wars",
+    source: "Discovery Channel",
+  },
+  "ms-pm-history:3-3": {
+    id: "_JzfROUDsK0",
+    title: "Microsoft Windows 95 Launch Event (Full Keynote)",
+    source: "Blue OS Museum",
+  },
 };

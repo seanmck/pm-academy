@@ -9,6 +9,7 @@ export {
   findScenario,
 } from "./catalogUtils.js";
 export type {
+  CourseDifficulty,
   Course,
   Resource,
   Module,

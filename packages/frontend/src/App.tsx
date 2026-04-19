@@ -171,7 +171,33 @@ function AuthBar() {
 function AppContent() {
   const { isAuthenticated, user } = useAuth();
 
-  const [view, setView] = useState<ViewState>("catalog");
+  const [view, _setView] = useState<ViewState>("catalog");
+
+  // Wrap setView to push browser history so the back button works within the app
+  const setView = useCallback((newView: ViewState, { replace = false } = {}) => {
+    _setView(newView);
+    const state = JSON.parse(JSON.stringify(newView));
+    if (replace) {
+      window.history.replaceState({ view: state }, "");
+    } else {
+      window.history.pushState({ view: state }, "");
+    }
+  }, []);
+
+  // Listen for browser back/forward
+  useEffect(() => {
+    const onPopState = (e: PopStateEvent) => {
+      if (e.state && e.state.view !== undefined) {
+        _setView(e.state.view as ViewState);
+      } else {
+        _setView("catalog");
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    // Seed the initial history entry so the first back press stays in the app
+    window.history.replaceState({ view: "catalog" }, "");
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
   const [profile, setProfile] = useState<{ domain: string | null } | null>(null);
   const [personalizedCourses, setPersonalizedCourses] = useState<Set<string>>(
     new Set()
@@ -216,13 +242,13 @@ function AppContent() {
           const p = await getProfile();
           setProfile(p);
           if (p.domain === null || p.domain === undefined) {
-            setView("onboarding");
+            setView("onboarding", { replace: true });
           } else {
             identifyUser("profile", { domain: p.domain, provider: user?.provider });
-            setView("catalog");
+            setView("catalog", { replace: true });
           }
         } catch {
-          setView("onboarding");
+          setView("onboarding", { replace: true });
         }
 
         try {
@@ -255,7 +281,7 @@ function AppContent() {
         setProgress(getGuestProgress());
         setCaseStudyProgress(getGuestCaseStudyProgress());
         setPersonalizedContent([]);
-        setView("catalog");
+        setView("catalog", { replace: true });
       }
 
       setLoading(false);
@@ -423,6 +449,7 @@ function AppContent() {
     content = (
       <LessonView
         lessonId={view.lesson}
+        isGuest={!isAuthenticated}
         progress={progress}
         personalizedContent={personalizedContent}
         onNavigate={handleNavigate}
