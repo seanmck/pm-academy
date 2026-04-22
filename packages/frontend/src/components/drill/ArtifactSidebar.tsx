@@ -72,11 +72,10 @@ function ArtifactSummary({
         <div style={containerStyle}>
           <div style={labelStyle}>Reference class</div>
           <div style={bodyStyle}>
-            p10 <strong>{a.p10}w</strong> · p50{" "}
-            <strong style={{ color: accentColor }}>{a.p50}w</strong> · p90{" "}
-            <strong>{a.p90}w</strong>
+            Realistic:{" "}
+            <strong style={{ color: accentColor }}>{a.estimate}w</strong>
           </div>
-          {a.comparison && (
+          {a.reasoning && (
             <div
               style={{
                 ...bodyStyle,
@@ -86,7 +85,7 @@ function ArtifactSummary({
                 fontStyle: "italic",
               }}
             >
-              {a.comparison}
+              {a.reasoning}
             </div>
           )}
         </div>

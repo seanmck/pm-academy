@@ -84,6 +84,12 @@ const gateBaseFields = {
   id: nonEmpty("gate.id"),
   prompt: nonEmpty("gate.prompt"),
   referencesGateId: z.string().optional(),
+  optionalIfChosen: z
+    .object({
+      gateId: nonEmpty("optionalIfChosen.gateId"),
+      optionIds: z.array(nonEmpty("optionalIfChosen.optionId")).min(1),
+    })
+    .optional(),
 };
 
 const referenceClassGateSchema = z.object({

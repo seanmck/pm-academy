@@ -112,9 +112,9 @@ Now write the debrief. Structure it exactly as follows:
 1. One short paragraph per scene (four total). For each scene:
    - Name the biases the scene was engineered to trigger.
    - Quote specific words from the learner's artifact(s). Do not paraphrase their core phrasing.
-   - Say whether, on the evidence of what they wrote, they resisted the bias or succumbed to it. Be specific about *how* the artifact shows resistance or capture. "Your reference class p50 of X weeks, against the 8-week anchor, suggests you resisted anchoring" is useful. "Good job noticing the pressure" is not.
+   - Say whether, on the evidence of what they wrote, they resisted the bias or succumbed to it. Be specific about *how* the artifact shows resistance or capture. "Your reference-class estimate of X weeks, against the 8-week anchor, suggests you resisted anchoring" is useful. "Good job noticing the pressure" is not.
 
-2. A section titled **Calibration** — compare the learner's Scene 3 confidence number to their Scene 1 reference class p50 and to the 8-week public commit. Call out any mismatch in specific numbers. If they are well calibrated, say so and explain why.
+2. A section titled **Calibration** — compare the learner's Scene 3 confidence number to their Scene 2 reference-class estimate (if they wrote one) and to the 8-week public commit. Call out any mismatch in specific numbers. If the learner skipped the reference-class gate (optional when pushing back on the premise), note that and assess calibration from the confidence number and kill criteria alone. If they are well calibrated, say so and explain why.
 
 3. A section titled **Consistency** — compare the learner's Scene 4 decision memo to the kill criteria they wrote in Scene 3. If the week-4 signals crossed any of their own criteria and they pushed on anyway, name that as sunk-cost / commitment escalation explicitly. If they descoped or killed, note whether their rationale cites their own criteria.
 

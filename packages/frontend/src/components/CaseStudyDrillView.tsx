@@ -116,8 +116,16 @@ export default function CaseStudyDrillView({
   const currentScene = scenes[currentSceneIdx];
 
   const allGatesInScene = currentScene?.gates ?? [];
-  const sceneComplete = allGatesInScene.every((g) =>
-    isGateComplete(g, artifacts[g.id]),
+  const isGateOptionallySkipped = (g: CaseStudyGate): boolean => {
+    if (!g.optionalIfChosen) return false;
+    const ref = artifacts[g.optionalIfChosen.gateId];
+    return (
+      ref?.kind === "structured-disagreement" &&
+      g.optionalIfChosen.optionIds.includes(ref.optionId)
+    );
+  };
+  const sceneComplete = allGatesInScene.every(
+    (g) => isGateComplete(g, artifacts[g.id]) || isGateOptionallySkipped(g),
   );
 
   const handleGateChange = (gateId: string, artifact: CaseStudyArtifact) => {
@@ -481,6 +489,7 @@ export default function CaseStudyDrillView({
                   accentColor={DRILL_ACCENT}
                   referencedArtifact={referencedArtifact}
                   referencedGate={referencedGate}
+                  optionalSkipped={isGateOptionallySkipped(gate)}
                 />
               );
             })}
@@ -735,10 +744,10 @@ function CastStrip({
   return (
     <div
       style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: compact ? 12 : 16,
-        rowGap: compact ? 10 : 14,
+        display: "grid",
+        gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? 110 : 140}px, 1fr))`,
+        columnGap: compact ? 12 : 16,
+        rowGap: compact ? 16 : 22,
         padding: compact ? "10px 14px" : "14px 18px",
         background: T.paperAlt,
         border: `0.5px solid ${T.paperRule}`,
@@ -750,7 +759,6 @@ function CastStrip({
         <div
           key={s.name}
           style={{
-            minWidth: compact ? 110 : 140,
             fontSize: compact ? 11 : 12,
           }}
         >
@@ -838,13 +846,11 @@ function renderArtifactForDebrief(
       return (
         <>
           <div>
-            p10 <strong>{artifact.p10}w</strong> · p50{" "}
-            <strong>{artifact.p50}w</strong> · p90{" "}
-            <strong>{artifact.p90}w</strong>
+            Realistic estimate: <strong>{artifact.estimate} weeks</strong>
           </div>
-          {artifact.comparison && (
+          {artifact.reasoning && (
             <div style={{ marginTop: 4, color: T.inkLight }}>
-              "{artifact.comparison}"
+              "{artifact.reasoning}"
             </div>
           )}
         </>
@@ -938,18 +944,18 @@ function QuickSelfChecks({
     (a) => a.kind === "decision-memo",
   ) as DecisionMemoArtifact | undefined;
 
-  // Calibration check: confidence vs reference class p50.
+  // Calibration check: confidence vs reference-class estimate.
   if (referenceClass && confidence) {
-    const p50 = referenceClass.p50;
+    const estimate = referenceClass.estimate;
     const committedWeeks = 8;
-    const gap = committedWeeks < p50 ? p50 - committedWeeks : 0;
+    const gap = committedWeeks < estimate ? estimate - committedWeeks : 0;
     if (gap > 0 && confidence.value >= 80) {
       checks.push({
         label: "Calibration",
         body: (
           <>
-            You committed to an 8-week date but your own reference class put
-            p50 at <strong>{p50} weeks</strong> — a{" "}
+            You committed to an 8-week date but your own reference-class
+            estimate was <strong>{estimate} weeks</strong> — a{" "}
             <strong>{gap}-week</strong> gap. You then stated{" "}
             <strong>{confidence.value}%</strong> confidence. The reference
             class you wrote yourself would have predicted a lower number.

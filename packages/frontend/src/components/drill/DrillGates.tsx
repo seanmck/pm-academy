@@ -27,6 +27,10 @@ interface GateProps<G extends CaseStudyGate, A extends CaseStudyArtifact> {
   // with `referencesGateId`.
   referencedArtifact?: CaseStudyArtifact;
   referencedGate?: CaseStudyGate;
+  // True when the gate's `optionalIfChosen` condition is satisfied by the
+  // learner's current commitments — the card shows a hint that completing
+  // this gate is no longer required to advance.
+  optionalSkipped?: boolean;
 }
 
 // --- Shared primitives ---
@@ -67,12 +71,14 @@ function GateCard({
   children,
   accentColor,
   complete,
+  optionalSkipped,
 }: {
   title: string;
   prompt: string;
   children: React.ReactNode;
   accentColor: string;
   complete: boolean;
+  optionalSkipped?: boolean;
 }) {
   return (
     <div
@@ -99,9 +105,13 @@ function GateCard({
         }}
       >
         <span>{title}</span>
-        {complete && (
+        {complete ? (
           <span style={{ color: T.success }}>{"✓ committed"}</span>
-        )}
+        ) : optionalSkipped ? (
+          <span style={{ color: T.inkMuted }}>
+            {"Optional given your position"}
+          </span>
+        ) : null}
       </div>
       <div
         style={{
@@ -126,14 +136,12 @@ function ReferenceClassGateView({
   artifact,
   onChange,
   accentColor,
+  optionalSkipped,
 }: GateProps<ReferenceClassGate, ReferenceClassArtifact>) {
-  const complete = !!artifact;
   const a: ReferenceClassArtifact = artifact ?? {
     kind: "reference-class",
-    p10: 0,
-    p50: 0,
-    p90: 0,
-    comparison: "",
+    estimate: 0,
+    reasoning: "",
   };
 
   const update = (patch: Partial<ReferenceClassArtifact>) => {
@@ -141,39 +149,38 @@ function ReferenceClassGateView({
     onChange(next);
   };
 
+  const complete = a.estimate > 0 && a.reasoning.trim().length > 0;
+
   return (
     <GateCard
-      title="Reference class forecast"
+      title="Reference class estimate"
       prompt={gate.prompt}
       accentColor={accentColor}
-      complete={complete && a.p50 > 0 && a.comparison.trim().length > 0}
+      complete={complete}
+      optionalSkipped={optionalSkipped}
     >
-      <div style={{ display: "flex", gap: 12, marginBottom: 12 }}>
-        {(["p10", "p50", "p90"] as const).map((k) => (
-          <div key={k} style={{ flex: 1 }}>
-            <label style={labelStyle}>{k.toUpperCase()} (weeks)</label>
-            <input
-              type="number"
-              min={0}
-              max={100}
-              value={a[k] || ""}
-              onChange={(e) =>
-                update({ [k]: Number(e.target.value) } as Partial<ReferenceClassArtifact>)
-              }
-              style={inputStyle}
-            />
-          </div>
-        ))}
+      <div style={{ display: "flex", gap: 16, alignItems: "flex-end" }}>
+        <div style={{ width: 140 }}>
+          <label style={labelStyle}>Realistic estimate (weeks)</label>
+          <input
+            type="number"
+            min={0}
+            max={100}
+            value={a.estimate || ""}
+            onChange={(e) => update({ estimate: Number(e.target.value) })}
+            style={inputStyle}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <label style={labelStyle}>What in the priors points you there?</label>
+          <textarea
+            value={a.reasoning}
+            onChange={(e) => update({ reasoning: e.target.value })}
+            style={textareaStyle}
+            placeholder="e.g. Smart Categories and Draft Assistant both promised 8 and shipped at 2x; nothing in the six shipped in 8 weeks."
+          />
+        </div>
       </div>
-      <label style={labelStyle}>
-        Which prior launch most resembles this one? (one sentence)
-      </label>
-      <textarea
-        value={a.comparison}
-        onChange={(e) => update({ comparison: e.target.value })}
-        style={textareaStyle}
-        placeholder="e.g. Smart Categories — also a competitive response with new data dependencies, shipped at 2x the initial estimate."
-      />
     </GateCard>
   );
 }
@@ -609,6 +616,7 @@ export function GateView({
   accentColor,
   referencedArtifact,
   referencedGate,
+  optionalSkipped,
 }: {
   gate: CaseStudyGate;
   artifact: CaseStudyArtifact | undefined;
@@ -616,6 +624,7 @@ export function GateView({
   accentColor: string;
   referencedArtifact?: CaseStudyArtifact;
   referencedGate?: CaseStudyGate;
+  optionalSkipped?: boolean;
 }) {
   switch (gate.kind) {
     case "reference-class":
@@ -625,6 +634,7 @@ export function GateView({
           artifact={artifact as ReferenceClassArtifact | undefined}
           onChange={onChange as (a: ReferenceClassArtifact) => void}
           accentColor={accentColor}
+          optionalSkipped={optionalSkipped}
         />
       );
     case "structured-disagreement":
@@ -688,7 +698,7 @@ export function isGateComplete(
   switch (gate.kind) {
     case "reference-class": {
       const a = artifact as ReferenceClassArtifact;
-      return a.p50 > 0 && a.comparison.trim().length > 0;
+      return a.estimate > 0 && a.reasoning.trim().length > 0;
     }
     case "structured-disagreement": {
       const a = artifact as StructuredDisagreementArtifact;

@@ -177,6 +177,13 @@ export interface GateBase {
   // learner's prior artifact is rendered alongside this gate so they can
   // see what they previously committed to.
   referencesGateId?: string;
+  // When set, this gate is not required to advance if the learner has
+  // chosen one of the listed options in the referenced gate. The gate
+  // still renders so the learner can complete it if they want to.
+  optionalIfChosen?: {
+    gateId: string;
+    optionIds: string[];
+  };
 }
 
 export interface ReferenceClassGate extends GateBase {
@@ -239,10 +246,11 @@ export type CaseStudyArtifact =
 
 export interface ReferenceClassArtifact {
   kind: "reference-class";
-  p10: number;
-  p50: number;
-  p90: number;
-  comparison: string;
+  // A single realistic ship-time estimate (weeks), informed by the prior
+  // launches in the scene's reference class.
+  estimate: number;
+  // One-sentence reasoning — which prior launches anchored the estimate.
+  reasoning: string;
 }
 
 export interface StructuredDisagreementArtifact {

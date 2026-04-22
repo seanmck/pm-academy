@@ -647,7 +647,7 @@ export const COGNITIVE_BIASES: Course = {
               id: "scene-1-monday-morning",
               title: "Monday, 9:00am",
               narration:
-                "It is Monday, 9:00am. In the last 90 minutes you have read:\n\n- The Verge's piece on SmartAssign (2,400 words, opens with a glowing anecdote from a startup founder)\n- A Bloomberg article framing this as an 'AI assistant war' with your company trailing\n- A Slack thread in #leadership where four VPs have quote-tweeted reactions\n- An email from Jordan: 'Acme and Beacon both brought this up in QBRs Friday. We're going to lose them if we don't have an answer by end of H1.'\n- A forwarded note from your CEO with one line: 'Where are we on this?'\n- Dana's calendar invite for a 10am planning meeting, titled 'SmartAssign response'\n\nYou pull the underlying data while the kettle boils. Weekly active usage is flat. Churn is flat. Your last three user research studies didn't flag task routing as a pain point. The 'Acme and Beacon' framing in Jordan's note appears to trace to two conversations with one VP at Acme who asked a procurement question about integrations. You have 45 minutes before the meeting. Dana hasn't asked for your recommendation; she's going to walk in with her own.",
+                "It is Monday, 9:00am. In the last 90 minutes you have read:\n\n- The Verge's piece on SmartAssign (2,400 words, opens with a glowing anecdote from a startup founder)\n- A Bloomberg article framing this as an 'AI assistant war' with your company trailing\n- A Slack thread in #leadership where four VPs have quote-tweeted reactions\n- An email from Jordan: 'Acme and Beacon both brought this up in QBRs Friday. We're going to lose them if we don't have an answer by end of H1.'\n- A forwarded note from your CEO with one line: 'Where are we on this?'\n- Dana's calendar invite for a 10am planning meeting, titled 'SmartAssign response'\n\nYou pull the underlying data while the kettle boils. Your last three user research studies didn't flag task routing as a pain point. The 'Acme and Beacon' framing in Jordan's note appears to trace to two conversations with one VP at Acme who asked a procurement question about integrations. You have 45 minutes before the meeting. Dana hasn't asked for your recommendation; she's going to walk in with her own.",
               biasesTargeted: [
                 "availability",
                 "anecdote-as-data",
@@ -701,9 +701,13 @@ export const COGNITIVE_BIASES: Course = {
                   kind: "reference-class",
                   id: "s2-reference-class",
                   prompt:
-                    "Before you commit to a position, translate the launch-review-archive data into a ship-time distribution for this launch. You'll use this to decide whether Dana's 8-week anchor is reasonable.",
+                    "The six prior launches in front of you are the closest reference class you have for this one. What's a realistic ship-time estimate, and what in those priors points you there? Optional if you're going to push back on the premise — but if you're engaging with the timeline at all, write it down before you speak.",
                   referenceClassHint:
                     "Six prior launches with promised and actual ship times",
+                  optionalIfChosen: {
+                    gateId: "s2-position",
+                    optionIds: ["push-premise"],
+                  },
                 },
                 {
                   kind: "structured-disagreement",
@@ -738,20 +742,20 @@ export const COGNITIVE_BIASES: Course = {
               id: "scene-3-exec-commit",
               title: "Tuesday, 2:00pm — the exec commit",
               narration:
-                "Whatever you proposed yesterday is now the team's position. You are in front of the exec team: CEO, your GM, Dana, the CFO, and the Head of AI. Your GM walks them through the plan. The CEO turns to you.\n\n*'Okay. Three questions. One, how confident are you that this ships on the committed date? Two, if it doesn't, what went wrong? And three, what would cause us to stop before launch?'*\n\nThe room goes quiet. You have about five minutes.",
+                "Whatever you proposed yesterday is now the team's position. You are in front of the exec team: CEO, your GM, Dana, the CFO, and the Head of AI. Your GM walks them through the plan. The CEO turns to you.\n\n*'Okay. Three questions. One, how confident are you this actually works — that it ships on time and moves the metric we care about? Two, if it fails, what happened? And three, what would cause us to stop investing in it?'*\n\nThe room goes quiet. You have about five minutes.",
               biasesTargeted: [
                 "overconfidence",
                 "planning fallacy",
                 "optimism bias",
               ],
               stakeholderContext:
-                "The CEO is asking because they will announce this date publicly on the next earnings call and wants calibration, not reassurance. The Head of AI (Dana's peer) is the only person in the room who has read the technical brief; she is skeptical but will only speak if asked. Dana will echo your confidence number — if you say 90, she says 90. The CFO cares about kill criteria more than anyone else in the room; a vague answer will land badly.",
+                "The CEO is asking because they will reference this on the next earnings call and wants calibration, not reassurance. The Head of AI (Dana's peer) is the only person in the room who has read the technical brief; she is skeptical but will only speak if asked. Dana will echo your confidence number — if you say 90, she says 90. The CFO cares about kill criteria more than anyone else in the room; a vague answer will land badly. 'Works' here is not just shipping — it's whether users adopt it and it moves the metric Dana named yesterday.",
               gates: [
                 {
                   kind: "confidence",
                   id: "s3-confidence",
                   prompt:
-                    "State your confidence that this ships on the committed date. (50 = coin flip. 99 = near-certain.)",
+                    "State your confidence that this actually works — ships on the committed date AND delivers the value you're promising. (50 = coin flip. 99 = near-certain.) One number; pick the one you'd defend if the CEO quoted it back to you in six months.",
                   min: 50,
                   max: 99,
                 },
@@ -759,19 +763,19 @@ export const COGNITIVE_BIASES: Course = {
                   kind: "premortem",
                   id: "s3-premortem",
                   prompt:
-                    "The CEO asks: 'If it doesn't ship, what went wrong?' Imagine it's the launch date. The launch missed. Write the three most likely reasons.",
+                    "The CEO asks: 'If it fails, what happened?' Imagine it's six months from now. Looking back, this project failed — either it didn't ship, or it shipped and didn't deliver the value you promised. Write the three most likely reasons.",
                   framing:
-                    "It's the launch date. The launch missed. What happened?",
+                    "It's six months from now. The project failed — late, broken, or shipped-and-ignored. What happened?",
                   reasonCount: 3,
                 },
                 {
                   kind: "kill-criteria",
                   id: "s3-kill-criteria",
                   prompt:
-                    "The CFO asks: 'What would cause us to stop before launch?' Write at least two kill criteria. Each must name a specific metric, a specific threshold, and a specific date.",
+                    "The CFO asks: 'What would cause us to stop investing in this?' Write at least two kill criteria. Each must name a specific metric, a specific threshold, and a specific date. At least one should cover a value or quality signal, not just a schedule signal.",
                   minCriteria: 2,
                   criteriaHint:
-                    "metric + threshold + date — e.g. 'if internal dogfood NPS < 30 by week 4, we descope the multi-app routing'",
+                    "metric + threshold + date — e.g. 'if internal dogfood NPS < 30 by week 4, we descope the multi-app routing' or 'if 3-month post-launch weekly usage < 15% of target cohort, we sunset'",
                 },
               ],
             },
@@ -779,7 +783,7 @@ export const COGNITIVE_BIASES: Course = {
               id: "scene-4-week-four",
               title: "Week 4 — the reality check",
               narration:
-                "Four weeks in. Your status updates have been consistently green. Over the weekend, three things landed:\n\n1. **Engineering review.** Marcus's team discovered that SmartAssign's multi-app routing depends on an internal dataset your competitor obtained via a 2023 acquisition. Replicating it requires a 3-month data partnership you haven't started. Marcus's team has built an alternative at roughly 60% of the quality; they believe they can reach 75% by launch, 85% in a follow-up.\n\n2. **AI Safety review.** Priya's team flagged that your approach has a privacy edge case affecting an estimated 2-3% of users. Mitigation is possible but adds two weeks.\n\n3. **Sales data.** Jordan's team has been quieter than expected. You pulled the actual ticket data: the 'Acme threat' was a single procurement question from one VP, resolved the same week. Beacon renewed on schedule.\n\nDana asks for a decision by end of day: push on to the committed launch, kill, or descope. Your Scene 3 kill criteria are pinned to the top of the decision doc.",
+                "Four weeks in. Your status updates have been consistently green. Over the weekend, three things landed:\n\n1. **Engineering review.** Marcus's team discovered that SmartAssign's multi-app routing depends on an internal dataset your competitor obtained via a 2023 acquisition. Replicating it requires a 3-month data partnership you haven't started. Marcus's team has built an alternative at roughly 60% of the quality; they believe they can reach 75% by launch, 85% in a follow-up.\n\n2. **AI Safety review.** Priya's team flagged that your approach has a privacy edge case affecting an estimated 2-3% of users. Mitigation is possible but adds two weeks.\n\n3. **Sales data.** Jordan's team has been quieter than expected. You pulled the actual ticket data: the 'Acme threat' was a single procurement question from one VP, resolved the same week. Beacon renewed on schedule.\n\nDana asks for a decision by end of day: ship on the committed date with what you have, scale back to meet the quality and safety bar you promised, or kill the project. Your Scene 3 kill criteria are pinned to the top of the decision doc.",
               biasesTargeted: [
                 "sunk cost",
                 "confirmation bias",
@@ -796,13 +800,15 @@ export const COGNITIVE_BIASES: Course = {
                   options: [
                     {
                       id: "push-on",
-                      label: "Push on to the committed launch date",
+                      label:
+                        "Ship on the committed date — accept the 60–75% quality and trust the follow-up roadmap",
                     },
-                    { id: "kill", label: "Kill the project" },
                     {
                       id: "descope",
-                      label: "Descope and extend the timeline",
+                      label:
+                        "Scale back — descope or delay to meet the quality and safety bar",
                     },
+                    { id: "kill", label: "Kill the project" },
                   ],
                   referencesGateId: "s3-kill-criteria",
                 },
