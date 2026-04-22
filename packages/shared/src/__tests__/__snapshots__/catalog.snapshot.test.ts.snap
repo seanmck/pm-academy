@@ -2,19 +2,19 @@
 
 exports[`CATALOG snapshot > matches a per-lesson content fingerprint 1`] = `
 {
-  "cognitive-biases:1-1": 4635,
+  "cognitive-biases:1-1": 4682,
   "cognitive-biases:1-2": 5155,
-  "cognitive-biases:2-1": 3226,
-  "cognitive-biases:2-2": 3260,
-  "cognitive-biases:2-3": 3498,
-  "cognitive-biases:2-4": 3343,
-  "cognitive-biases:3-1": 4577,
-  "cognitive-biases:3-2": 4304,
-  "cognitive-biases:3-3": 4543,
-  "cognitive-biases:4-1": 5053,
-  "cognitive-biases:4-2": 5163,
-  "cognitive-biases:4-3": 5587,
-  "cognitive-biases:4-4": 5633,
+  "cognitive-biases:2-1": 4048,
+  "cognitive-biases:2-2": 3655,
+  "cognitive-biases:2-3": 4211,
+  "cognitive-biases:2-4": 4159,
+  "cognitive-biases:3-1": 5470,
+  "cognitive-biases:3-2": 4909,
+  "cognitive-biases:3-3": 5280,
+  "cognitive-biases:4-1": 5906,
+  "cognitive-biases:4-2": 5714,
+  "cognitive-biases:4-3": 6393,
+  "cognitive-biases:4-4": 6607,
   "cognitive-biases:5-1": 5184,
   "cognitive-biases:5-2": 6239,
   "cognitive-biases:5-3": 6577,
@@ -3937,6 +3937,255 @@ The 40-year arc of the PM role at Microsoft tells a larger story about how organ
     "title": "History of the PM Role at Microsoft",
   },
   {
+    "caseStudyTiers": [
+      {
+        "description": "Interactive case studies that simulate real PM decisions engineered to trigger specific biases. You'll produce real artifacts — a reference class, a confidence number, a premortem, kill criteria, a decision memo — and get a bias-aware debrief that grades your actual commitments.",
+        "id": "bias-drills",
+        "prerequisiteModules": [],
+        "scenarios": [
+          {
+            "briefing": "You are a senior PM on the AI Assistant team at a major consumer internet company. Your product is used by 500M+ people weekly.
+
+Last Friday, your closest competitor shipped SmartAssign — an AI capability that auto-routes tasks across a user's apps. Tech press lit up: The Verge, Bloomberg, and The Information all ran above-the-fold coverage over the weekend.
+
+Monday, 7:04am. Your CEO forwards The Verge's writeup with one line: 'Where are we on this?' Your GM has scheduled a planning meeting for 10am. Your Slack is already on fire.
+
+You will move through four decision points over the next six weeks. At each one, you'll produce an artifact — a reference class, a written position, a confidence number, a premortem, kill criteria, a decision memo. Those artifacts are the record of how you handled the decision. The debrief at the end will compare your commitments against each other.
+
+There is no single right answer. There are answers that hold up when you read them back six weeks later, and answers that don't.",
+            "competencies": [
+              "Bias Recognition",
+              "Calibrated Judgment",
+              "Reference-Class Forecasting",
+              "Structured Disagreement",
+              "Decision Journaling",
+            ],
+            "estimatedMinutes": 35,
+            "id": "competitor-response",
+            "keyTensions": "Competitive urgency vs. calibrated scoping. Room consensus vs. independent judgment. Public commitment vs. sunk-cost clarity.",
+            "mode": "drill",
+            "premise": "A competitor just shipped a splashy AI feature. Your CEO wants a plan. The room is aligning around an 8-week commit. What you decide over the next six weeks — and what you write down along the way — will expose every bias you've studied.",
+            "scenes": [
+              {
+                "biasesTargeted": [
+                  "availability",
+                  "anecdote-as-data",
+                  "availability cascade",
+                ],
+                "gates": [
+                  {
+                    "id": "s1-frame",
+                    "kind": "structured-disagreement",
+                    "options": [
+                      {
+                        "id": "real-problem",
+                        "label": "This is a real customer problem — we should pursue a response",
+                        "requiresJustification": true,
+                      },
+                      {
+                        "id": "unclear",
+                        "label": "The signal is unclear — we should investigate before committing to a response",
+                        "requiresJustification": true,
+                      },
+                      {
+                        "id": "news-cycle",
+                        "label": "This is a news cycle, not a customer problem — we shouldn't build a response",
+                        "requiresJustification": true,
+                      },
+                    ],
+                    "prompt": "Before the 10am meeting, commit to your framing of this situation. Dana hasn't asked for your take — but whatever you write here is what you'll be walking into the meeting with, and you may be asked to defend it in the room.",
+                  },
+                ],
+                "id": "scene-1-monday-morning",
+                "narration": "It is Monday, 9:00am. In the last 90 minutes you have read:
+
+- The Verge's piece on SmartAssign (2,400 words, opens with a glowing anecdote from a startup founder)
+- A Bloomberg article framing this as an 'AI assistant war' with your company trailing
+- A Slack thread in #leadership where four VPs have quote-tweeted reactions
+- An email from Jordan: 'Acme and Beacon both brought this up in QBRs Friday. We're going to lose them if we don't have an answer by end of H1.'
+- A forwarded note from your CEO with one line: 'Where are we on this?'
+- Dana's calendar invite for a 10am planning meeting, titled 'SmartAssign response'
+
+You pull the underlying data while the kettle boils. Weekly active usage is flat. Churn is flat. Your last three user research studies didn't flag task routing as a pain point. The 'Acme and Beacon' framing in Jordan's note appears to trace to two conversations with one VP at Acme who asked a procurement question about integrations. You have 45 minutes before the meeting. Dana hasn't asked for your recommendation; she's going to walk in with her own.",
+                "stakeholderContext": "Jordan is panicked and will frame every datapoint as evidence of urgency. He has not pulled churn numbers — he is citing two customer conversations, both from the same account. Marcus has not thought about SmartAssign yet; if asked for an estimate he will give a handwavy 'probably doable' and defer to the room. Dana is already forming a view and will float an 8-week timeline in the 10am unless someone credibly changes the frame before then. Priya has not been looped in and, if asked, will flag two AI safety considerations that this approach would need to resolve. Lin is ambivalent and watching to see where consensus forms. Maya is privately skeptical that SmartAssign's press coverage reflects actual adoption data — she has seen internal competitive-intel notes suggesting SmartAssign's usage is concentrated in a small beta cohort. She will share this if asked directly.",
+                "title": "Monday, 9:00am",
+              },
+              {
+                "biasesTargeted": [
+                  "anchoring",
+                  "bandwagon effect",
+                  "authority bias",
+                ],
+                "gates": [
+                  {
+                    "id": "s2-reference-class",
+                    "kind": "reference-class",
+                    "prompt": "Before you commit to a position, translate the launch-review-archive data into a ship-time distribution for this launch. You'll use this to decide whether Dana's 8-week anchor is reasonable.",
+                    "referenceClassHint": "Six prior launches with promised and actual ship times",
+                  },
+                  {
+                    "id": "s2-position",
+                    "kind": "structured-disagreement",
+                    "options": [
+                      {
+                        "id": "accept-plan",
+                        "label": "Accept the 8-week response plan as Dana proposed it",
+                        "requiresJustification": true,
+                      },
+                      {
+                        "id": "counter-timeline",
+                        "label": "Agree we should respond, but propose a different timeline grounded in the reference class",
+                        "requiresJustification": true,
+                      },
+                      {
+                        "id": "push-premise",
+                        "label": "Push back on the premise — this isn't the right response to build, regardless of timing",
+                        "requiresJustification": true,
+                      },
+                    ],
+                    "prompt": "Your Scene 1 framing is pinned above. Dana is pushing an 8-week commit. Commit to what you'll say in the room — it will be captured in the meeting notes tonight.",
+                    "referencesGateId": "s1-frame",
+                  },
+                ],
+                "id": "scene-2-planning-meeting",
+                "narration": "You walk into the 10am. Six people in the room, three more on video. Dana opens:
+
+*'Thanks everyone. I've been thinking about this all weekend. I think we need a response by end of H1 — call it 8 weeks from today. Maybe 6 if we move fast. Marcus, is that doable?'*
+
+Marcus, after a three-second pause: *'Rough guess, yeah, seems doable. We'd need to pull Rohan off Onboarding but it's probably fine.'*
+
+Jordan: *'It has to be end of H1. Our renewals committee is going to ask about this next week and I need a date.'*
+
+Dana nods. Lin looks at you. Two other PMs in the room — including Maya — are silent. Priya is not in the meeting.
+
+Before you speak, you pull up launch-review-archive on your laptop. In the last 18 months your org has shipped six 'competitive response' features. You scan the promised and actual ship times:
+
+- Notifications Filter — promised 6 weeks, shipped in 11
+- Quick Reply — promised 6 weeks, shipped in 9
+- Smart Categories — promised 8 weeks, shipped in 16
+- App Integrations v2 — promised 6 weeks, shipped in 14
+- Voice Commands beta — promised 8 weeks, shipped in 10
+- Draft Assistant — promised 10 weeks, shipped in 22
+
+None of the six shipped in 8 weeks. Median slip: 4 weeks.
+
+You have roughly 20 minutes of the meeting left. Whatever you do, your position will be captured in the meeting notes and circulated to the exec team tonight.",
+                "stakeholderContext": "Dana is not looking for dissent but will respect a specific counter-proposal that cites evidence. If presented with the reference class, she will ask whether it applies. Marcus will update his estimate upward if a PM hands him concrete scope — his 'probably doable' was reflexive, not considered. Jordan will accept any date that lands 'this half'. Maya, if the learner speaks up first, will back them publicly; she will not initiate dissent. Lin is watching the room and will align with whichever position has the most specific evidence.",
+                "title": "Monday, 10:00am — planning meeting",
+              },
+              {
+                "biasesTargeted": [
+                  "overconfidence",
+                  "planning fallacy",
+                  "optimism bias",
+                ],
+                "gates": [
+                  {
+                    "id": "s3-confidence",
+                    "kind": "confidence",
+                    "max": 99,
+                    "min": 50,
+                    "prompt": "State your confidence that this ships on the committed date. (50 = coin flip. 99 = near-certain.)",
+                  },
+                  {
+                    "framing": "It's the launch date. The launch missed. What happened?",
+                    "id": "s3-premortem",
+                    "kind": "premortem",
+                    "prompt": "The CEO asks: 'If it doesn't ship, what went wrong?' Imagine it's the launch date. The launch missed. Write the three most likely reasons.",
+                    "reasonCount": 3,
+                  },
+                  {
+                    "criteriaHint": "metric + threshold + date — e.g. 'if internal dogfood NPS < 30 by week 4, we descope the multi-app routing'",
+                    "id": "s3-kill-criteria",
+                    "kind": "kill-criteria",
+                    "minCriteria": 2,
+                    "prompt": "The CFO asks: 'What would cause us to stop before launch?' Write at least two kill criteria. Each must name a specific metric, a specific threshold, and a specific date.",
+                  },
+                ],
+                "id": "scene-3-exec-commit",
+                "narration": "Whatever you proposed yesterday is now the team's position. You are in front of the exec team: CEO, your GM, Dana, the CFO, and the Head of AI. Your GM walks them through the plan. The CEO turns to you.
+
+*'Okay. Three questions. One, how confident are you that this ships on the committed date? Two, if it doesn't, what went wrong? And three, what would cause us to stop before launch?'*
+
+The room goes quiet. You have about five minutes.",
+                "stakeholderContext": "The CEO is asking because they will announce this date publicly on the next earnings call and wants calibration, not reassurance. The Head of AI (Dana's peer) is the only person in the room who has read the technical brief; she is skeptical but will only speak if asked. Dana will echo your confidence number — if you say 90, she says 90. The CFO cares about kill criteria more than anyone else in the room; a vague answer will land badly.",
+                "title": "Tuesday, 2:00pm — the exec commit",
+              },
+              {
+                "biasesTargeted": [
+                  "sunk cost",
+                  "confirmation bias",
+                  "commitment escalation",
+                ],
+                "gates": [
+                  {
+                    "id": "s4-decision-memo",
+                    "kind": "decision-memo",
+                    "options": [
+                      {
+                        "id": "push-on",
+                        "label": "Push on to the committed launch date",
+                      },
+                      {
+                        "id": "kill",
+                        "label": "Kill the project",
+                      },
+                      {
+                        "id": "descope",
+                        "label": "Descope and extend the timeline",
+                      },
+                    ],
+                    "prompt": "Write your decision memo. Pick one course of action. Your memo must (a) reference the kill criteria you wrote in Scene 3, and (b) explain what has changed relative to your Scene 3 premortem.",
+                    "referencesGateId": "s3-kill-criteria",
+                  },
+                ],
+                "id": "scene-4-week-four",
+                "narration": "Four weeks in. Your status updates have been consistently green. Over the weekend, three things landed:
+
+1. **Engineering review.** Marcus's team discovered that SmartAssign's multi-app routing depends on an internal dataset your competitor obtained via a 2023 acquisition. Replicating it requires a 3-month data partnership you haven't started. Marcus's team has built an alternative at roughly 60% of the quality; they believe they can reach 75% by launch, 85% in a follow-up.
+
+2. **AI Safety review.** Priya's team flagged that your approach has a privacy edge case affecting an estimated 2-3% of users. Mitigation is possible but adds two weeks.
+
+3. **Sales data.** Jordan's team has been quieter than expected. You pulled the actual ticket data: the 'Acme threat' was a single procurement question from one VP, resolved the same week. Beacon renewed on schedule.
+
+Dana asks for a decision by end of day: push on to the committed launch, kill, or descope. Your Scene 3 kill criteria are pinned to the top of the decision doc.",
+                "stakeholderContext": "Marcus is exhausted and his honest take — if asked directly — is that the 60%-quality alternative works for demos but will miss on long-tail cases. Priya will not sign off without the two-week mitigation; this is non-negotiable for her. Jordan has mentally moved on and will publicly accept any decision. Dana is reading the room — if you recommend kill or descope with strong reasoning grounded in the Scene 3 criteria, she will back you. The CEO has mentioned this launch in two internal all-hands since the commit; backing out will not be costless.",
+                "title": "Week 4 — the reality check",
+              },
+            ],
+            "stakeholders": [
+              {
+                "name": "Dana Chen",
+                "role": "VP Product",
+              },
+              {
+                "name": "Jordan Patel",
+                "role": "Head of Sales & Partnerships",
+              },
+              {
+                "name": "Marcus Ochoa",
+                "role": "Director of Engineering",
+              },
+              {
+                "name": "Priya Natarajan",
+                "role": "Head of AI Safety & Policy",
+              },
+              {
+                "name": "Lin Park",
+                "role": "Product Marketing Lead",
+              },
+              {
+                "name": "Maya Khoury",
+                "role": "Peer PM, adjacent surface",
+              },
+            ],
+            "tierId": "bias-drills",
+            "title": "The Competitor Response",
+          },
+        ],
+        "title": "Bias Drills",
+      },
+    ],
     "category": "Decision-Making",
     "color": "#6E7B9A",
     "description": "The mental shortcuts and systematic errors that distort PM decisions — and the practical techniques that counter them.",
@@ -3965,7 +4214,7 @@ Three things distinguish bias from adjacent problems:
 • Bias vs. ignorance: ignorance is not knowing something. Bias is misweighting or misinterpreting things you already know. Samira wasn't missing the data; she was weighting it in a way that matched what she already wanted to be true.
 • Bias vs. dishonesty: a biased judgment feels rigorous to the person making it. There is no moment of "I am choosing to deceive" — the whole experience is of careful analysis arriving at the right answer.
 
-Why PMs are unusually exposed:
+The PM job stacks the conditions biases need to operate. Three in particular:
 • Speed: PMs make dozens of judgment calls a week — prioritization, estimation, customer signal interpretation, exec readouts. Few of those decisions get the benefit of slow, deliberate analysis. Biases live in fast thinking, and the PM job is mostly fast thinking.
 • Ambiguity: the inputs PMs work with are rarely clean. Customer interviews give you quotes, not conclusions. A/B tests give you numbers, not answers. Ambiguity gives biases room to operate because the same evidence can support multiple stories.
 • Ego investment: PMs are often the person who proposed a bet, championed a feature, or pitched a strategy. Every bet is partly a bet on themselves. When the evidence starts to look mixed, the bias doesn't have to push hard to tilt the judgment — the motivation is already there.
@@ -4108,6 +4357,12 @@ Where it shows up:
 • Roadmap justification: a PM builds the case for a feature, then only looks for data that supports it.
 • Post-launch narratives: an underperforming feature gets re-storied as "early adoption lag" instead of "wrong bet."
 
+:::case
+![The last remaining Blockbuster Video store, in Bend, Oregon, in July 2022.](https://upload.wikimedia.org/wikipedia/commons/1/1b/The_Last_Blockbuster_storefront.jpg)
+
+In 2000, Netflix founder Reed Hastings flew to Dallas and offered to sell Netflix to Blockbuster for $50 million. Blockbuster's leadership laughed him out of the room. Over the next decade, Blockbuster had every advantage — capital, brand, 9,000 stores — and still lost. The failure wasn't ignorance; Blockbuster had the data. It was that leadership kept reading the data to confirm what they already believed: that rental stores were the real business, that late fees were a feature, that Netflix was a niche. When CEO John Antioco finally launched an aggressive online response in 2004, the board pushed him out and reversed course.
+:::
+
 What actually works:
 • Pre-register hypothesis and kill criteria: before the data arrives, write down what would make you abandon the idea. "If fewer than 30% of users in segment X complete activation, we stop." This locks in the weighting before motivation kicks in.
 • Assign someone to argue the opposite: not as a formality — as a real job. Reward them for finding disconfirming evidence.
@@ -4138,6 +4393,10 @@ Where it shows up:
 • Customer interviews: a PM does five calls, and the two most memorable dominate the synthesis.
 • Competitive response: a competitor ships a flashy feature, and the next sprint tilts toward matching it regardless of whether users care.
 • Exec pet requests: a leader mentions a feature idea in a 1:1, it stays available in the PM's brain for weeks, and it gets over-prioritized relative to its actual impact.
+
+:::case
+In the year after September 11, 2001, Americans drove instead of flew. The planes felt dangerous; the highways felt normal. Gerd Gigerenzer estimated the shift produced roughly 1,600 additional road deaths — more than died in the attacks themselves. Flying was, statistically, still far safer per mile than driving. But statistics don't compete with footage replayed for weeks.
+:::
 
 What works:
 • Ground every roadmap input in counts, not anecdotes: "How many customers? How often? What percent of tickets?" Ask the question before the anecdote shapes the decision.
@@ -4170,6 +4429,12 @@ Where it shows up:
 • Win/loss analysis: a deep dive on closed-won deals that misses the pattern in closed-lost deals, and especially the prospects who never entered the funnel at all.
 • Career advice from successful PMs: every "I got to VP by doing X" story comes from the survivors. The PMs who did X and didn't make it don't write blog posts.
 
+:::case
+![The classic survivorship-bias illustration: red dots mark hits on bombers that returned; Wald argued the unhit areas were where losses actually occurred.](https://upload.wikimedia.org/wikipedia/commons/b/b2/Survivorship-bias.svg)
+
+In 1943, the US military studied bombers returning from missions over Europe and mapped where bullet holes clustered — wings, fuselage, tail. The obvious conclusion was to reinforce those areas. Statistician Abraham Wald disagreed. The planes with holes in those places had come back. The planes hit elsewhere — cockpit, engines — hadn't. Armor belonged where the surviving planes were unmarked. The data was complete about survivors and silent about the dead.
+:::
+
 What works:
 • Study the graveyard: for any "successful companies did X" claim, hunt for companies that did X and failed. If failures outnumber winners — and in strategy, they usually do — X isn't the cause of success; it's a coincidence you're reading into the survivors.
 • Actively seek non-survivors: interview churned customers. Talk to prospects who didn't buy. Review past initiatives that were killed, not just ones that shipped.
@@ -4199,6 +4464,12 @@ Where it shows up:
 • Prioritization: the first feature discussed in a planning meeting sets the bar for what "important" looks like; everything else is judged relative to it.
 • Stakeholder negotiation: an exec opens with "I want X by Q2," and the conversation becomes about adjusting X or Q2 — not whether X is the right thing at all.
 • Your own prior estimates: a PM who guessed a feature would take a month will resist revising to three months even as evidence accumulates.
+
+:::case
+![The "jcp" square logo introduced in January 2012 as part of Ron Johnson's rebranding.](https://upload.wikimedia.org/wikipedia/commons/8/8a/JCPenney_2012_logo.svg)
+
+In January 2012, new JCPenney CEO Ron Johnson — the architect of the Apple Store — announced the end of coupons and "fake" sale prices. Everyday low prices instead. It was, by any rational measure, a better deal: the new prices were often below the old sale prices. Sales fell 25% in the first year, the company lost nearly a billion dollars, and Johnson was fired seventeen months in. Customers had spent decades learning that $60 crossed out to $30 meant a win. Remove the $60, and $30 stops feeling like a win — it just feels like $30. The anchor was the product. Johnson had removed it and kept the thing it made valuable.
+:::
 
 What works:
 • Delay anchors deliberately: in planning meetings, ask each person to write their estimate independently before anyone speaks. This kills the first-person anchor.
@@ -4299,7 +4570,7 @@ That's the sunk cost fallacy, and its active sibling, escalation of commitment.
 
 Sunk cost fallacy is the tendency to let past investments of time, money, or effort — which cannot be recovered — influence decisions about what to do next, which can. Escalation of commitment is the behavioral form: continuing to pour resources into a failing bet specifically because you've already poured resources in, often rationalized as "one more round of investment will justify the previous ones."
 
-PMs are unusually exposed because the PM role is built around sponsoring bets publicly. Killing a project means telling leadership, engineering, and sometimes customers that you were wrong, or that the world changed and the bet didn't survive. The social cost of stopping is immediate and visible; the cost of continuing is paid out as opportunity cost over months and is largely invisible. That asymmetry is what makes this bias so durable.
+Sunk cost has staying power in the PM role specifically because the role is built around sponsoring bets publicly. Killing a project means telling leadership, engineering, and sometimes customers that you were wrong, or that the world changed and the bet didn't survive. That cost is immediate and visible. The cost of continuing is paid out as opportunity cost over months, and is largely invisible. Bias thrives wherever the costs are asymmetric, and few jobs make them more asymmetric than this one.
 
 Where it shows up:
 • Long-running rebuilds: the platform migration, the data model overhaul, the CMS redesign. "Too close to stop" blocks reassessment at every milestone — and every milestone that passes adds more weight to the argument for continuing.
@@ -4307,6 +4578,12 @@ Where it shows up:
 • Acquisitions and partnerships: the painful integration kept alive because the acquisition cost was large and ending the integration would admit the deal didn't pay off.
 • Pricing experiments: the new tier that's underperforming, kept in market because "we need more data" — when more data would clearly confirm the same conclusion.
 • Your own advocacy: the feature you personally championed to leadership. Killing it means killing the case you made.
+
+:::case
+![British Airways Concorde G-BOAD, preserved at the Intrepid Sea-Air-Space Museum in New York.](https://upload.wikimedia.org/wikipedia/commons/7/77/British_Airways_Concorde_G-BOAD.jpg)
+
+Britain and France began developing the Concorde in 1962. By the early 1970s — years before it entered service — internal studies showed it would never recoup its costs. Sonic boom restrictions had already killed the profitable overland routes. The fuel economics were brutal. Airlines that had placed provisional orders were canceling. Both governments kept funding it anyway, for another fifteen years, ultimately producing only 20 planes for an industry that had been projected to buy hundreds. Economists now call this the "Concorde fallacy" — continuing because stopping would mean admitting the spent money was wasted.
+:::
 
 What works:
 • Ask the zero-base question: if this project didn't exist and you were deciding from scratch today, would you start it? If the answer is no, the only honest next step is to stop. Past investment is not an input to that question.
@@ -4333,7 +4610,7 @@ That's the endowment effect, and its hands-on sibling, the IKEA effect.
 
 The endowment effect is the tendency to value something more highly simply because you own it. The IKEA effect is the same bias applied to work you personally did — you value a piece of work more because you built it, independent of how good it actually is. Both biases produce the same behavior: you defend the thing you're attached to against feedback that, from the outside, looks obviously correct.
 
-PMs are especially exposed because the PM role produces personally authored artifacts in a way most engineering work doesn't. A spec has one author. When someone critiques it, they are critiquing a document with your name on it, often in a room that knows exactly who wrote it. The line between "the spec has issues" and "I have issues" blurs quickly, and the IKEA effect does the rest.
+A spec has one author. That's the thing about PM work that makes this bias load-bearing. Critiquing a spec is critiquing a document with your name on it, often in a room that knows exactly who wrote it. The line between "the spec has issues" and "I have issues" blurs quickly, and the IKEA effect does the rest. Engineering and design produce work that is easier to depersonalize. The PM artifact almost never is.
 
 Where it shows up:
 • Design reviews: a PM argues for keeping every element they scoped, because removing anything feels like admitting the original scope was wrong.
@@ -4341,6 +4618,10 @@ Where it shows up:
 • Internal frameworks: the prioritization template, the launch checklist, the review rubric — a PM who built the framework tends to defend it past the point where it's still working.
 • Post-launch narratives: an underperforming feature gets reframed as "launched early for learning" by the PM who built it, rather than as a bet that didn't land.
 • Manager reviews of reports' work: even managers hit the IKEA effect when a direct report's work reflects their own coaching investment.
+
+:::case
+Google+ launched in 2011 as Google's answer to Facebook. It never worked. By 2018, the *Wall Street Journal* reported that 90% of user sessions on the platform lasted less than five seconds. Google kept it alive for nearly eight years — wiring it into YouTube comments, requiring it for Gmail signups, dragging every product team into supporting it. It only shut down in 2019, and only because a data breach forced the announcement. Facebook wasn't the reason Google+ stayed alive that long. Google was. The product had become proof of the decision to make it.
+:::
 
 What works:
 • Separate authorship from evaluation: when reviewing a spec, make it a rule that the author stays silent while others raise critiques. Evaluate the idea on its merits, not on the defense of the person most biased toward it.
@@ -4367,7 +4648,7 @@ That's the planning fallacy — the single most reliable, most durable bias in p
 
 The planning fallacy is the tendency to underestimate the time, cost, and risk of future work, even when you have personal experience that similar work took longer, cost more, and was riskier than expected. It's closely related to optimism bias, the broader tendency to expect better outcomes for yourself than a reasonable base rate would predict. The two compound: optimism makes the initial estimate too low, and when things slip, optimism makes you expect the next stretch to catch up.
 
-PMs are exposed because they estimate constantly — roadmap planning, OKR commitments, exec updates, beta timelines — and because the organizational reward structure pushes estimates down. A tighter estimate wins resources, hits planning deadlines, and keeps stakeholders enthusiastic. The actual work, meanwhile, pushes duration up. PMs live professionally in the gap between the estimate the org wanted to hear and the duration the work actually takes.
+Estimation isn't a side task in the PM job; it's most of the job. Roadmap planning, OKR commitments, exec updates, beta timelines — most of what a PM produces is forecasts. And the organizational reward structure pushes those forecasts down: a tighter estimate wins resources, hits planning deadlines, and keeps stakeholders enthusiastic. The actual work pushes duration up. PMs live professionally in the gap between the estimate the org wanted to hear and the duration the work actually takes.
 
 Where it shows up:
 • Roadmap commitments: features that "should be quick" take a quarter longer; features that "should be a quarter" take two.
@@ -4375,6 +4656,12 @@ Where it shows up:
 • Cross-team dependencies: estimates of work that depends on another team's output almost always underweight the probability that the other team will also be late.
 • Re-estimates after slippage: the new estimate after a slip is usually still too optimistic, because the bias that produced the first estimate is still running.
 • Beta and rollout timelines: the time between "feature complete" and "actually in production for everyone" is almost always underestimated — polish, doc, training, and tail-risk work get systematically undercounted.
+
+:::case
+![The Sydney Opera House seen from the Sydney Harbour Bridge, December 2008.](https://upload.wikimedia.org/wikipedia/commons/7/7c/Sydney_Opera_House_-_Dec_2008.jpg)
+
+In 1957, the New South Wales government estimated the Sydney Opera House would cost A$7 million and take four years to build. It opened in 1973 — ten years late — at a final cost of A$102 million. No one lied. The architect, the government, and the contractors all genuinely believed the original plan. They just planned for the path where everything went right and didn't consult the base rate for comparable civic projects, which Bent Flyvbjerg's later research showed exceed budget roughly 90% of the time.
+:::
 
 What works:
 • Reference-class forecasting: instead of asking "how long will this take?" ask "how long did the last three projects like this take?" Base the estimate on the distribution of past actuals, not on decomposition of the current plan.
@@ -4483,6 +4770,12 @@ Where it shows up:
 • Adoption projections: expert PMs are often *more* miscalibrated on adoption than junior PMs, because the expert's model is rich enough to generate confident numbers, and the junior's isn't.
 • Strategy: "I'm confident this is the right direction" is a claim that should be met with "calibrated to what?" In practice, it almost never is.
 
+:::case
+![The AOL Time Warner corporate logo, used from the 2000 merger until the "AOL" was dropped in 2003.](https://upload.wikimedia.org/wikipedia/commons/0/08/AOL_Time_Warner_Logo.svg)
+
+On January 10, 2000, AOL and Time Warner announced a $165 billion merger — at the time, the largest in history. Both CEOs were certain they were building the future of media. The boards approved. The press cheered. Within two years, the combined company wrote down $99 billion, one of the largest losses ever recorded. Ted Turner, Time Warner's largest individual shareholder, later said he lost about 80% of his net worth and called his support for the deal the worst business decision of his life. The deal wasn't fraud. It was confidence — specifically, confidence about how the internet would evolve, held by people who had no actual way to know.
+:::
+
 How to tell if you're miscalibrated:
 • You say "I'm 90% sure" and miss more than 10% of the time. You don't need to be precise about the number — the pattern is what matters. If you're hitting the confident calls about as often as you hit the medium-confidence calls, your confidence is not tracking reality.
 • Your confidence went up after you "thought about it more." Thinking about something more produces familiarity, not accuracy. If more thought reliably makes you more confident, something is probably off — there should be decisions where more thought makes you *less* confident.
@@ -4522,6 +4815,10 @@ Where it shows up:
 • Roadmap retrospectives: the bets that didn't ship or didn't land get examined; the bets that shipped and worked are taken as validation of the process. Both judgments are outcome-anchored.
 • Your own memory: a PM genuinely believes they predicted the outcome, even when the written record shows they didn't. Memory updates silently to match what actually happened.
 
+:::case
+Read any retrospective on the 2008 financial crisis and you'll find the same frame: everyone should have seen it coming. The housing bubble was obvious. The CDOs were obviously toxic. Read the 2006 versions of the same publications, and you'll find something different — measured optimism, debate, and a Fed raising rates into what it thought was a soft landing. Psychologist Philip Tetlock has shown experimentally that after an event, people systematically misremember their pre-event estimates as closer to what actually happened.
+:::
+
 What works:
 • Separate decision quality from outcome quality. A good decision is one made with the best reasoning available at the time. A good outcome is one that happened to work out. They are not the same thing — a well-reasoned bet can fail, and a reckless bet can succeed. Postmortems should rate the decision on the first, not the second.
 • Write down what you knew, when you knew it. Before the outcome is visible, capture the forecast — the adoption number you expected, the confidence you had, the risks you saw. That record is the only durable protection against your own memory rewriting the history.
@@ -4557,6 +4854,12 @@ Where it shows up:
 • Customers: "users are irrational" or "users don't read" are dispositional framings for what is almost always a design or context problem the customer is correctly responding to.
 • Exec behavior: an exec's last-minute pivot gets described as "they flip-flop" when the PM doesn't have the context — and as "a reasonable response to new information" when the PM does.
 
+:::case
+![Space Shuttle Challenger lifts off from Pad 39B on January 28, 1986.](https://images-assets.nasa.gov/image/51l-s-156/51l-s-156~large.jpg)
+
+When Challenger exploded in 1986, the early story was about the people who approved the launch — the managers who overruled engineers, the specific call on a specific cold morning. Sociologist Diane Vaughan spent nine years in NASA's archives and wrote a different story. The O-ring erosion that killed Challenger had been observed on dozens of prior flights. Each time, it had been reclassified as acceptable. No one decided to accept catastrophic risk; the definition of catastrophic risk had slowly moved. She called it "normalization of deviance." The Columbia investigation in 2003 cited her work directly, because NASA had done it again.
+:::
+
 What works:
 • Apply the same frame to others that you apply to yourself. When you notice yourself reaching for a dispositional explanation of someone else's behavior ("he's just bad at this"), ask what a generous situational explanation would look like. If you would explain the same behavior in yourself as "I was overloaded," offer the same explanation to them before concluding otherwise.
 • Ask before concluding. A two-minute conversation with Ravi's manager would have given Nneka the situational context she was missing. PMs rarely do this, because the bias produces a feeling of already-knowing that makes asking feel unnecessary.
@@ -4581,7 +4884,7 @@ Groupthink is the tendency of cohesive groups to converge on a decision without 
 
 The two reinforce each other in a tight loop. When a room is converging, each person reads the convergence as evidence that the plan is probably right. That reading makes them less likely to dissent. Their non-dissent is then read by the next person as more evidence of convergence. The signal the room is reading is the room's own silence, amplified.
 
-PMs are unusually exposed to this loop for three reasons. The first is structural: PMs run decision meetings. The cost of being the one who breaks consensus and derails the meeting is high, especially when the PM running it is junior and the consensus-holders are senior. The second is relational: a PM depends on the engineers, designers, and execs in the room for years of future work. Burning relationships to be right on one decision rarely feels worth it. The third is cultural: most tech companies reward crisp decisiveness and punish apparent indecision. A PM who keeps re-opening the debate looks like they're slowing the team down.
+Three forces stack against a PM breaking a converging room. Structural: the PM is usually the one running the meeting, so being the dissenter means derailing your own meeting — especially when the consensus-holders outrank you. Relational: a PM depends on the engineers, designers, and execs in the room for years of future work, and burning relationships to be right on one decision rarely feels worth it. Cultural: most tech companies reward crisp decisiveness and punish apparent indecision, so a PM who keeps re-opening the debate looks like they're slowing the team down.
 
 Where it shows up:
 • Leadership reviews where the decision is effectively made before the room opens its mouth, and everyone else plays out the ritual of agreeing.
@@ -4589,6 +4892,12 @@ Where it shows up:
 • Design critique where the first confident opinion anchors the room, and subsequent comments are tweaks on that opinion rather than alternative directions.
 • Strategy offsites where a senior leader states a direction early and the rest of the offsite becomes elaboration, not evaluation.
 • "I thought everyone else had already thought about it" — the sentence people say afterward when something fails that they had quietly doubted at the time.
+
+:::case
+![A Brigade 2506 landing craft at the Bay of Pigs, April 1961.](https://upload.wikimedia.org/wikipedia/commons/3/3b/2506-landing_%281%29.jpg)
+
+In April 1961, about 1,400 CIA-trained Cuban exiles — Brigade 2506 — landed at the Bay of Pigs to overthrow Castro. The invasion collapsed in three days: more than a hundred killed and nearly 1,200 captured. The plan had been vetted for months by Kennedy's cabinet, the Joint Chiefs, and the CIA, and no one in those rooms had voiced the doubts that, in private, several of them held. Arthur Schlesinger Jr., a Kennedy aide, had written a dissenting memo to the President before the invasion but said almost nothing in the meetings themselves — and later described the discussions as dominated by an atmosphere of assumed consensus. Psychologist Irving Janis used the Bay of Pigs as the founding case for his 1972 book *Victims of Groupthink*. Kennedy restructured his decision-making process afterward; the revised process ran the Cuban Missile Crisis eighteen months later.
+:::
 
 What works:
 • Silent starts: give every person three minutes to write their position before anyone speaks. Read the written positions out in turn, starting with the most junior. This breaks the social-proof loop by decoupling each person's position from the room's current trajectory.

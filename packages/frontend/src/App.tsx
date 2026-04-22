@@ -37,6 +37,7 @@ import QuizView from "./components/QuizView";
 import CoachPanel from "./components/CoachPanel";
 import ScenarioPicker from "./components/ScenarioPicker";
 import SimulationView from "./components/SimulationView";
+import CaseStudyDrillView from "./components/CaseStudyDrillView";
 import LoginPrompt from "./components/LoginPrompt";
 import SplashPage from "./components/SplashPage";
 
@@ -596,23 +597,33 @@ function AppContent() {
     const courseId = view.course;
     const scenario = findScenario(view.simulation);
     if (scenario) {
-      content = (
-        <SimulationView
-          scenario={scenario}
-          onComplete={(competencies) => {
-            setCaseStudyProgress((prev) => [
-              ...prev.filter((p) => p.scenarioId !== scenario.id),
-              {
-                scenarioId: scenario.id,
-                tierId: scenario.tierId,
-                completed: true,
-                competenciesDemonstrated: competencies,
-              },
-            ]);
-          }}
-          onBack={() => handleNavigate({ course: courseId, caseStudy: scenario.tierId })}
-        />
-      );
+      const handleScenarioComplete = (competencies: string[]) => {
+        setCaseStudyProgress((prev) => [
+          ...prev.filter((p) => p.scenarioId !== scenario.id),
+          {
+            scenarioId: scenario.id,
+            tierId: scenario.tierId,
+            completed: true,
+            competenciesDemonstrated: competencies,
+          },
+        ]);
+      };
+      const handleScenarioBack = () =>
+        handleNavigate({ course: courseId, caseStudy: scenario.tierId });
+      content =
+        scenario.mode === "drill" ? (
+          <CaseStudyDrillView
+            scenario={scenario}
+            onComplete={handleScenarioComplete}
+            onBack={handleScenarioBack}
+          />
+        ) : (
+          <SimulationView
+            scenario={scenario}
+            onComplete={handleScenarioComplete}
+            onBack={handleScenarioBack}
+          />
+        );
     }
   } else if (typeof view === "object" && "course" in view) {
     const course = findCourse(view.course);

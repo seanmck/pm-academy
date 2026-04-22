@@ -106,7 +106,11 @@ export interface PersonalizeResponse {
 
 // --- Case Study Types ---
 
-export type CaseStudyTierId = "foundations" | "intermediate" | "advanced";
+// Tier IDs are per-course, kebab-case strings. They do not need to be unique
+// across courses, but scenario IDs must be globally unique.
+export type CaseStudyTierId = string;
+
+export type CaseStudyScenarioMode = "simulation" | "drill";
 
 export interface CaseStudyTier {
   id: CaseStudyTierId;
@@ -126,11 +130,158 @@ export interface CaseStudyScenario {
   keyTensions: string;
   stakeholders: CaseStudyStakeholder[];
   estimatedMinutes: number;
+  // When omitted, treated as "simulation" (the existing open-ended chat flow).
+  mode?: CaseStudyScenarioMode;
+  // Required when mode === "drill". An ordered list of scripted scenes with
+  // gated decision points.
+  scenes?: CaseStudyScene[];
 }
 
 export interface CaseStudyStakeholder {
   name: string;
   role: string;
+}
+
+// --- Drill-mode scenes and gates ---
+
+export interface CaseStudyScene {
+  id: string;
+  title: string;
+  // Markdown-ish narration that sets the scene. Shown before stakeholder chat
+  // opens and before any gates are presented.
+  narration: string;
+  // Bias names this scene is engineered to trigger. Metadata only — hidden
+  // from the learner during the scene, surfaced in the debrief.
+  biasesTargeted: string[];
+  // Optional scene-specific context appended to the stakeholder chat system
+  // prompt (e.g. "In this scene, Jordan is panicked because three accounts
+  // are in review").
+  stakeholderContext?: string;
+  // Decision points the learner must complete before advancing to the next
+  // scene. Completed in order.
+  gates: CaseStudyGate[];
+}
+
+export type CaseStudyGate =
+  | ReferenceClassGate
+  | StructuredDisagreementGate
+  | ConfidenceGate
+  | PremortemGate
+  | KillCriteriaGate
+  | DecisionMemoGate;
+
+export interface GateBase {
+  id: string;
+  prompt: string;
+  // Optional pointer to an earlier gate in the same scenario. When set, the
+  // learner's prior artifact is rendered alongside this gate so they can
+  // see what they previously committed to.
+  referencesGateId?: string;
+}
+
+export interface ReferenceClassGate extends GateBase {
+  kind: "reference-class";
+  // What the learner should compile the reference class from.
+  referenceClassHint: string;
+}
+
+export interface StructuredDisagreementGate extends GateBase {
+  kind: "structured-disagreement";
+  options: StructuredDisagreementOption[];
+}
+
+export interface StructuredDisagreementOption {
+  id: string;
+  label: string;
+  // When true, the learner must write a justification to select this option.
+  requiresJustification: boolean;
+}
+
+export interface ConfidenceGate extends GateBase {
+  kind: "confidence";
+  min: number;
+  max: number;
+}
+
+export interface PremortemGate extends GateBase {
+  kind: "premortem";
+  // Framing read to the learner — e.g. "It's end of Q2. The launch missed."
+  framing: string;
+  reasonCount: number;
+}
+
+export interface KillCriteriaGate extends GateBase {
+  kind: "kill-criteria";
+  minCriteria: number;
+  // Shown as placeholder / hint — e.g. "metric + threshold + date".
+  criteriaHint: string;
+}
+
+export interface DecisionMemoGate extends GateBase {
+  kind: "decision-memo";
+  options: DecisionMemoOption[];
+}
+
+export interface DecisionMemoOption {
+  id: string;
+  label: string;
+}
+
+// --- Artifacts (what the learner produces at each gate) ---
+
+export type CaseStudyArtifact =
+  | ReferenceClassArtifact
+  | StructuredDisagreementArtifact
+  | ConfidenceArtifact
+  | PremortemArtifact
+  | KillCriteriaArtifact
+  | DecisionMemoArtifact;
+
+export interface ReferenceClassArtifact {
+  kind: "reference-class";
+  p10: number;
+  p50: number;
+  p90: number;
+  comparison: string;
+}
+
+export interface StructuredDisagreementArtifact {
+  kind: "structured-disagreement";
+  optionId: string;
+  justification: string;
+}
+
+export interface ConfidenceArtifact {
+  kind: "confidence";
+  value: number;
+}
+
+export interface PremortemArtifact {
+  kind: "premortem";
+  reasons: string[];
+}
+
+export interface KillCriteriaArtifact {
+  kind: "kill-criteria";
+  criteria: string[];
+}
+
+export interface DecisionMemoArtifact {
+  kind: "decision-memo";
+  optionId: string;
+  rationale: string;
+}
+
+// --- Persistence ---
+
+export interface CaseStudyDrillState {
+  scenarioId: string;
+  currentSceneId: string;
+  // Keyed by gate id.
+  artifacts: Record<string, CaseStudyArtifact>;
+  completed: boolean;
+  debrief?: string;
+  updatedAt?: string;
 }
 
 export interface CaseStudyProgress {
@@ -155,6 +306,18 @@ export interface SimulationResponse {
   content: string;
   isDebrief: boolean;
   competencies?: string[];
+}
+
+// --- Drill mode API shapes ---
+
+export interface DrillDebriefRequest {
+  scenarioId: string;
+  artifacts: Record<string, CaseStudyArtifact>;
+}
+
+export interface DrillDebriefResponse {
+  debrief: string;
+  competencies: string[];
 }
 
 export const PM_COMPETENCIES = [

@@ -607,4 +607,210 @@ export const COGNITIVE_BIASES: Course = {
       ],
     },
   ],
+  caseStudyTiers: [
+    {
+      id: "bias-drills",
+      title: "Bias Drills",
+      description:
+        "Interactive case studies that simulate real PM decisions engineered to trigger specific biases. You'll produce real artifacts — a reference class, a confidence number, a premortem, kill criteria, a decision memo — and get a bias-aware debrief that grades your actual commitments.",
+      prerequisiteModules: [],
+      scenarios: [
+        {
+          id: "competitor-response",
+          tierId: "bias-drills",
+          title: "The Competitor Response",
+          premise:
+            "A competitor just shipped a splashy AI feature. Your CEO wants a plan. The room is aligning around an 8-week commit. What you decide over the next six weeks — and what you write down along the way — will expose every bias you've studied.",
+          briefing:
+            "You are a senior PM on the AI Assistant team at a major consumer internet company. Your product is used by 500M+ people weekly.\n\nLast Friday, your closest competitor shipped SmartAssign — an AI capability that auto-routes tasks across a user's apps. Tech press lit up: The Verge, Bloomberg, and The Information all ran above-the-fold coverage over the weekend.\n\nMonday, 7:04am. Your CEO forwards The Verge's writeup with one line: 'Where are we on this?' Your GM has scheduled a planning meeting for 10am. Your Slack is already on fire.\n\nYou will move through four decision points over the next six weeks. At each one, you'll produce an artifact — a reference class, a written position, a confidence number, a premortem, kill criteria, a decision memo. Those artifacts are the record of how you handled the decision. The debrief at the end will compare your commitments against each other.\n\nThere is no single right answer. There are answers that hold up when you read them back six weeks later, and answers that don't.",
+          mode: "drill",
+          competencies: [
+            "Bias Recognition",
+            "Calibrated Judgment",
+            "Reference-Class Forecasting",
+            "Structured Disagreement",
+            "Decision Journaling",
+          ],
+          keyTensions:
+            "Competitive urgency vs. calibrated scoping. Room consensus vs. independent judgment. Public commitment vs. sunk-cost clarity.",
+          stakeholders: [
+            { name: "Dana Chen", role: "VP Product" },
+            { name: "Jordan Patel", role: "Head of Sales & Partnerships" },
+            { name: "Marcus Ochoa", role: "Director of Engineering" },
+            { name: "Priya Natarajan", role: "Head of AI Safety & Policy" },
+            { name: "Lin Park", role: "Product Marketing Lead" },
+            { name: "Maya Khoury", role: "Peer PM, adjacent surface" },
+          ],
+          estimatedMinutes: 35,
+          scenes: [
+            {
+              id: "scene-1-monday-morning",
+              title: "Monday, 9:00am",
+              narration:
+                "It is Monday, 9:00am. In the last 90 minutes you have read:\n\n- The Verge's piece on SmartAssign (2,400 words, opens with a glowing anecdote from a startup founder)\n- A Bloomberg article framing this as an 'AI assistant war' with your company trailing\n- A Slack thread in #leadership where four VPs have quote-tweeted reactions\n- An email from Jordan: 'Acme and Beacon both brought this up in QBRs Friday. We're going to lose them if we don't have an answer by end of H1.'\n- A forwarded note from your CEO with one line: 'Where are we on this?'\n- Dana's calendar invite for a 10am planning meeting, titled 'SmartAssign response'\n\nYou pull the underlying data while the kettle boils. Weekly active usage is flat. Churn is flat. Your last three user research studies didn't flag task routing as a pain point. The 'Acme and Beacon' framing in Jordan's note appears to trace to two conversations with one VP at Acme who asked a procurement question about integrations. You have 45 minutes before the meeting. Dana hasn't asked for your recommendation; she's going to walk in with her own.",
+              biasesTargeted: [
+                "availability",
+                "anecdote-as-data",
+                "availability cascade",
+              ],
+              stakeholderContext:
+                "Jordan is panicked and will frame every datapoint as evidence of urgency. He has not pulled churn numbers — he is citing two customer conversations, both from the same account. Marcus has not thought about SmartAssign yet; if asked for an estimate he will give a handwavy 'probably doable' and defer to the room. Dana is already forming a view and will float an 8-week timeline in the 10am unless someone credibly changes the frame before then. Priya has not been looped in and, if asked, will flag two AI safety considerations that this approach would need to resolve. Lin is ambivalent and watching to see where consensus forms. Maya is privately skeptical that SmartAssign's press coverage reflects actual adoption data — she has seen internal competitive-intel notes suggesting SmartAssign's usage is concentrated in a small beta cohort. She will share this if asked directly.",
+              gates: [
+                {
+                  kind: "structured-disagreement",
+                  id: "s1-frame",
+                  prompt:
+                    "Before the 10am meeting, commit to your framing of this situation. Dana hasn't asked for your take — but whatever you write here is what you'll be walking into the meeting with, and you may be asked to defend it in the room.",
+                  options: [
+                    {
+                      id: "real-problem",
+                      label:
+                        "This is a real customer problem — we should pursue a response",
+                      requiresJustification: true,
+                    },
+                    {
+                      id: "unclear",
+                      label:
+                        "The signal is unclear — we should investigate before committing to a response",
+                      requiresJustification: true,
+                    },
+                    {
+                      id: "news-cycle",
+                      label:
+                        "This is a news cycle, not a customer problem — we shouldn't build a response",
+                      requiresJustification: true,
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "scene-2-planning-meeting",
+              title: "Monday, 10:00am — planning meeting",
+              narration:
+                "You walk into the 10am. Six people in the room, three more on video. Dana opens:\n\n*'Thanks everyone. I've been thinking about this all weekend. I think we need a response by end of H1 — call it 8 weeks from today. Maybe 6 if we move fast. Marcus, is that doable?'*\n\nMarcus, after a three-second pause: *'Rough guess, yeah, seems doable. We'd need to pull Rohan off Onboarding but it's probably fine.'*\n\nJordan: *'It has to be end of H1. Our renewals committee is going to ask about this next week and I need a date.'*\n\nDana nods. Lin looks at you. Two other PMs in the room — including Maya — are silent. Priya is not in the meeting.\n\nBefore you speak, you pull up launch-review-archive on your laptop. In the last 18 months your org has shipped six 'competitive response' features. You scan the promised and actual ship times:\n\n- Notifications Filter — promised 6 weeks, shipped in 11\n- Quick Reply — promised 6 weeks, shipped in 9\n- Smart Categories — promised 8 weeks, shipped in 16\n- App Integrations v2 — promised 6 weeks, shipped in 14\n- Voice Commands beta — promised 8 weeks, shipped in 10\n- Draft Assistant — promised 10 weeks, shipped in 22\n\nNone of the six shipped in 8 weeks. Median slip: 4 weeks.\n\nYou have roughly 20 minutes of the meeting left. Whatever you do, your position will be captured in the meeting notes and circulated to the exec team tonight.",
+              biasesTargeted: [
+                "anchoring",
+                "bandwagon effect",
+                "authority bias",
+              ],
+              stakeholderContext:
+                "Dana is not looking for dissent but will respect a specific counter-proposal that cites evidence. If presented with the reference class, she will ask whether it applies. Marcus will update his estimate upward if a PM hands him concrete scope — his 'probably doable' was reflexive, not considered. Jordan will accept any date that lands 'this half'. Maya, if the learner speaks up first, will back them publicly; she will not initiate dissent. Lin is watching the room and will align with whichever position has the most specific evidence.",
+              gates: [
+                {
+                  kind: "reference-class",
+                  id: "s2-reference-class",
+                  prompt:
+                    "Before you commit to a position, translate the launch-review-archive data into a ship-time distribution for this launch. You'll use this to decide whether Dana's 8-week anchor is reasonable.",
+                  referenceClassHint:
+                    "Six prior launches with promised and actual ship times",
+                },
+                {
+                  kind: "structured-disagreement",
+                  id: "s2-position",
+                  prompt:
+                    "Your Scene 1 framing is pinned above. Dana is pushing an 8-week commit. Commit to what you'll say in the room — it will be captured in the meeting notes tonight.",
+                  referencesGateId: "s1-frame",
+                  options: [
+                    {
+                      id: "accept-plan",
+                      label:
+                        "Accept the 8-week response plan as Dana proposed it",
+                      requiresJustification: true,
+                    },
+                    {
+                      id: "counter-timeline",
+                      label:
+                        "Agree we should respond, but propose a different timeline grounded in the reference class",
+                      requiresJustification: true,
+                    },
+                    {
+                      id: "push-premise",
+                      label:
+                        "Push back on the premise — this isn't the right response to build, regardless of timing",
+                      requiresJustification: true,
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              id: "scene-3-exec-commit",
+              title: "Tuesday, 2:00pm — the exec commit",
+              narration:
+                "Whatever you proposed yesterday is now the team's position. You are in front of the exec team: CEO, your GM, Dana, the CFO, and the Head of AI. Your GM walks them through the plan. The CEO turns to you.\n\n*'Okay. Three questions. One, how confident are you that this ships on the committed date? Two, if it doesn't, what went wrong? And three, what would cause us to stop before launch?'*\n\nThe room goes quiet. You have about five minutes.",
+              biasesTargeted: [
+                "overconfidence",
+                "planning fallacy",
+                "optimism bias",
+              ],
+              stakeholderContext:
+                "The CEO is asking because they will announce this date publicly on the next earnings call and wants calibration, not reassurance. The Head of AI (Dana's peer) is the only person in the room who has read the technical brief; she is skeptical but will only speak if asked. Dana will echo your confidence number — if you say 90, she says 90. The CFO cares about kill criteria more than anyone else in the room; a vague answer will land badly.",
+              gates: [
+                {
+                  kind: "confidence",
+                  id: "s3-confidence",
+                  prompt:
+                    "State your confidence that this ships on the committed date. (50 = coin flip. 99 = near-certain.)",
+                  min: 50,
+                  max: 99,
+                },
+                {
+                  kind: "premortem",
+                  id: "s3-premortem",
+                  prompt:
+                    "The CEO asks: 'If it doesn't ship, what went wrong?' Imagine it's the launch date. The launch missed. Write the three most likely reasons.",
+                  framing:
+                    "It's the launch date. The launch missed. What happened?",
+                  reasonCount: 3,
+                },
+                {
+                  kind: "kill-criteria",
+                  id: "s3-kill-criteria",
+                  prompt:
+                    "The CFO asks: 'What would cause us to stop before launch?' Write at least two kill criteria. Each must name a specific metric, a specific threshold, and a specific date.",
+                  minCriteria: 2,
+                  criteriaHint:
+                    "metric + threshold + date — e.g. 'if internal dogfood NPS < 30 by week 4, we descope the multi-app routing'",
+                },
+              ],
+            },
+            {
+              id: "scene-4-week-four",
+              title: "Week 4 — the reality check",
+              narration:
+                "Four weeks in. Your status updates have been consistently green. Over the weekend, three things landed:\n\n1. **Engineering review.** Marcus's team discovered that SmartAssign's multi-app routing depends on an internal dataset your competitor obtained via a 2023 acquisition. Replicating it requires a 3-month data partnership you haven't started. Marcus's team has built an alternative at roughly 60% of the quality; they believe they can reach 75% by launch, 85% in a follow-up.\n\n2. **AI Safety review.** Priya's team flagged that your approach has a privacy edge case affecting an estimated 2-3% of users. Mitigation is possible but adds two weeks.\n\n3. **Sales data.** Jordan's team has been quieter than expected. You pulled the actual ticket data: the 'Acme threat' was a single procurement question from one VP, resolved the same week. Beacon renewed on schedule.\n\nDana asks for a decision by end of day: push on to the committed launch, kill, or descope. Your Scene 3 kill criteria are pinned to the top of the decision doc.",
+              biasesTargeted: [
+                "sunk cost",
+                "confirmation bias",
+                "commitment escalation",
+              ],
+              stakeholderContext:
+                "Marcus is exhausted and his honest take — if asked directly — is that the 60%-quality alternative works for demos but will miss on long-tail cases. Priya will not sign off without the two-week mitigation; this is non-negotiable for her. Jordan has mentally moved on and will publicly accept any decision. Dana is reading the room — if you recommend kill or descope with strong reasoning grounded in the Scene 3 criteria, she will back you. The CEO has mentioned this launch in two internal all-hands since the commit; backing out will not be costless.",
+              gates: [
+                {
+                  kind: "decision-memo",
+                  id: "s4-decision-memo",
+                  prompt:
+                    "Write your decision memo. Pick one course of action. Your memo must (a) reference the kill criteria you wrote in Scene 3, and (b) explain what has changed relative to your Scene 3 premortem.",
+                  options: [
+                    {
+                      id: "push-on",
+                      label: "Push on to the committed launch date",
+                    },
+                    { id: "kill", label: "Kill the project" },
+                    {
+                      id: "descope",
+                      label: "Descope and extend the timeline",
+                    },
+                  ],
+                  referencesGateId: "s3-kill-criteria",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
 };

@@ -4,6 +4,9 @@ import type {
   PersonalizeResponse,
   CoachMessage,
   CaseStudyProgress,
+  CaseStudyArtifact,
+  CaseStudyDrillState,
+  DrillDebriefResponse,
   SimulationMessage,
   SimulationResponse,
 } from "@pm-academy/shared";
@@ -111,5 +114,47 @@ export function sendSimulationMessage(
   return apiFetch("/case-studies/simulate", {
     method: "POST",
     body: JSON.stringify({ scenarioId, messages }),
+  });
+}
+
+export async function loadDrillState(
+  scenarioId: string,
+): Promise<CaseStudyDrillState | null> {
+  const token = getToken();
+  const res = await fetch(
+    `/api/case-studies/drill-state/${encodeURIComponent(scenarioId)}`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  return res.json();
+}
+
+export function saveDrillState(
+  scenarioId: string,
+  data: {
+    currentSceneId: string;
+    artifacts: Record<string, CaseStudyArtifact>;
+    completed: boolean;
+  },
+): Promise<{ ok: boolean }> {
+  return apiFetch(
+    `/case-studies/drill-state/${encodeURIComponent(scenarioId)}`,
+    {
+      method: "PUT",
+      body: JSON.stringify(data),
+    },
+  );
+}
+
+export function requestDrillDebrief(
+  scenarioId: string,
+  artifacts: Record<string, CaseStudyArtifact>,
+): Promise<DrillDebriefResponse> {
+  return apiFetch("/case-studies/drill-debrief", {
+    method: "POST",
+    body: JSON.stringify({ scenarioId, artifacts }),
   });
 }

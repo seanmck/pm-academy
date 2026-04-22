@@ -2,9 +2,10 @@ import { Router } from "express";
 import type { Request, Response } from "express";
 import Anthropic from "@anthropic-ai/sdk";
 import { pool } from "../db.js";
-import { getSimulationPrompt } from "../prompts.js";
+import { getSimulationPrompt, getDrillDebriefPrompt } from "../prompts.js";
 import { coachLimiter } from "../middleware/rateLimit.js";
 import { findScenario } from "@pm-academy/shared";
+import type { CaseStudyArtifact } from "@pm-academy/shared";
 
 const router = Router();
 
@@ -180,6 +181,225 @@ router.post(
     } catch (err) {
       console.error("Error in simulation:", err);
       res.status(500).json({ error: "Failed to get simulation response" });
+    }
+  },
+);
+
+// --- Drill-mode state persistence ---
+
+// Load the learner's current drill state (artifacts + current scene) for a
+// scenario. Returns 404 if none yet.
+router.get(
+  "/case-studies/drill-state/:scenarioId",
+  async (req: Request, res: Response) => {
+    try {
+      const { scenarioId } = req.params;
+      const result = await pool.query(
+        `SELECT current_scene_id, artifacts, completed, debrief, updated_at
+           FROM case_study_drill_state
+          WHERE user_id = $1 AND scenario_id = $2`,
+        [req.userId, scenarioId],
+      );
+      if (result.rows.length === 0) {
+        res.status(404).json({ error: "No drill state for this scenario" });
+        return;
+      }
+      const r = result.rows[0];
+      res.json({
+        scenarioId,
+        currentSceneId: r.current_scene_id,
+        artifacts: r.artifacts ?? {},
+        completed: r.completed,
+        debrief: r.debrief ?? undefined,
+        updatedAt: r.updated_at,
+      });
+    } catch (err) {
+      console.error("Error loading drill state:", err);
+      res.status(500).json({ error: "Failed to load drill state" });
+    }
+  },
+);
+
+// Upsert drill state. Called by the frontend as the learner progresses.
+router.put(
+  "/case-studies/drill-state/:scenarioId",
+  async (req: Request, res: Response) => {
+    try {
+      const { scenarioId } = req.params;
+      const { currentSceneId, artifacts, completed } = req.body as {
+        currentSceneId?: string;
+        artifacts?: Record<string, CaseStudyArtifact>;
+        completed?: boolean;
+      };
+
+      if (typeof currentSceneId !== "string" || !currentSceneId) {
+        res.status(400).json({ error: "currentSceneId is required" });
+        return;
+      }
+      if (!artifacts || typeof artifacts !== "object") {
+        res.status(400).json({ error: "artifacts object is required" });
+        return;
+      }
+
+      await pool.query(
+        `INSERT INTO case_study_drill_state
+           (user_id, scenario_id, current_scene_id, artifacts, completed, updated_at)
+         VALUES ($1, $2, $3, $4::jsonb, $5, NOW())
+         ON CONFLICT (user_id, scenario_id)
+         DO UPDATE SET
+           current_scene_id = EXCLUDED.current_scene_id,
+           artifacts = EXCLUDED.artifacts,
+           completed = EXCLUDED.completed,
+           updated_at = NOW()`,
+        [
+          req.userId,
+          scenarioId,
+          currentSceneId,
+          JSON.stringify(artifacts),
+          !!completed,
+        ],
+      );
+
+      res.json({ ok: true });
+    } catch (err) {
+      console.error("Error saving drill state:", err);
+      res.status(500).json({ error: "Failed to save drill state" });
+    }
+  },
+);
+
+// Generate a bias-aware debrief for a completed drill and persist it.
+router.post(
+  "/case-studies/drill-debrief",
+  coachLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      const { scenarioId, artifacts } = req.body as {
+        scenarioId?: string;
+        artifacts?: Record<string, CaseStudyArtifact>;
+      };
+
+      if (!scenarioId || !artifacts || typeof artifacts !== "object") {
+        res
+          .status(400)
+          .json({ error: "scenarioId and artifacts are required" });
+        return;
+      }
+
+      const scenario = findScenario(scenarioId);
+      if (!scenario) {
+        res.status(404).json({ error: "Scenario not found" });
+        return;
+      }
+      if (scenario.mode !== "drill" || !scenario.scenes) {
+        res
+          .status(400)
+          .json({ error: "Scenario is not a drill-mode scenario" });
+        return;
+      }
+
+      const systemPrompt = getDrillDebriefPrompt(
+        {
+          title: scenario.title,
+          briefing: scenario.briefing,
+          competencies: scenario.competencies,
+          scenes: scenario.scenes.map((s) => ({
+            id: s.id,
+            title: s.title,
+            narration: s.narration,
+            biasesTargeted: s.biasesTargeted,
+            gates: s.gates.map((g) => ({
+              id: g.id,
+              kind: g.kind,
+              prompt: g.prompt,
+              options:
+                g.kind === "structured-disagreement" ||
+                g.kind === "decision-memo"
+                  ? g.options.map((o) => ({ id: o.id, label: o.label }))
+                  : undefined,
+            })),
+          })),
+        },
+        artifacts,
+      );
+
+      const response = await anthropic.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 2000,
+        system: systemPrompt,
+        messages: [
+          {
+            role: "user",
+            content:
+              "Write the debrief now, following the structure in your instructions exactly.",
+          },
+        ],
+      });
+
+      const textBlock = response.content.find((b) => b.type === "text");
+      if (!textBlock || textBlock.type !== "text") {
+        res.status(500).json({ error: "No debrief from AI" });
+        return;
+      }
+
+      const fullText = textBlock.text;
+      const compMarker = "---COMPETENCIES---";
+      const compIdx = fullText.indexOf(compMarker);
+      const debriefBody =
+        compIdx >= 0 ? fullText.slice(0, compIdx).trim() : fullText.trim();
+
+      let competencies: string[] = [];
+      if (compIdx >= 0) {
+        const compSection = fullText.slice(compIdx + compMarker.length);
+        const lines = compSection
+          .split("\n")
+          .map((l) => l.trim())
+          .filter((l) => l.startsWith("-"));
+        competencies = lines
+          .map((l) => {
+            const match = l.match(/^-\s*(.+?):/);
+            return match ? match[1].trim() : "";
+          })
+          .filter(Boolean);
+      }
+
+      // Persist the debrief alongside drill state.
+      await pool.query(
+        `INSERT INTO case_study_drill_state
+           (user_id, scenario_id, current_scene_id, artifacts, completed, debrief, updated_at)
+         VALUES ($1, $2, $3, $4::jsonb, TRUE, $5, NOW())
+         ON CONFLICT (user_id, scenario_id)
+         DO UPDATE SET
+           artifacts = EXCLUDED.artifacts,
+           completed = TRUE,
+           debrief = EXCLUDED.debrief,
+           updated_at = NOW()`,
+        [
+          req.userId,
+          scenarioId,
+          scenario.scenes[scenario.scenes.length - 1].id,
+          JSON.stringify(artifacts),
+          debriefBody,
+        ],
+      );
+
+      // Also mark case_study_progress complete.
+      await pool.query(
+        `INSERT INTO case_study_progress
+           (user_id, scenario_id, tier_id, completed, competencies_demonstrated, completed_at)
+         VALUES ($1, $2, $3, TRUE, $4, NOW())
+         ON CONFLICT (user_id, scenario_id)
+         DO UPDATE SET
+           completed = TRUE,
+           competencies_demonstrated = $4,
+           completed_at = NOW()`,
+        [req.userId, scenarioId, scenario.tierId, competencies],
+      );
+
+      res.json({ debrief: debriefBody, competencies });
+    } catch (err) {
+      console.error("Error generating drill debrief:", err);
+      res.status(500).json({ error: "Failed to generate debrief" });
     }
   },
 );

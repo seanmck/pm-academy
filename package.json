@@ -7,7 +7,8 @@
     "packages/frontend"
   ],
   "scripts": {
-    "dev": "npm run dev:api & npm run dev:frontend & wait",
+    "dev": "npm run dev:shared & npm run dev:api & npm run dev:frontend & wait",
+    "dev:shared": "npm run dev --workspace=@pm-academy/shared",
     "dev:api": "npm run dev --workspace=@pm-academy/api",
     "dev:frontend": "npm run dev --workspace=@pm-academy/frontend",
     "build": "npm run build --workspace=@pm-academy/api && npm run build --workspace=@pm-academy/frontend",

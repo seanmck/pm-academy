@@ -66,7 +66,25 @@ export default function LessonView({
   const exerciseText = personalized?.exercise ?? lesson.exercise;
   const domain = profile?.domain ?? null;
 
-  // Inline parser: supports **bold** and an optional leading "Label:" auto-bold.
+  // Styled callout block types (::type ... :::). Add entries here to support new kinds.
+  const CALLOUT_STYLES: Record<
+    string,
+    { bg: string; accent: string; border: string; label?: string }
+  > = {
+    case: {
+      bg: "#F4E8D5",
+      accent: T.accentWarm,
+      border: "#E6D4B3",
+      label: "A real case",
+    },
+  };
+  const CALLOUT_DEFAULT = {
+    bg: T.paperAlt,
+    accent: T.inkLight,
+    border: T.paperRule,
+  };
+
+  // Inline parser: supports **bold**, *italic*, and an optional leading "Label:" auto-bold.
   const renderInline = (text: string, autoBoldLabel = false): React.ReactNode => {
     let working = text;
     let leadLabel: string | null = null;
@@ -86,7 +104,17 @@ export default function LessonView({
           </strong>
         );
       }
-      return <React.Fragment key={i}>{p}</React.Fragment>;
+      const subParts = p.split(/(\*[^*\n]+\*)/g);
+      return (
+        <React.Fragment key={i}>
+          {subParts.map((sp, j) => {
+            if (sp.length > 2 && sp.startsWith("*") && sp.endsWith("*")) {
+              return <em key={j}>{sp.slice(1, -1)}</em>;
+            }
+            return <React.Fragment key={j}>{sp}</React.Fragment>;
+          })}
+        </React.Fragment>
+      );
     });
     if (leadLabel) {
       return (
@@ -170,6 +198,51 @@ export default function LessonView({
           </figure>,
         );
         i++;
+        continue;
+      }
+      // Callout block: :::type [title] ... :::
+      const calloutOpen = raw.trim().match(/^:::(\w+)(?:\s+(.+))?$/);
+      if (calloutOpen && raw.trim() !== ":::") {
+        const type = calloutOpen[1];
+        const title = calloutOpen[2];
+        const style = CALLOUT_STYLES[type] ?? CALLOUT_DEFAULT;
+        const displayTitle = title ?? style.label;
+        i++;
+        const innerLines: string[] = [];
+        while (i < lines.length && lines[i].trim() !== ":::") {
+          innerLines.push(lines[i]);
+          i++;
+        }
+        if (i < lines.length) i++; // consume closing :::
+        blocks.push(
+          <aside
+            key={`callout-${blocks.length}`}
+            style={{
+              margin: "32px 0",
+              padding: "20px 28px 4px",
+              background: style.bg,
+              border: `0.5px solid ${style.border}`,
+              borderRadius: 8,
+            }}
+          >
+            {displayTitle && (
+              <div
+                style={{
+                  fontFamily: T.fontSans,
+                  fontSize: 11,
+                  letterSpacing: 1.5,
+                  textTransform: "uppercase",
+                  color: style.accent,
+                  fontWeight: 600,
+                  marginBottom: 14,
+                }}
+              >
+                {displayTitle}
+              </div>
+            )}
+            {renderLessonContent(innerLines.join("\n"))}
+          </aside>,
+        );
         continue;
       }
       // Vignette group (markdown-style blockquote, set apart with a tinted card)

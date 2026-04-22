@@ -13,6 +13,7 @@ const TIER_COLORS: Record<string, string> = {
   foundations: "#C4816E",
   intermediate: "#8DAF96",
   advanced: "#8295AD",
+  "bias-drills": "#9A7B5C",
 };
 
 export default function ScenarioPicker({

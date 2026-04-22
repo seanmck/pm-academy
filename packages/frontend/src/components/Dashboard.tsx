@@ -656,10 +656,16 @@ export default function Dashboard({
 
         {/* Module list with case study cards interleaved */}
         {course.modules.map((mod, i) => {
-          const caseStudyAfter = courseCaseStudyTiers.find(
-            (tier) =>
-              tier.prerequisiteModules[tier.prerequisiteModules.length - 1] === mod.id,
-          );
+          // Check if a case study should appear after this module. Tiers with
+          // no prerequisite modules always render after the final module.
+          const isLastModule = i === course.modules.length - 1;
+          const caseStudyAfter = courseCaseStudyTiers.find((tier) => {
+            if (tier.prerequisiteModules.length === 0) return isLastModule;
+            return (
+              tier.prerequisiteModules[tier.prerequisiteModules.length - 1] ===
+              mod.id
+            );
+          });
 
           return (
             <React.Fragment key={mod.id}>

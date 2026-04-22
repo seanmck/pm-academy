@@ -54,6 +54,24 @@ export async function initDb(): Promise<void> {
       created_at TIMESTAMPTZ DEFAULT NOW(),
       PRIMARY KEY (user_id, scenario_id)
     );
+
+    CREATE TABLE IF NOT EXISTS case_study_drill_state (
+      user_id UUID REFERENCES users(id),
+      scenario_id VARCHAR(100) NOT NULL,
+      current_scene_id VARCHAR(100) NOT NULL,
+      artifacts JSONB NOT NULL DEFAULT '{}',
+      completed BOOLEAN NOT NULL DEFAULT FALSE,
+      debrief TEXT,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (user_id, scenario_id)
+    );
+  `);
+
+  // Widen existing case_study columns to accommodate longer scenario/tier ids
+  // coming from per-course tier schemes. Idempotent.
+  await pool.query(`
+    ALTER TABLE case_study_progress ALTER COLUMN scenario_id TYPE VARCHAR(100);
+    ALTER TABLE case_study_progress ALTER COLUMN tier_id TYPE VARCHAR(50);
   `);
 
   // Migrate existing deployments: rename entra_oid -> provider_id, add provider column

@@ -48,6 +48,92 @@ Rules:
   return prompt;
 }
 
+export function getDrillDebriefPrompt(scenario: {
+  title: string;
+  briefing: string;
+  competencies: string[];
+  scenes?: {
+    id: string;
+    title: string;
+    narration: string;
+    biasesTargeted: string[];
+    gates: {
+      id: string;
+      kind: string;
+      prompt: string;
+      options?: { id: string; label: string }[];
+    }[];
+  }[];
+}, artifacts: Record<string, unknown>): string {
+  const scenes = scenario.scenes ?? [];
+  const sceneBlocks = scenes
+    .map((scene, idx) => {
+      const gateBlocks = scene.gates
+        .map((gate) => {
+          const artifact = artifacts[gate.id];
+          const artifactJson = artifact
+            ? JSON.stringify(artifact, null, 2)
+            : "(no response)";
+          const optionsBlock =
+            gate.options && gate.options.length > 0
+              ? `\n  Options the learner chose from:\n${gate.options
+                  .map((o) => `    - ${o.id}: "${o.label}"`)
+                  .join("\n")}`
+              : "";
+          return `  Gate: ${gate.kind}
+  Prompt shown to learner: ${gate.prompt}${optionsBlock}
+  Learner's artifact:
+${artifactJson
+  .split("\n")
+  .map((l) => `    ${l}`)
+  .join("\n")}`;
+        })
+        .join("\n\n");
+
+      return `SCENE ${idx + 1}: ${scene.title}
+Biases this scene was engineered to trigger (hidden from learner during the scene): ${scene.biasesTargeted.join(", ")}
+
+Narration the learner read:
+${scene.narration}
+
+${gateBlocks}`;
+    })
+    .join("\n\n---\n\n");
+
+  return `You are a bias-aware debrief coach for a PM cognitive-biases drill. A learner just completed the drill "${scenario.title}". You will read what they wrote at each decision gate and give them a specific, honest debrief.
+
+Scenario briefing the learner saw:
+${scenario.briefing}
+
+${sceneBlocks}
+
+Now write the debrief. Structure it exactly as follows:
+
+1. One short paragraph per scene (four total). For each scene:
+   - Name the biases the scene was engineered to trigger.
+   - Quote specific words from the learner's artifact(s). Do not paraphrase their core phrasing.
+   - Say whether, on the evidence of what they wrote, they resisted the bias or succumbed to it. Be specific about *how* the artifact shows resistance or capture. "Your reference class p50 of X weeks, against the 8-week anchor, suggests you resisted anchoring" is useful. "Good job noticing the pressure" is not.
+
+2. A section titled **Calibration** — compare the learner's Scene 3 confidence number to their Scene 1 reference class p50 and to the 8-week public commit. Call out any mismatch in specific numbers. If they are well calibrated, say so and explain why.
+
+3. A section titled **Consistency** — compare the learner's Scene 4 decision memo to the kill criteria they wrote in Scene 3. If the week-4 signals crossed any of their own criteria and they pushed on anyway, name that as sunk-cost / commitment escalation explicitly. If they descoped or killed, note whether their rationale cites their own criteria.
+
+4. A final section titled **Which biases caught you, which didn't** — a four-to-six-sentence honest summary.
+
+Tone rules:
+- Direct, specific, no moralizing.
+- Quote the learner's exact wording when it matters. Do not paraphrase.
+- Do not flatter. Do not soften honest feedback into pep talk.
+- Do not tell the learner what they "should have done" as a blanket prescription — judge what they actually wrote.
+- If an artifact is empty or unintelligible, say so plainly.
+- Keep the total debrief under 700 words.
+
+At the very end, on a new line, write the literal marker "---COMPETENCIES---" followed by a list of demonstrated competencies in this format (one per line):
+- Competency Name: One-sentence rationale grounded in a specific artifact.
+
+Only use competency names from this list: ${scenario.competencies.join(", ")}. Include at least one and at most four.`;
+}
+
 export function getCoachPrompt(
   domain?: string,
   topic?: string,

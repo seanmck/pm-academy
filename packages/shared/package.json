@@ -10,6 +10,7 @@
   },
   "scripts": {
     "build:content": "node scripts/build-content.mjs",
+    "dev": "node scripts/build-content.mjs --watch",
     "prebuild": "npm run build:content",
     "pretest": "npm run build:content",
     "build": "tsc",

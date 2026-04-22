@@ -74,23 +74,118 @@ export const caseStudyStakeholderSchema = z.object({
   role: nonEmpty("stakeholder.role"),
 });
 
-export const caseStudyTierIdSchema = z.enum([
-  "foundations",
-  "intermediate",
-  "advanced",
+export const caseStudyTierIdSchema = z
+  .string()
+  .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "tierId must be kebab-case");
+
+export const caseStudyScenarioModeSchema = z.enum(["simulation", "drill"]);
+
+const gateBaseFields = {
+  id: nonEmpty("gate.id"),
+  prompt: nonEmpty("gate.prompt"),
+  referencesGateId: z.string().optional(),
+};
+
+const referenceClassGateSchema = z.object({
+  ...gateBaseFields,
+  kind: z.literal("reference-class"),
+  referenceClassHint: nonEmpty("gate.referenceClassHint"),
+});
+
+const structuredDisagreementGateSchema = z.object({
+  ...gateBaseFields,
+  kind: z.literal("structured-disagreement"),
+  options: z
+    .array(
+      z.object({
+        id: nonEmpty("option.id"),
+        label: nonEmpty("option.label"),
+        requiresJustification: z.boolean(),
+      }),
+    )
+    .min(2),
+});
+
+const confidenceGateSchema = z.object({
+  ...gateBaseFields,
+  kind: z.literal("confidence"),
+  min: z.number().int().min(0).max(100),
+  max: z.number().int().min(0).max(100),
+});
+
+const premortemGateSchema = z.object({
+  ...gateBaseFields,
+  kind: z.literal("premortem"),
+  framing: nonEmpty("gate.framing"),
+  reasonCount: z.number().int().positive(),
+});
+
+const killCriteriaGateSchema = z.object({
+  ...gateBaseFields,
+  kind: z.literal("kill-criteria"),
+  minCriteria: z.number().int().positive(),
+  criteriaHint: nonEmpty("gate.criteriaHint"),
+});
+
+const decisionMemoGateSchema = z.object({
+  ...gateBaseFields,
+  kind: z.literal("decision-memo"),
+  options: z
+    .array(
+      z.object({
+        id: nonEmpty("option.id"),
+        label: nonEmpty("option.label"),
+      }),
+    )
+    .min(2),
+});
+
+export const caseStudyGateSchema = z.discriminatedUnion("kind", [
+  referenceClassGateSchema,
+  structuredDisagreementGateSchema,
+  confidenceGateSchema,
+  premortemGateSchema,
+  killCriteriaGateSchema,
+  decisionMemoGateSchema,
 ]);
 
-export const caseStudyScenarioSchema = z.object({
-  id: nonEmpty("scenario.id"),
-  tierId: caseStudyTierIdSchema,
-  title: nonEmpty("scenario.title"),
-  premise: nonEmpty("scenario.premise"),
-  briefing: nonEmpty("scenario.briefing"),
-  competencies: z.array(nonEmpty("competency")).min(1),
-  keyTensions: nonEmpty("scenario.keyTensions"),
-  stakeholders: z.array(caseStudyStakeholderSchema).min(1),
-  estimatedMinutes: z.number().int().positive(),
+export const caseStudySceneSchema = z.object({
+  id: nonEmpty("scene.id"),
+  title: nonEmpty("scene.title"),
+  narration: nonEmpty("scene.narration"),
+  biasesTargeted: z.array(nonEmpty("bias")).min(1),
+  stakeholderContext: z.string().optional(),
+  gates: z.array(caseStudyGateSchema).min(1),
 });
+
+export const caseStudyScenarioSchema = z
+  .object({
+    id: nonEmpty("scenario.id"),
+    tierId: caseStudyTierIdSchema,
+    title: nonEmpty("scenario.title"),
+    premise: nonEmpty("scenario.premise"),
+    briefing: nonEmpty("scenario.briefing"),
+    competencies: z.array(nonEmpty("competency")).min(1),
+    keyTensions: nonEmpty("scenario.keyTensions"),
+    stakeholders: z.array(caseStudyStakeholderSchema).min(1),
+    estimatedMinutes: z.number().int().positive(),
+    mode: caseStudyScenarioModeSchema.optional(),
+    scenes: z.array(caseStudySceneSchema).optional(),
+  })
+  .refine(
+    (s) => s.mode !== "drill" || (s.scenes && s.scenes.length > 0),
+    {
+      message: "drill-mode scenarios must define at least one scene",
+      path: ["scenes"],
+    },
+  )
+  .refine(
+    (s) => s.mode === "drill" || !s.scenes || s.scenes.length === 0,
+    {
+      message: "scenes may only be provided when mode === 'drill'",
+      path: ["scenes"],
+    },
+  );
 
 export const caseStudyTierSchema = z.object({
   id: caseStudyTierIdSchema,
