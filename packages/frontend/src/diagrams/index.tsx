@@ -606,7 +606,7 @@ function HistoricalPhoto({
 function MsHistory2_2() {
   return (
     <HistoricalPhoto
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Joel_spolsky_on_20_sept_2007.jpg/400px-Joel_spolsky_on_20_sept_2007.jpg"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Joel_spolsky_on_20_sept_2007.jpg?width=400"
       alt="Joel Spolsky in 2007"
       caption="Joel Spolsky, PM on the Excel team (1991–1994). His blog 'Joel on Software' spread Microsoft PM practices across the industry."
       credit="Photo: Wikimedia Commons, CC BY-SA 3.0"
@@ -618,10 +618,10 @@ function MsHistory2_2() {
 function MsHistory3_2() {
   return (
     <HistoricalPhoto
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/7_by_Steven_Sinofsky.jpg/400px-7_by_Steven_Sinofsky.jpg"
-      alt="Steven Sinofsky at the Windows 7 launch"
-      caption="Steven Sinofsky at the Windows 7 launch (2009). Before leading Windows, Sinofsky shaped PM culture as Group Program Manager and VP of Office, where his vision/spec cascade became the model for the discipline."
-      credit="Photo: Wikimedia Commons, CC BY-SA 3.0"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Windows_8_Launch_-_Steven_Sinofsky.jpg?width=400"
+      alt="Steven Sinofsky at the Windows 8 launch"
+      caption="Steven Sinofsky at the Windows 8 launch (2012). Before leading Windows, Sinofsky shaped PM culture as Group Program Manager and VP of Office, where his vision/spec cascade became the model for the discipline."
+      credit="Photo: Wikimedia Commons, CC BY 2.0"
     />
   );
 }
@@ -630,7 +630,7 @@ function MsHistory3_2() {
 function MsHistory3_3() {
   return (
     <HistoricalPhoto
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Joe_Belfiore.jpg/400px-Joe_Belfiore.jpg"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Joe_Belfiore.jpg?width=400"
       alt="Joe Belfiore presenting at MIX10"
       caption="Joe Belfiore at Microsoft's MIX10 conference (2010). At Microsoft since 1990, Belfiore introduced the Start Menu, Taskbar, and Explorer to Windows — and later led Windows Phone and Cortana."
       credit="Photo: Wikimedia Commons, CC BY 2.0"
@@ -654,7 +654,7 @@ function MsHistory4_1() {
 function MsHistory4_3() {
   return (
     <HistoricalPhoto
-      src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Satya_Nadella.jpg/400px-Satya_Nadella.jpg"
+      src="https://commons.wikimedia.org/wiki/Special:FilePath/Satya_Nadella.jpg?width=400"
       alt="Satya Nadella at LeWeb 2013"
       caption="Satya Nadella at LeWeb 2013, two months before becoming Microsoft's third CEO. His 'growth mindset' transformation reshaped the PM role."
       credit="Photo: LeWeb / Wikimedia Commons, CC BY 2.0"

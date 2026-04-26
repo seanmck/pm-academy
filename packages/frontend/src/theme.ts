@@ -1,27 +1,42 @@
+// Editorial Refined token system. Existing token names are kept (some with
+// updated values) so that screens not yet redesigned continue to render; the
+// editorial screens use the new semantic names (paperDeep, inkSoft, inkMute,
+// rule, ruleHeavy, accentSoft, fontDisplay, fontMono) directly.
 export const T = {
-  paper: "#FFFEF9",
-  paperAlt: "#F9F5EC",
-  paperRule: "#F0EBE3",
-  marginLine: "#EBD5D0",
-  ink: "#3D3530",
-  inkLight: "#6B5F55",
-  inkMuted: "#B8A89A",
-  accent: "#D4A89A",
+  paper: "#FBF7EE",
+  paperAlt: "#F3ECDB",
+  paperDeep: "#F3ECDB",
+  paperRule: "#D9CDB6",
+  rule: "#D9CDB6",
+  ruleHeavy: "#1F1A14",
+  marginLine: "#D9CDB6",
+
+  ink: "#1F1A14",
+  inkLight: "#5C4F40",
+  inkSoft: "#5C4F40",
+  inkMuted: "#9A8B79",
+  inkMute: "#9A8B79",
+
+  accent: "#A8412A",
+  accentSoft: "#E8C9BA",
+  accentDark: "#8B2E1A",
   accentWarm: "#C4956A",
-  accentDark: "#8B6F5E",
-  success: "#7A9A6E",
+
+  success: "#5C7A4E",
   successLight: "#E8F0E4",
 
-  fontSerif: "'Lora', serif",
+  fontDisplay: "'Cormorant Garamond', 'Lora', Georgia, serif",
+  fontSerif: "'Lora', Georgia, serif",
+  fontMono: "'DM Mono', 'IBM Plex Mono', ui-monospace, monospace",
   fontSans: "'DM Sans', sans-serif",
 } as const;
 
 export const MODULE_COLORS = [
-  "#C4816E", // Module 1: Muted terracotta
-  "#7B7F8E", // Module 2: Muted slate
-  "#8DAF96", // Module 3: Muted sage
-  "#C4A860", // Module 4: Muted ochre
-  "#8295AD", // Module 5: Muted steel blue
+  "#A8412A", // Module 1: editorial red
+  "#5C4F40", // Module 2: ink soft
+  "#7B7F8E", // Module 3: muted slate
+  "#8DAF96", // Module 4: muted sage
+  "#C4956A", // Module 5: muted ochre
 ];
 
 export function getModuleColor(index: number): string {
