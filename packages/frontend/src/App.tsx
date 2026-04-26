@@ -468,6 +468,7 @@ function AppContent() {
       <CatalogView
         catalog={CATALOG}
         progress={progress}
+        profile={profile}
         onNavigate={handleNavigate}
       />
     );
@@ -478,6 +479,7 @@ function AppContent() {
         isGuest={!isAuthenticated}
         progress={progress}
         personalizedContent={personalizedContent}
+        profile={profile}
         onNavigate={handleNavigate}
         onMarkComplete={handleMarkComplete}
         onOpenCoach={handleOpenCoach}

@@ -2,9 +2,8 @@ import React from "react";
 import { VIDEOS, parseLessonId, findCourse, findModule } from "@pm-academy/shared";
 import type { PersonalizedContent, CaseStudyTierId } from "@pm-academy/shared";
 import { DIAGRAMS } from "../diagrams/index";
-import { T, getModuleColor } from "../theme";
+import { T } from "../theme";
 import { toRoman } from "../utils/formatters";
-import Breadcrumb from "./Breadcrumb";
 
 type ViewState =
   | "onboarding"
@@ -21,17 +20,25 @@ interface LessonViewProps {
   isGuest: boolean;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
   personalizedContent: PersonalizedContent[];
+  profile?: { domain: string | null } | null;
   onNavigate: (view: ViewState) => void;
   onMarkComplete: (lessonId: string) => void;
   onOpenCoach: (context?: { topic?: string; exercise?: string }) => void;
 }
 
+const monoLabel: React.CSSProperties = {
+  fontFamily: T.fontMono,
+  fontSize: 10,
+  letterSpacing: 2,
+  textTransform: "uppercase",
+};
 
 export default function LessonView({
   lessonId,
   isGuest,
   progress,
   personalizedContent,
+  profile,
   onNavigate,
   onMarkComplete,
   onOpenCoach,
@@ -46,15 +53,15 @@ export default function LessonView({
   const personalized = personalizedContent.find((p) => p.lessonId === lessonId);
   const isPersonalized = !!personalized;
   const video = VIDEOS[lessonId];
-  const DiagramComponent = DIAGRAMS[lessonId];
+  const DiagramComponent: React.FC | undefined = DIAGRAMS[lessonId];
 
-  // Find next lesson
   const lessonIndex = mod.lessons.findIndex((l) => l.id === lessonId);
   const nextLesson = mod.lessons[lessonIndex + 1];
+  const lessonNumeral = toRoman(lessonIndex + 1);
 
   const contentText = personalized?.content ?? lesson.content;
   const exerciseText = personalized?.exercise ?? lesson.exercise;
-  const accentColor = getModuleColor(moduleId - 1);
+  const domain = profile?.domain ?? null;
 
   // Inline parser: supports **bold** and an optional leading "Label:" auto-bold.
   const renderInline = (text: string, autoBoldLabel = false): React.ReactNode => {
@@ -93,16 +100,21 @@ export default function LessonView({
     const lines = text.split("\n");
     const blocks: React.ReactNode[] = [];
     let i = 0;
+    let firstParagraphRendered = false;
+    let pullQuoteRendered = false;
+    let diagramRendered = false;
     const isBullet = (l: string) => l.startsWith("• ") || l.startsWith("- ");
     const isNumbered = (l: string) => /^\d+\.\s/.test(l);
-    let diagramRendered = false;
+    const isQuote = (l: string) => l.startsWith("> ");
+
     while (i < lines.length) {
       const raw = lines[i];
       if (!raw.trim()) {
         i++;
         continue;
       }
-      // Inline diagram marker
+
+      // Diagram marker
       if (raw.trim() === "[diagram]" && DiagramComponent && !diagramRendered) {
         diagramRendered = true;
         blocks.push(
@@ -111,27 +123,25 @@ export default function LessonView({
             style={{
               borderRadius: 8,
               overflow: "hidden",
-              border: `0.5px solid ${T.paperRule}`,
+              border: `0.5px solid ${T.rule}`,
               margin: "28px 0",
             }}
           >
             <DiagramComponent />
-          </div>
+          </div>,
         );
         i++;
         continue;
       }
-      // Markdown image: ![alt/caption](url)
+
+      // Markdown image
       const imgMatch = raw.trim().match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
       if (imgMatch) {
         const caption = imgMatch[1];
         blocks.push(
           <figure
             key={`img-${blocks.length}`}
-            style={{
-              margin: "28px 0",
-              textAlign: "center",
-            }}
+            style={{ margin: "28px 0", textAlign: "center" }}
           >
             <img
               src={imgMatch[2]}
@@ -146,22 +156,59 @@ export default function LessonView({
             {caption && (
               <figcaption
                 style={{
-                  fontSize: 13,
-                  color: T.inkLight,
-                  fontFamily: T.fontSans,
-                  marginTop: 8,
+                  fontFamily: T.fontSerif,
                   fontStyle: "italic",
+                  fontSize: 13,
+                  color: T.inkMute,
+                  marginTop: 8,
                 }}
               >
                 {caption}
               </figcaption>
             )}
-          </figure>
+          </figure>,
         );
         i++;
         continue;
       }
-      // Bullet group
+
+      // Pull-quote (markdown blockquote)
+      if (isQuote(raw) && !pullQuoteRendered) {
+        const quoteLines: string[] = [];
+        while (i < lines.length && isQuote(lines[i])) {
+          quoteLines.push(lines[i].slice(2));
+          i++;
+        }
+        pullQuoteRendered = true;
+        blocks.push(
+          <blockquote
+            key={`pq-${blocks.length}`}
+            style={{
+              margin: "32px 0",
+              padding: "20px 0",
+              borderTop: `2px solid ${T.ink}`,
+              borderBottom: `0.5px solid ${T.ink}`,
+            }}
+          >
+            <div
+              style={{
+                fontFamily: T.fontDisplay,
+                fontSize: 38,
+                lineHeight: 1.15,
+                fontStyle: "italic",
+                fontWeight: 500,
+                color: T.ink,
+                textWrap: "balance" as React.CSSProperties["textWrap"],
+              }}
+            >
+              “{quoteLines.join(" ")}”
+            </div>
+          </blockquote>,
+        );
+        continue;
+      }
+
+      // Bullet list
       if (isBullet(raw)) {
         const items: string[] = [];
         while (i < lines.length && isBullet(lines[i])) {
@@ -171,11 +218,7 @@ export default function LessonView({
         blocks.push(
           <ul
             key={`ul-${blocks.length}`}
-            style={{
-              margin: "0 0 1.5em",
-              paddingLeft: 0,
-              listStyle: "none",
-            }}
+            style={{ margin: "0 0 1.5em", paddingLeft: 0, listStyle: "none" }}
           >
             {items.map((it, j) => (
               <li
@@ -185,6 +228,8 @@ export default function LessonView({
                   paddingLeft: 22,
                   marginBottom: 10,
                   lineHeight: 1.75,
+                  fontSize: 17,
+                  color: T.ink,
                 }}
               >
                 <span
@@ -192,20 +237,21 @@ export default function LessonView({
                     position: "absolute",
                     left: 0,
                     top: 0,
-                    color: accentColor,
+                    color: T.accent,
                     fontWeight: 600,
                   }}
                 >
-                  {"\u25E6"}
+                  {"◦"}
                 </span>
                 {renderInline(it, true)}
               </li>
             ))}
-          </ul>
+          </ul>,
         );
         continue;
       }
-      // Numbered group
+
+      // Numbered list with italic Roman counters
       if (isNumbered(raw)) {
         const items: string[] = [];
         while (i < lines.length && isNumbered(lines[i])) {
@@ -215,48 +261,46 @@ export default function LessonView({
         blocks.push(
           <ol
             key={`ol-${blocks.length}`}
-            style={{
-              margin: "0 0 1.5em",
-              paddingLeft: 0,
-              listStyle: "none",
-              counterReset: "lesson-counter",
-            }}
+            style={{ margin: "8px 0 24px", padding: 0, listStyle: "none" }}
           >
             {items.map((it, j) => (
               <li
                 key={j}
                 style={{
                   position: "relative",
-                  paddingLeft: 40,
-                  marginBottom: 14,
-                  lineHeight: 1.75,
+                  paddingLeft: 56,
+                  marginBottom: 18,
+                  fontSize: 17,
+                  lineHeight: 1.7,
+                  color: T.ink,
                 }}
               >
                 <span
                   style={{
                     position: "absolute",
                     left: 0,
-                    top: 0,
-                    width: 28,
+                    top: 4,
+                    width: 40,
                     textAlign: "right",
-                    fontFamily: T.fontSans,
-                    fontSize: 12,
-                    letterSpacing: 1,
-                    color: accentColor,
-                    fontWeight: 600,
-                    lineHeight: "1.75em",
+                    fontFamily: T.fontDisplay,
+                    fontStyle: "italic",
+                    fontSize: 26,
+                    fontWeight: 500,
+                    color: T.accent,
+                    lineHeight: 1,
                   }}
                 >
-                  {String(j + 1).padStart(2, "0")}
+                  {toRoman(j + 1)}
                 </span>
                 {renderInline(it, true)}
               </li>
             ))}
-          </ol>
+          </ol>,
         );
         continue;
       }
-      // Subheader: short line ending in ":" (e.g. "By company stage:")
+
+      // Subhead: short line ending in ":" — italic § + Cormorant
       const trimmed = raw.trim();
       if (
         trimmed.endsWith(":") &&
@@ -264,498 +308,729 @@ export default function LessonView({
         !trimmed.slice(0, -1).includes(".")
       ) {
         blocks.push(
-          <h3
+          <div
             key={`h-${blocks.length}`}
             style={{
-              fontFamily: T.fontSans,
-              fontSize: 11,
-              letterSpacing: 1.5,
-              textTransform: "uppercase",
-              color: accentColor,
-              fontWeight: 600,
-              margin: "32px 0 14px",
-              paddingBottom: 6,
-              borderBottom: `0.5px solid ${T.paperRule}`,
+              marginTop: 36,
+              marginBottom: 14,
+              display: "flex",
+              alignItems: "baseline",
+              gap: 14,
             }}
           >
-            {trimmed.slice(0, -1)}
-          </h3>
+            <span
+              style={{
+                fontFamily: T.fontDisplay,
+                fontStyle: "italic",
+                fontSize: 28,
+                fontWeight: 500,
+                color: T.accent,
+              }}
+            >
+              §
+            </span>
+            <h2
+              style={{
+                fontFamily: T.fontDisplay,
+                fontSize: 32,
+                lineHeight: 1.05,
+                fontWeight: 500,
+                fontStyle: "italic",
+                letterSpacing: -0.5,
+                margin: 0,
+                color: T.ink,
+              }}
+            >
+              {trimmed.slice(0, -1)}
+            </h2>
+          </div>,
         );
         i++;
         continue;
       }
-      // Paragraph
+
+      // Paragraph (with dropcap on first)
+      const isFirst = !firstParagraphRendered;
+      firstParagraphRendered = true;
       blocks.push(
         <p
           key={`p-${blocks.length}`}
           style={{
-            fontSize: 15,
-            lineHeight: 1.8,
-            color: T.inkLight,
-            margin: "0 0 1.5em",
+            fontFamily: T.fontSerif,
+            fontSize: 18,
+            lineHeight: 1.75,
+            color: T.ink,
+            margin: "0 0 1.1em",
+            textWrap: "pretty" as React.CSSProperties["textWrap"],
           }}
         >
-          {renderInline(raw)}
-        </p>
+          {isFirst ? (
+            <>
+              <span
+                style={{
+                  float: "left",
+                  fontFamily: T.fontDisplay,
+                  fontSize: 96,
+                  lineHeight: 0.78,
+                  fontWeight: 600,
+                  color: T.accent,
+                  paddingRight: 12,
+                  paddingTop: 8,
+                  fontStyle: "italic",
+                }}
+              >
+                {raw[0]}
+              </span>
+              {renderInline(raw.slice(1))}
+            </>
+          ) : (
+            renderInline(raw)
+          )}
+        </p>,
       );
       i++;
     }
     return blocks;
   };
 
-  return (
-    <div style={{ background: T.paperAlt, minHeight: "100vh", padding: "40px 24px" }}>
-      {/* Responsive margin line hiding */}
-      <style>{`
-        @media (max-width: 600px) {
-          .margin-line { display: none !important; }
-        }
-      `}</style>
+  const reviseDate = "Mar '26";
+  const exerciseTopic = lesson.title;
 
-      {/* Content card */}
+  // Margin notes: render whatever applies; the column may be sparse.
+  const marginNotes: { label: string; text: string }[] = [];
+  if (DiagramComponent !== undefined) {
+    marginNotes.push({
+      label: "Figure",
+      text: `A diagram appears in this section. Consult it alongside the prose.`,
+    });
+  }
+  if (lesson.realWorldExamples && lesson.realWorldExamples.length > 0) {
+    const ex = lesson.realWorldExamples[0];
+    marginNotes.push({
+      label: "In the wild",
+      text: `${ex.company}: ${ex.takeaway}`,
+    });
+  }
+  if (nextLesson) {
+    marginNotes.push({
+      label: "Up next",
+      text: `§${toRoman(lessonIndex + 2)}. ${nextLesson.title}.`,
+    });
+  }
+
+  return (
+    <div
+      className="lesson-root"
+      style={{
+        background: T.paper,
+        color: T.ink,
+        fontFamily: T.fontSerif,
+        minHeight: "100vh",
+      }}
+    >
+      <div className="lesson-page" style={{ maxWidth: 1440, margin: "0 auto" }}>
+      {/* Folio */}
       <div
+        className="lesson-folio"
         style={{
-          maxWidth: 720,
-          margin: "0 auto",
-          background: T.paper,
-          border: `0.5px solid ${T.paperRule}`,
-          borderRadius: 12,
-          padding: "40px 40px 40px 100px",
-          position: "relative",
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr 1fr",
+          padding: "16px 16px",
+          borderBottom: `0.5px solid ${T.ink}`,
+          ...monoLabel,
+          color: T.inkSoft,
         }}
       >
-        {/* Margin line */}
         <div
-          className="margin-line"
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: 72,
-            width: 1,
-            background: T.marginLine,
-          }}
-        />
-
-        <Breadcrumb
-          segments={[
-            { label: "Catalog", onClick: () => onNavigate("catalog") },
-            { label: course.title, onClick: () => onNavigate({ course: courseId }) },
-            { label: `Module ${mod.id}`, onClick: () => onNavigate({ course: courseId, module: moduleId }) },
-            { label: lesson.title },
-          ]}
-        />
-
-        {/* Header */}
-        <div style={{ marginBottom: 32 }}>
-          <div
-            style={{
-              fontFamily: T.fontSans,
-              fontSize: 10,
-              letterSpacing: 1.5,
-              textTransform: "uppercase",
-              fontVariant: "small-caps",
-              color: getModuleColor(moduleId - 1),
-              marginBottom: 8,
-            }}
-          >
-            MODULE {toRoman(moduleId).toUpperCase()} {"\u00B7"} SECTION {toRoman(lessonIndex + 1)}
-          </div>
-          <h1
-            style={{
-              fontFamily: T.fontSerif,
-              fontSize: 24,
-              fontWeight: 500,
-              color: T.ink,
-              margin: "0 0 12px",
-            }}
-          >
-            {lesson.title}
-          </h1>
-          <div style={{ display: "flex", gap: 12 }}>
-            {isCompleted && (
-              <span
-                style={{
-                  fontFamily: T.fontSerif,
-                  fontStyle: "italic",
-                  color: T.success,
-                  fontSize: 14,
-                }}
-              >
-                reviewed {"\u2713"}
-              </span>
-            )}
-            {isPersonalized && (
-              <span
-                style={{
-                  fontFamily: T.fontSerif,
-                  fontStyle: "italic",
-                  color: T.accentWarm,
-                  fontSize: 14,
-                }}
-              >
-                tailored
-              </span>
-            )}
-          </div>
+          onClick={() => onNavigate({ course: courseId, module: moduleId })}
+          style={{ cursor: "pointer", textAlign: "left" }}
+        >
+          ← {course.title} · Module {toRoman(moduleId).toUpperCase()}
         </div>
+        <div style={{ textAlign: "center" }}>PM Academy</div>
+        <div style={{ textAlign: "right" }}>
+          Section {lessonNumeral} of {toRoman(mod.lessons.length)}
+        </div>
+      </div>
 
-        {/* Fallback: diagram at top if no [diagram] marker in content */}
-        {DiagramComponent && !contentText.includes("[diagram]") && (
-          <div
-            style={{
-              borderRadius: 8,
-              overflow: "hidden",
-              border: `0.5px solid ${T.paperRule}`,
-              marginBottom: 28,
-            }}
-          >
-            <DiagramComponent />
-          </div>
-        )}
-
-        {/* Summary */}
+      {/* Header spread */}
+      <div
+        className="lesson-header"
+        style={{
+          padding: "48px 16px 32px",
+          borderBottom: `0.5px solid ${T.ink}`,
+        }}
+      >
         <div
+          className="lesson-header-grid"
           style={{
-            borderLeft: `2px solid ${accentColor}`,
-            paddingLeft: 20,
-            marginBottom: 28,
+            display: "grid",
+            gridTemplateColumns: "260px 720px",
+            gap: 64,
+            alignItems: "end",
+            justifyContent: "start",
           }}
         >
-          <p
-            style={{
-              fontFamily: T.fontSerif,
-              fontStyle: "italic",
-              fontSize: 16,
-              lineHeight: 1.7,
-              color: T.ink,
-              margin: 0,
-            }}
-          >
-            {lesson.summary}
-          </p>
+          <div>
+            <div style={{ ...monoLabel, fontSize: 10, letterSpacing: 2.5, color: T.accent, marginBottom: 12 }}>
+              Module {toRoman(moduleId).toUpperCase()} · Section {lessonNumeral}
+            </div>
+            <div
+              className="lesson-numeral"
+              style={{
+                fontFamily: T.fontDisplay,
+                fontSize: 200,
+                lineHeight: 0.82,
+                fontWeight: 500,
+                color: T.accent,
+                fontStyle: "italic",
+                letterSpacing: -8,
+              }}
+            >
+              {lessonNumeral}.
+            </div>
+            <div style={{ ...monoLabel, fontSize: 10, letterSpacing: 2, color: T.inkMute, marginTop: 16 }}>
+              {domain ? `Tailored for ${domain.toLowerCase()}` : `${mod.title}`}
+            </div>
+          </div>
+          <div>
+            <div style={{ ...monoLabel, fontSize: 10, letterSpacing: 2, color: T.inkMute, marginBottom: 12 }}>
+              On the work
+            </div>
+            <h1
+              className="lesson-h1"
+              style={{
+                fontFamily: T.fontDisplay,
+                fontSize: "clamp(40px, 7vw, 92px)",
+                lineHeight: 0.92,
+                letterSpacing: -2.5,
+                fontWeight: 500,
+                margin: "0 0 24px",
+                textWrap: "balance" as React.CSSProperties["textWrap"],
+                color: T.ink,
+              }}
+            >
+              {lesson.title}.
+            </h1>
+            <p
+              className="lesson-deck"
+              style={{
+                fontFamily: T.fontSerif,
+                fontSize: 22,
+                lineHeight: 1.45,
+                fontStyle: "italic",
+                color: T.inkSoft,
+                margin: 0,
+                maxWidth: 640,
+                textWrap: "pretty" as React.CSSProperties["textWrap"],
+              }}
+            >
+              {lesson.summary}
+            </p>
+            <div
+              style={{
+                display: "flex",
+                gap: 14,
+                flexWrap: "wrap",
+                marginTop: 24,
+                ...monoLabel,
+                fontSize: 10,
+                letterSpacing: 1.5,
+                color: T.inkMute,
+              }}
+            >
+              <span>7 min read</span>
+              <span>·</span>
+              {isPersonalized ? (
+                <span style={{ color: T.accent }}>Tailored {domain ? `for ${domain.toLowerCase()}` : "edition"}</span>
+              ) : domain ? (
+                <span>For {domain.toLowerCase()}</span>
+              ) : null}
+              {(isPersonalized || domain) && <span>·</span>}
+              <span>Last revised {reviseDate}</span>
+              {isCompleted && (
+                <>
+                  <span>·</span>
+                  <span style={{ color: T.success }}>reviewed ✓</span>
+                </>
+              )}
+            </div>
+          </div>
         </div>
+      </div>
 
-        {/* Content */}
+      {/* Body grid */}
+      <div
+        className="lesson-body"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "260px 720px 240px",
+          gap: 64,
+          padding: "48px 16px 32px",
+          justifyContent: "start",
+        }}
+      >
+        {/* Spine */}
         <div
+          className="lesson-spine"
           style={{
-            fontFamily: T.fontSerif,
-            fontSize: 15,
-            lineHeight: 1.8,
-            color: T.inkLight,
-            marginBottom: 28,
+            ...monoLabel,
+            fontSize: 10,
+            letterSpacing: 2,
+            color: T.inkMute,
+            writingMode: "vertical-rl",
+            transform: "rotate(180deg)",
+            paddingTop: 8,
           }}
         >
+          PM Academy / Module {toRoman(moduleId).toUpperCase()} / §{lessonNumeral}
+        </div>
+
+        {/* Article column */}
+        <article className="lesson-article">
+          {/* Inline margin notes (mobile only) */}
+          {marginNotes.length > 0 && (
+            <div className="lesson-inline-notes" style={{ display: "none" }}>
+              {marginNotes.map((n, i) => (
+                <aside
+                  key={i}
+                  style={{
+                    background: T.paperDeep,
+                    padding: "14px 16px",
+                    margin: "0 0 20px",
+                    borderLeft: `2px solid ${T.accent}`,
+                  }}
+                >
+                  <div
+                    style={{
+                      ...monoLabel,
+                      fontSize: 9,
+                      letterSpacing: 1.5,
+                      color: T.accent,
+                      marginBottom: 4,
+                    }}
+                  >
+                    {n.label}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontStyle: "italic",
+                      fontSize: 14,
+                      lineHeight: 1.5,
+                      color: T.inkSoft,
+                    }}
+                  >
+                    {n.text}
+                  </div>
+                </aside>
+              ))}
+            </div>
+          )}
+
           {!isPersonalized && !personalized && !isGuest && course.supportsTailoring && (
             <div
               style={{
                 fontFamily: T.fontSerif,
                 fontStyle: "italic",
-                color: T.inkMuted,
+                color: T.inkMute,
                 fontSize: 14,
-                marginBottom: 16,
+                marginBottom: 20,
               }}
             >
               Tailored content may be preparing. This is the standard version.
             </div>
           )}
-          {renderLessonContent(contentText)}
-        </div>
 
-        {/* Real-world examples */}
-        {!isPersonalized && lesson.realWorldExamples && lesson.realWorldExamples.length > 0 && (
-          <div style={{ marginBottom: 32 }}>
+          {/* Fallback: diagram at top if no inline marker */}
+          {DiagramComponent && !contentText.includes("[diagram]") && (
             <div
               style={{
-                fontFamily: T.fontSans,
-                fontSize: 11,
-                letterSpacing: 1,
-                textTransform: "uppercase",
-                color: getModuleColor(moduleId - 1),
-                marginBottom: 16,
+                borderRadius: 8,
+                overflow: "hidden",
+                border: `0.5px solid ${T.rule}`,
+                margin: "0 0 28px",
               }}
             >
-              Real-world examples
+              <DiagramComponent />
             </div>
-            {lesson.realWorldExamples.map((ex, i) => (
+          )}
+
+          {renderLessonContent(contentText)}
+
+          {/* Real-world examples */}
+          {!isPersonalized && lesson.realWorldExamples && lesson.realWorldExamples.length > 0 && (
+            <>
+              {lesson.realWorldExamples.map((ex, i) => (
+                <div
+                  key={i}
+                  style={{
+                    background: T.paperDeep,
+                    padding: "24px 28px",
+                    marginTop: 32,
+                    borderTop: `2px solid ${T.ink}`,
+                  }}
+                >
+                  <div style={{ ...monoLabel, fontSize: 10, letterSpacing: 2.5, color: T.accent, marginBottom: 8 }}>
+                    In the wild · A note from {ex.company}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: T.fontDisplay,
+                      fontSize: 24,
+                      fontStyle: "italic",
+                      fontWeight: 500,
+                      lineHeight: 1.2,
+                      marginBottom: 10,
+                      color: T.ink,
+                    }}
+                  >
+                    {ex.title}
+                  </div>
+                  <p
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 16,
+                      lineHeight: 1.7,
+                      color: T.inkSoft,
+                      margin: 0,
+                    }}
+                  >
+                    {ex.story}
+                  </p>
+                  <p
+                    style={{
+                      fontFamily: T.fontMono,
+                      fontSize: 12,
+                      letterSpacing: 1,
+                      color: T.inkMute,
+                      fontStyle: "italic",
+                      margin: "12px 0 0",
+                      textTransform: "uppercase",
+                    }}
+                  >
+                    Takeaway · {ex.takeaway}
+                  </p>
+                </div>
+              ))}
+            </>
+          )}
+
+          {/* Exercise */}
+          {exerciseText && (
+            <div
+              style={{
+                marginTop: 48,
+                padding: "28px 0",
+                borderTop: `2px solid ${T.ink}`,
+                borderBottom: `0.5px solid ${T.ink}`,
+              }}
+            >
               <div
-                key={i}
                 style={{
-                  background: T.paperAlt,
-                  border: `0.5px solid ${T.paperRule}`,
-                  borderRadius: 8,
-                  padding: "20px 22px",
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 14,
                   marginBottom: 14,
                 }}
               >
-                <div
+                <span
                   style={{
-                    fontFamily: T.fontSans,
-                    fontSize: 10,
-                    letterSpacing: 1.2,
+                    fontFamily: T.fontMono,
+                    fontSize: 11,
+                    letterSpacing: 3,
                     textTransform: "uppercase",
-                    color: T.inkMuted,
-                    marginBottom: 6,
+                    color: T.accent,
                   }}
                 >
-                  {ex.company}
-                </div>
-                <div
+                  ✎ Exercise
+                </span>
+                <div style={{ flex: 1, height: 1, borderBottom: `0.5px dotted ${T.rule}` }} />
+                <span
                   style={{
-                    fontFamily: T.fontSerif,
-                    fontSize: 16,
-                    fontWeight: 500,
-                    color: T.ink,
-                    marginBottom: 10,
-                  }}
-                >
-                  {ex.title}
-                </div>
-                <p
-                  style={{
-                    fontFamily: T.fontSerif,
-                    fontSize: 14,
-                    lineHeight: 1.75,
-                    color: T.inkLight,
-                    margin: "0 0 12px",
-                  }}
-                >
-                  {ex.story}
-                </p>
-                <p
-                  style={{
-                    fontFamily: T.fontSerif,
-                    fontStyle: "italic",
-                    fontSize: 13,
-                    lineHeight: 1.7,
-                    color: T.inkMuted,
-                    margin: 0,
-                  }}
-                >
-                  Takeaway: {ex.takeaway}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Video */}
-        {video && (
-          <a
-            href={`https://www.youtube.com/watch?v=${video.id}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ textDecoration: "none" }}
-          >
-            <div
-              style={{
-                border: `0.5px solid ${T.paperRule}`,
-                borderRadius: 8,
-                overflow: "hidden",
-                marginBottom: 28,
-                cursor: "pointer",
-                transition: "border-color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = T.accent;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = T.paperRule;
-              }}
-            >
-              <img
-                src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
-                alt={video.title}
-                style={{
-                  width: "100%",
-                  display: "block",
-                  height: 240,
-                  objectFit: "cover",
-                }}
-              />
-              <div style={{ padding: 20 }}>
-                <div
-                  style={{
-                    fontFamily: T.fontSans,
+                    fontFamily: T.fontMono,
                     fontSize: 10,
                     letterSpacing: 1.5,
+                    color: T.inkMute,
                     textTransform: "uppercase",
-                    color: T.inkMuted,
-                    marginBottom: 6,
                   }}
                 >
-                  Recommended viewing
-                </div>
-                <div
-                  style={{
-                    fontFamily: T.fontSerif,
-                    color: T.ink,
-                    fontSize: 16,
-                    fontWeight: 500,
-                    marginBottom: 4,
-                  }}
-                >
-                  {video.title}
-                </div>
-                <div
-                  style={{
-                    fontFamily: T.fontSerif,
-                    fontStyle: "italic",
-                    color: T.inkMuted,
-                    fontSize: 13,
-                    marginBottom: 10,
-                  }}
-                >
-                  {video.source}
-                </div>
-                <span style={{ color: T.accentDark, fontFamily: T.fontSerif, fontSize: 14 }}>
-                  Watch on YouTube {"\u2197"}
+                  ~15 min · Discuss with your tutor
                 </span>
               </div>
+              <p
+                style={{
+                  fontFamily: T.fontSerif,
+                  fontSize: 17,
+                  lineHeight: 1.7,
+                  color: T.ink,
+                  margin: 0,
+                  fontStyle: "italic",
+                }}
+              >
+                {exerciseText}
+              </p>
+              <div
+                className="lesson-exercise-cta"
+                style={{ display: "flex", gap: 24, marginTop: 18, flexWrap: "wrap" }}
+              >
+                <button
+                  onClick={() =>
+                    onOpenCoach({ topic: exerciseTopic, exercise: exerciseText })
+                  }
+                  style={{
+                    fontFamily: T.fontMono,
+                    fontSize: 11,
+                    letterSpacing: 1.8,
+                    textTransform: "uppercase",
+                    background: T.ink,
+                    color: T.paper,
+                    border: "none",
+                    padding: "12px 22px",
+                    cursor: "pointer",
+                  }}
+                >
+                  Discuss with your tutor →
+                </button>
+                <button
+                  style={{
+                    fontFamily: T.fontMono,
+                    fontSize: 11,
+                    letterSpacing: 1.8,
+                    textTransform: "uppercase",
+                    background: "transparent",
+                    color: T.ink,
+                    border: `0.5px solid ${T.ink}`,
+                    padding: "12px 22px",
+                    cursor: "pointer",
+                  }}
+                >
+                  Save for later
+                </button>
+              </div>
             </div>
-          </a>
-        )}
+          )}
 
-        {/* Exercise */}
-        {exerciseText && (
-        <div
-          style={{
-            borderLeft: `2px solid ${T.accent}`,
-            paddingLeft: 20,
-            marginBottom: 32,
-          }}
-        >
+          {/* Footer rail */}
           <div
             style={{
-              fontFamily: T.fontSans,
-              fontSize: 11,
-              letterSpacing: 1,
-              textTransform: "uppercase",
-              color: T.accent,
-              marginBottom: 12,
+              marginTop: 36,
+              paddingTop: 18,
+              borderTop: `0.5px solid ${T.rule}`,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 16,
+              flexWrap: "wrap",
             }}
           >
-            Exercise
-          </div>
-          <p
-            style={{
-              fontFamily: T.fontSerif,
-              color: T.inkLight,
-              fontSize: 14,
-              lineHeight: 1.7,
-              marginBottom: 16,
-            }}
-          >
-            {exerciseText}
-          </p>
-          <span
-            onClick={() =>
-              onOpenCoach({ topic: lesson.title, exercise: exerciseText })
-            }
-            style={{
-              fontFamily: T.fontSerif,
-              color: T.accentDark,
-              fontSize: 14,
-              cursor: "pointer",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.textDecoration = "underline";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.textDecoration = "none";
-            }}
-          >
-            Discuss with your tutor {"\u2192"}
-          </span>
-        </div>
-        )}
-
-        {/* Bottom navigation */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <div>
             {isCompleted ? (
               <span
                 style={{
                   fontFamily: T.fontSerif,
                   fontStyle: "italic",
+                  fontSize: 15,
                   color: T.success,
-                  fontSize: 14,
                 }}
               >
-                reviewed {"\u2713"}
+                reviewed ✓
               </span>
             ) : (
               <button
                 onClick={() => onMarkComplete(lessonId)}
                 style={{
-                  background: T.paperAlt,
-                  border: `0.5px solid ${T.paperRule}`,
-                  borderRadius: 8,
-                  padding: "10px 20px",
                   fontFamily: T.fontSerif,
-                  color: T.inkLight,
-                  fontSize: 14,
+                  fontSize: 15,
+                  fontStyle: "italic",
+                  color: T.inkSoft,
+                  background: "transparent",
+                  border: `0.5px solid ${T.rule}`,
+                  padding: "10px 18px",
                   cursor: "pointer",
-                  transition: "border-color 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = T.accent;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = T.paperRule;
+                  borderRadius: 2,
                 }}
               >
-                Mark as reviewed
+                Mark as reviewed ✓
               </button>
             )}
-          </div>
-          <div>
             {nextLesson ? (
               <span
                 onClick={() => onNavigate({ course: courseId, lesson: nextLesson.id })}
                 style={{
                   fontFamily: T.fontSerif,
-                  color: T.accentDark,
-                  fontSize: 14,
+                  fontSize: 16,
+                  color: T.accent,
+                  fontStyle: "italic",
                   cursor: "pointer",
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.textDecoration = "underline";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.textDecoration = "none";
-                }}
               >
-                Next section {"\u2192"}
+                Next · §{toRoman(lessonIndex + 2)}. {nextLesson.title} →
               </span>
             ) : (
               <span
                 onClick={() => onNavigate({ course: courseId, module: moduleId })}
                 style={{
                   fontFamily: T.fontSerif,
-                  color: T.accentDark,
-                  fontSize: 14,
+                  fontSize: 16,
+                  color: T.accent,
+                  fontStyle: "italic",
                   cursor: "pointer",
                 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.textDecoration = "underline";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.textDecoration = "none";
-                }}
               >
-                Back to module {"\u2192"}
+                Back to module →
               </span>
             )}
           </div>
-        </div>
+        </article>
+
+        {/* Margin notes column */}
+        <aside
+          className="lesson-aside"
+          style={{
+            position: "relative",
+            borderLeft: `0.5px solid ${T.rule}`,
+            paddingLeft: 24,
+            paddingTop: 8,
+          }}
+        >
+          {marginNotes.map((n, i) => (
+            <div key={i} style={{ marginBottom: 32 }}>
+              <div
+                style={{
+                  ...monoLabel,
+                  fontSize: 9,
+                  letterSpacing: 2,
+                  color: T.accent,
+                  marginBottom: 6,
+                }}
+              >
+                {n.label}
+              </div>
+              <div
+                style={{
+                  fontFamily: T.fontSerif,
+                  fontSize: 14,
+                  fontStyle: "italic",
+                  lineHeight: 1.55,
+                  color: T.inkSoft,
+                  textWrap: "pretty" as React.CSSProperties["textWrap"],
+                }}
+              >
+                {n.text}
+              </div>
+            </div>
+          ))}
+
+          {video && (
+            <div
+              style={{
+                marginTop: marginNotes.length > 0 ? 16 : 0,
+                paddingTop: marginNotes.length > 0 ? 16 : 0,
+                borderTop: marginNotes.length > 0 ? `0.5px solid ${T.rule}` : "none",
+              }}
+            >
+              <div style={{ ...monoLabel, fontSize: 9, letterSpacing: 2, color: T.accent, marginBottom: 8 }}>
+                ▸ Recommended viewing
+              </div>
+              <a
+                href={`https://www.youtube.com/watch?v=${video.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                <div
+                  style={{
+                    background: T.paperDeep,
+                    padding: 14,
+                    transition: "outline 200ms ease",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.outline = `1px solid ${T.accent}`;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.outline = "none";
+                  }}
+                >
+                  <img
+                    src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
+                    alt={video.title}
+                    style={{
+                      width: "100%",
+                      display: "block",
+                      height: 92,
+                      objectFit: "cover",
+                      marginBottom: 10,
+                    }}
+                  />
+                  <div
+                    style={{
+                      fontFamily: T.fontDisplay,
+                      fontSize: 17,
+                      fontWeight: 500,
+                      lineHeight: 1.2,
+                      marginBottom: 4,
+                      color: T.ink,
+                    }}
+                  >
+                    {video.title}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: T.fontSerif,
+                      fontSize: 12,
+                      fontStyle: "italic",
+                      color: T.inkMute,
+                    }}
+                  >
+                    {video.source}
+                  </div>
+                </div>
+              </a>
+            </div>
+          )}
+        </aside>
       </div>
+
+      {/* Colophon */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          padding: "12px 16px 24px",
+          ...monoLabel,
+          fontSize: 10,
+          letterSpacing: 2,
+          color: T.inkMute,
+        }}
+      >
+        <span>PM Academy</span>
+        <span>· · ·</span>
+        <span>End of section</span>
+      </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          .lesson-folio { padding: 12px 24px !important; font-size: 9px !important; }
+          .lesson-folio > div:nth-child(2) { display: none; }
+          .lesson-header { padding: 32px 24px 24px !important; }
+          .lesson-header-grid { grid-template-columns: 1fr !important; gap: 16px !important; align-items: start !important; }
+          .lesson-numeral { font-size: 120px !important; }
+          .lesson-body { grid-template-columns: 1fr !important; gap: 24px !important; padding: 32px 24px !important; }
+          .lesson-spine { display: none !important; }
+          .lesson-aside { display: none !important; }
+          .lesson-inline-notes { display: block !important; }
+        }
+        @media (max-width: 640px) {
+          .lesson-folio { padding: 10px 18px !important; }
+          .lesson-header { padding: 24px 20px 20px !important; }
+          .lesson-numeral { font-size: 96px !important; }
+          .lesson-h1 { font-size: 38px !important; line-height: 1 !important; letter-spacing: -1 !important; }
+          .lesson-deck { font-size: 16px !important; }
+          .lesson-body { padding: 24px 20px !important; }
+          .lesson-exercise-cta button { flex: 1; }
+        }
+      `}</style>
     </div>
   );
 }
