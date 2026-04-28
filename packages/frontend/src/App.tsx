@@ -590,7 +590,12 @@ function AppContent() {
   return (
     <>
       <AuthBar />
-      {content}
+      <div className="app-content">{content}</div>
+      <style>{`
+        @media (max-width: 1792px) {
+          .app-content { padding-top: 40px; }
+        }
+      `}</style>
       {!inSimulation && !coachOpen && (
         <div
           onClick={() => handleOpenCoach()}
