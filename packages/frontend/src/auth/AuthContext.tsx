@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { PublicClientApplication } from "@azure/msal-browser";
 import { msalConfig, loginRequest } from "./msalConfig";
+import { setAuthState, resetUser } from "../analytics/posthog";
 
 const AUTH_DISABLED = import.meta.env.VITE_AUTH_DISABLED === "true";
 const GITHUB_CLIENT_ID = import.meta.env.VITE_GITHUB_CLIENT_ID;
@@ -87,6 +88,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (AUTH_DISABLED) return true;
     return localStorage.getItem(ENTERED_KEY) === "true";
   });
+
+  // Stamp every captured event with the current auth state.
+  useEffect(() => {
+    if (status === "loading") return;
+    setAuthState(status === "guest");
+  }, [status]);
 
   // Initialize: check existing token or GitHub callback
   useEffect(() => {
@@ -197,6 +204,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
     setHasEntered(false);
     setStatus("guest");
+    resetUser();
     // Clear MSAL cache
     if (msalInstance) {
       msalInstance.clearCache();

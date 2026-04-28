@@ -21,6 +21,11 @@ export function identifyUser(userId: string, properties?: Record<string, unknown
   posthog.identify(userId, properties);
 }
 
+export function setAuthState(isGuest: boolean) {
+  if (!initialized) return;
+  posthog.register({ is_guest: isGuest });
+}
+
 export function resetUser() {
   if (!initialized) return;
   posthog.reset();
