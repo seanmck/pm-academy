@@ -1,7 +1,7 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
 import Anthropic from "@anthropic-ai/sdk";
-import { findLesson } from "@pm-academy/shared";
+import { findCourse, findLesson } from "@pm-academy/shared";
 import { pool } from "../db.js";
 import { getPersonalizationPrompt } from "../prompts.js";
 import { personalizeLimiter } from "../middleware/rateLimit.js";
@@ -42,6 +42,16 @@ router.post(
         return;
       }
 
+      // Gate by course tailoring policy
+      const courseId = lessonId.split(":")[0];
+      const course = findCourse(courseId);
+      if (!course || !course.supportsTailoring) {
+        res
+          .status(400)
+          .json({ error: "This course does not support tailoring" });
+        return;
+      }
+
       // Get user's domain
       const profileResult = await pool.query(
         "SELECT domain FROM profiles WHERE user_id = $1",
@@ -60,7 +70,7 @@ router.post(
       // Call Anthropic
       const message = await anthropic.messages.create({
         model: "claude-sonnet-4-20250514",
-        max_tokens: 1000,
+        max_tokens: 2000,
         system: getPersonalizationPrompt(domain),
         messages: [
           {
@@ -76,10 +86,27 @@ router.post(
         return;
       }
 
-      const parsed = JSON.parse(textBlock.text) as {
-        content: string;
-        exercise: string;
-      };
+      let parsed: { content: string; exercise: string };
+      try {
+        parsed = JSON.parse(textBlock.text) as {
+          content: string;
+          exercise: string;
+        };
+      } catch (parseErr) {
+        console.error(
+          "Failed to parse personalization JSON for",
+          lessonId,
+          "stop_reason:",
+          message.stop_reason,
+          "response (truncated):",
+          textBlock.text.slice(0, 500),
+          parseErr,
+        );
+        res
+          .status(500)
+          .json({ error: "Failed to parse AI response" });
+        return;
+      }
 
       // Save to database
       await pool.query(

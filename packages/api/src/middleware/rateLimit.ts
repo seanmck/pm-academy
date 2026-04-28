@@ -14,11 +14,11 @@ export const coachLimiter = rateLimit({
 
 export const personalizeLimiter = rateLimit({
   windowMs: 24 * 60 * 60 * 1000, // 1 day
-  max: 20,
+  max: 75,
   keyGenerator: (req: Request) => req.userId || req.ip || "unknown",
   standardHeaders: true,
   legacyHeaders: false,
   message: {
-    error: "Too many personalization requests. Limit is 20 per day. Please try again later.",
+    error: "Too many personalization requests. Limit is 75 per day. Please try again later.",
   },
 });
