@@ -67,11 +67,35 @@ router.post(
         return;
       }
 
-      // Call Anthropic
+      // Call Anthropic with a tool that forces structured output
       const message = await anthropic.messages.create({
         model: "claude-sonnet-4-20250514",
-        max_tokens: 2000,
+        max_tokens: 4000,
         system: getPersonalizationPrompt(domain),
+        tools: [
+          {
+            name: "submit_personalized_content",
+            description:
+              "Submit the rewritten lesson content and exercise tailored to the user's domain.",
+            input_schema: {
+              type: "object",
+              properties: {
+                content: {
+                  type: "string",
+                  description:
+                    "The rewritten lesson content in markdown, tailored to the user's domain.",
+                },
+                exercise: {
+                  type: "string",
+                  description:
+                    "The rewritten exercise tailored to the user's domain.",
+                },
+              },
+              required: ["content", "exercise"],
+            },
+          },
+        ],
+        tool_choice: { type: "tool", name: "submit_personalized_content" },
         messages: [
           {
             role: "user",
@@ -80,33 +104,32 @@ router.post(
         ],
       });
 
-      const textBlock = message.content.find((b) => b.type === "text");
-      if (!textBlock || textBlock.type !== "text") {
-        res.status(500).json({ error: "No text response from AI" });
-        return;
-      }
-
-      let parsed: { content: string; exercise: string };
-      try {
-        parsed = JSON.parse(textBlock.text) as {
-          content: string;
-          exercise: string;
-        };
-      } catch (parseErr) {
+      const toolUse = message.content.find((b) => b.type === "tool_use");
+      if (!toolUse || toolUse.type !== "tool_use") {
         console.error(
-          "Failed to parse personalization JSON for",
+          "Expected tool_use response for",
           lessonId,
           "stop_reason:",
           message.stop_reason,
-          "response (truncated):",
-          textBlock.text.slice(0, 500),
-          parseErr,
+          "content blocks:",
+          message.content.map((b) => b.type),
         );
-        res
-          .status(500)
-          .json({ error: "Failed to parse AI response" });
+        res.status(500).json({ error: "Unexpected AI response shape" });
         return;
       }
+
+      const input = toolUse.input as { content?: unknown; exercise?: unknown };
+      if (typeof input.content !== "string" || typeof input.exercise !== "string") {
+        console.error(
+          "Tool input missing required fields for",
+          lessonId,
+          "input keys:",
+          Object.keys(input ?? {}),
+        );
+        res.status(500).json({ error: "AI response missing required fields" });
+        return;
+      }
+      const parsed = { content: input.content, exercise: input.exercise };
 
       // Save to database
       await pool.query(
