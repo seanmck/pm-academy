@@ -219,6 +219,9 @@ function AppContent() {
   const [personalizedContent, setPersonalizedContent] = useState<
     PersonalizedContent[]
   >([]);
+  const [personalizationStatus, setPersonalizationStatus] = useState<
+    Record<string, "pending" | "failed">
+  >({});
   const [caseStudyProgress, setCaseStudyProgress] = useState<CaseStudyProgress[]>([]);
   const [coachOpen, setCoachOpen] = useState(false);
   const [coachContext, setCoachContext] = useState<
@@ -340,15 +343,22 @@ function AppContent() {
       setPersonalizedCourses((prev) => new Set(prev).add(courseId));
       course.modules.forEach((mod) => {
         mod.lessons.forEach((lesson) => {
+          setPersonalizationStatus((prev) => ({ ...prev, [lesson.id]: "pending" }));
           personalizeLesson(lesson.id)
             .then((res) => {
               setPersonalizedContent((prev) => [
                 ...prev.filter((c) => c.lessonId !== lesson.id),
                 { lessonId: lesson.id, content: res.content, exercise: res.exercise },
               ]);
+              setPersonalizationStatus((prev) => {
+                const next = { ...prev };
+                delete next[lesson.id];
+                return next;
+              });
             })
             .catch((err) => {
               console.error("Personalization failed for", lesson.id, err);
+              setPersonalizationStatus((prev) => ({ ...prev, [lesson.id]: "failed" }));
             });
         });
       });
@@ -499,6 +509,7 @@ function AppContent() {
         isGuest={!isAuthenticated}
         progress={progress}
         personalizedContent={personalizedContent}
+        personalizationStatus={personalizationStatus}
         profile={profile}
         onNavigate={handleNavigate}
         onMarkComplete={handleMarkComplete}

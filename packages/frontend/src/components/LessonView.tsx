@@ -20,6 +20,7 @@ interface LessonViewProps {
   isGuest: boolean;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
   personalizedContent: PersonalizedContent[];
+  personalizationStatus: Record<string, "pending" | "failed">;
   profile?: { domain: string | null } | null;
   onNavigate: (view: ViewState) => void;
   onMarkComplete: (lessonId: string) => void;
@@ -38,6 +39,7 @@ export default function LessonView({
   isGuest,
   progress,
   personalizedContent,
+  personalizationStatus,
   profile,
   onNavigate,
   onMarkComplete,
@@ -52,6 +54,7 @@ export default function LessonView({
   const isCompleted = progress[lessonId]?.completed;
   const personalized = personalizedContent.find((p) => p.lessonId === lessonId);
   const isPersonalized = !!personalized;
+  const tailoringState = personalizationStatus[lessonId];
   const video = VIDEOS[lessonId];
   const DiagramComponent: React.FC | undefined = DIAGRAMS[lessonId];
 
@@ -622,7 +625,7 @@ export default function LessonView({
             </div>
           )}
 
-          {!isPersonalized && !personalized && !isGuest && course.supportsTailoring && (
+          {!isPersonalized && !isGuest && course.supportsTailoring && tailoringState === "pending" && (
             <div
               style={{
                 fontFamily: T.fontSerif,
@@ -632,7 +635,21 @@ export default function LessonView({
                 marginBottom: 20,
               }}
             >
-              Tailored content may be preparing. This is the standard version.
+              Tailoring this lesson for your role…
+            </div>
+          )}
+
+          {!isPersonalized && !isGuest && course.supportsTailoring && tailoringState === "failed" && (
+            <div
+              style={{
+                fontFamily: T.fontSerif,
+                fontStyle: "italic",
+                color: T.inkMute,
+                fontSize: 14,
+                marginBottom: 20,
+              }}
+            >
+              Tailoring failed for this lesson. Showing the standard version.
             </div>
           )}
 
