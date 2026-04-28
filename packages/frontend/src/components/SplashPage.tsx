@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { CATALOG } from "@pm-academy/shared";
 import { T, getModuleColor } from "../theme";
@@ -7,6 +7,10 @@ import { trackEvent } from "../analytics/posthog";
 export default function SplashPage() {
   const { loginWithMicrosoft, loginWithGitHub, enterAsGuest } = useAuth();
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    trackEvent("splash_viewed");
+  }, []);
 
   const handleMicrosoft = async () => {
     trackEvent("sign_in_clicked", { provider: "microsoft", location: "splash" });
