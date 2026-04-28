@@ -253,6 +253,21 @@ function AppContent() {
   // Track page views on navigation
   useEffect(() => {
     trackPageView(viewToPath(view));
+    if (typeof view === "object") {
+      if ("lesson" in view) {
+        trackEvent("lesson_opened", {
+          lessonId: view.lesson,
+          courseId: view.course,
+        });
+      } else if (
+        !("module" in view) &&
+        !("quiz" in view) &&
+        !("caseStudy" in view) &&
+        !("simulation" in view)
+      ) {
+        trackEvent("course_opened", { courseId: view.course });
+      }
+    }
   }, [view]);
 
   useEffect(() => {
