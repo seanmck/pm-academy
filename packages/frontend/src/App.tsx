@@ -147,6 +147,7 @@ function AuthBar() {
           <div
             onClick={async () => {
               setShowMenu(false);
+              trackEvent("sign_in_clicked", { provider: "microsoft", location: "authbar" });
               try { await loginWithMicrosoft(); } catch { /* handled in context */ }
             }}
             style={{
@@ -174,6 +175,7 @@ function AuthBar() {
           <div
             onClick={() => {
               setShowMenu(false);
+              trackEvent("sign_in_clicked", { provider: "github", location: "authbar" });
               loginWithGitHub();
             }}
             style={{
@@ -397,6 +399,7 @@ function AppContent() {
 
   const requireAuth = useCallback((feature: string): boolean => {
     if (isAuthenticated) return false;
+    trackEvent("login_prompt_shown", { feature });
     setLoginPromptFeature(feature);
     setLoginPromptOpen(true);
     return true;
