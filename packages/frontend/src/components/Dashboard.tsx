@@ -2,7 +2,6 @@ import React from "react";
 import { quizKey } from "@pm-academy/shared";
 import type {
   Course,
-  PersonalizedContent,
   CaseStudyProgress,
   CaseStudyTierId,
   Module,
@@ -25,8 +24,6 @@ interface DashboardProps {
   course: Course;
   profile: { domain: string | null } | null;
   progress: Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>;
-  personalizedContent: PersonalizedContent[];
-  personalizingCount: number;
   caseStudyProgress: CaseStudyProgress[];
   onNavigate: (view: ViewState) => void;
   onChangeDomain?: () => void;
@@ -411,7 +408,6 @@ export default function Dashboard({
   course,
   profile,
   progress,
-  personalizingCount,
   caseStudyProgress,
   onNavigate,
   onChangeDomain,
@@ -423,7 +419,6 @@ export default function Dashboard({
   const completedLessons = Object.entries(progress).filter(
     ([id, p]) => p.completed && courseLessonIds.has(id),
   ).length;
-  const personalizing = profile?.domain && personalizingCount < totalLessons;
   const quizzesDone = course.modules.filter(
     (mod) => progress[quizKey(course.id, mod.id)]?.quizScore != null,
   ).length;
@@ -548,20 +543,6 @@ export default function Dashboard({
             >
               {course.description}
             </p>
-
-            {personalizing && (
-              <div
-                style={{
-                  fontFamily: T.fontSerif,
-                  fontSize: 14,
-                  fontStyle: "italic",
-                  color: T.inkMute,
-                  marginBottom: 16,
-                }}
-              >
-                Tailoring your syllabus — {personalizingCount} of {totalLessons} sections prepared.
-              </div>
-            )}
 
             {/* Progress block */}
             <div
