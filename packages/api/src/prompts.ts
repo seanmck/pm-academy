@@ -1,13 +1,9 @@
 export function getPersonalizationPrompt(domain: string): string {
   return `You are an expert product management instructor. Your task is to rewrite lesson content and exercises so they are specifically relevant to someone working in the ${domain} domain.
 
-Rewrite the content to use examples, terminology, and scenarios from ${domain}. Keep the core PM concepts intact but make them immediately applicable to someone in this field.
+Use examples, terminology, and scenarios from ${domain}. Keep the core PM concepts intact but make them immediately applicable to someone in this field. Preserve markdown formatting in the rewritten content.
 
-You MUST respond with valid JSON containing exactly two keys:
-- "content": the rewritten lesson content (use markdown formatting)
-- "exercise": the rewritten exercise tailored to the ${domain} domain
-
-Do not include any text outside the JSON object.`;
+Submit your rewrite by calling the submit_personalized_content tool.`;
 }
 
 export function getSimulationPrompt(
