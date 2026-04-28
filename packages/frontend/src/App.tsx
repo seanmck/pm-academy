@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { useAuth } from "./auth/AuthContext";
 import {
   getProfile,
@@ -219,6 +219,10 @@ function AppContent() {
   const [personalizedContent, setPersonalizedContent] = useState<
     PersonalizedContent[]
   >([]);
+  const personalizedContentRef = useRef<PersonalizedContent[]>([]);
+  useEffect(() => {
+    personalizedContentRef.current = personalizedContent;
+  }, [personalizedContent]);
   const [personalizationStatus, setPersonalizationStatus] = useState<
     Record<string, "pending" | "failed">
   >({});
@@ -340,9 +344,16 @@ function AppContent() {
       if (personalizedCourses.has(courseId)) return;
       const course = findCourse(courseId);
       if (!course || !course.supportsTailoring) return;
+      // Skip lessons we already have cached content for (loaded from
+      // /api/personalized at app init) so we don't burn rate-limit budget
+      // on every page refresh.
+      const cachedLessonIds = new Set(
+        personalizedContentRef.current.map((c) => c.lessonId)
+      );
       setPersonalizedCourses((prev) => new Set(prev).add(courseId));
       course.modules.forEach((mod) => {
         mod.lessons.forEach((lesson) => {
+          if (cachedLessonIds.has(lesson.id)) return;
           setPersonalizationStatus((prev) => ({ ...prev, [lesson.id]: "pending" }));
           personalizeLesson(lesson.id)
             .then((res) => {
@@ -367,11 +378,20 @@ function AppContent() {
   );
 
   const handleOnboardingComplete = useCallback((domain: string) => {
+    const previousDomain = profile?.domain;
+    if (previousDomain && previousDomain !== domain) {
+      // Backend deletes personalized_content rows on domain change
+      // (see profile.ts). Mirror that locally so the next course visit
+      // re-fetches fresh content for the new domain.
+      setPersonalizedContent([]);
+      setPersonalizedCourses(new Set());
+      setPersonalizationStatus({});
+    }
     setProfile({ domain: domain || null });
     identifyUser("profile", { domain, provider: user?.provider });
     trackEvent("onboarding_completed", { domain });
     setView("catalog");
-  }, [user]);
+  }, [user, profile]);
 
   const handleMarkComplete = useCallback(async (lessonId: string) => {
     if (isAuthenticated) {
