@@ -104,7 +104,7 @@ function TitlePlate({ domain }: { domain: string | null }) {
             paddingBottom: 14,
           }}
         >
-          Six courses on the craft of product management — fundamentals, case studies, and exercises.
+          Courses on the craft of product management — fundamentals, case studies, and exercises.
         </div>
       </div>
     </div>
