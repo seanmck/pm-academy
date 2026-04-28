@@ -336,7 +336,7 @@ function AppContent() {
     (courseId: string) => {
       if (personalizedCourses.has(courseId)) return;
       const course = findCourse(courseId);
-      if (!course) return;
+      if (!course || !course.supportsTailoring) return;
       setPersonalizedCourses((prev) => new Set(prev).add(courseId));
       course.modules.forEach((mod) => {
         mod.lessons.forEach((lesson) => {
@@ -347,7 +347,9 @@ function AppContent() {
                 { lessonId: lesson.id, content: res.content, exercise: res.exercise },
               ]);
             })
-            .catch(() => {});
+            .catch((err) => {
+              console.error("Personalization failed for", lesson.id, err);
+            });
         });
       });
     },
