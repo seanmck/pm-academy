@@ -510,7 +510,7 @@ export default function LessonView({
                 color: T.ink,
               }}
             >
-              {lesson.title}.
+              {lesson.title}
             </h1>
             <p
               className="lesson-deck"
@@ -541,12 +541,6 @@ export default function LessonView({
             >
               <span>7 min read</span>
               <span>·</span>
-              {isPersonalized ? (
-                <span style={{ color: T.accent }}>Tailored {domain ? `for ${domain.toLowerCase()}` : "edition"}</span>
-              ) : domain ? (
-                <span>For {domain.toLowerCase()}</span>
-              ) : null}
-              {(isPersonalized || domain) && <span>·</span>}
               <span>Last revised {reviseDate}</span>
               {isCompleted && (
                 <>
