@@ -8,6 +8,7 @@ import {
   saveCaseStudyProgress,
 } from "../services/api";
 import { T } from "../theme";
+import { trackEvent } from "../analytics/posthog";
 
 interface SimulationViewProps {
   scenario: CaseStudyScenario;
@@ -48,6 +49,10 @@ export default function SimulationView({
   }, [messages, loading]);
 
   const handleBeginSimulation = async () => {
+    trackEvent("simulation_started", {
+      scenarioId: scenario.id,
+      tierId: scenario.tierId,
+    });
     setPhase("simulation");
     setLoading(true);
 
@@ -139,6 +144,13 @@ export default function SimulationView({
           scenario.tierId,
           response.competencies || [],
         );
+        trackEvent("simulation_completed", {
+          scenarioId: scenario.id,
+          tierId: scenario.tierId,
+          competencies: response.competencies || [],
+          competencyCount: (response.competencies || []).length,
+          turns: turnCount + 1,
+        });
         setPhase("complete");
         onComplete(response.competencies || []);
       }

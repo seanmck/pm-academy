@@ -2,18 +2,30 @@ import React, { useState } from "react";
 import { useAuth } from "../auth/AuthContext";
 import { CATALOG } from "@pm-academy/shared";
 import { T, getModuleColor } from "../theme";
+import { trackEvent } from "../analytics/posthog";
 
 export default function SplashPage() {
   const { loginWithMicrosoft, loginWithGitHub, enterAsGuest } = useAuth();
   const [loading, setLoading] = useState(false);
 
   const handleMicrosoft = async () => {
+    trackEvent("sign_in_clicked", { provider: "microsoft", location: "splash" });
     setLoading(true);
     try {
       await loginWithMicrosoft();
     } catch {
       setLoading(false);
     }
+  };
+
+  const handleGitHub = () => {
+    trackEvent("sign_in_clicked", { provider: "github", location: "splash" });
+    loginWithGitHub();
+  };
+
+  const handleGuest = () => {
+    trackEvent("splash_entered", { method: "guest" });
+    enterAsGuest();
   };
 
   return (
@@ -114,7 +126,7 @@ export default function SplashPage() {
           </button>
 
           <button
-            onClick={loginWithGitHub}
+            onClick={handleGitHub}
             disabled={loading}
             style={{
               display: "inline-flex",
@@ -148,7 +160,7 @@ export default function SplashPage() {
           </button>
 
           <div
-            onClick={enterAsGuest}
+            onClick={handleGuest}
             style={{
               fontFamily: "'Lora', serif",
               fontStyle: "italic",
