@@ -18,7 +18,15 @@ import {
 } from "./services/guestStorage";
 import { identifyUser, trackEvent, trackPageView } from "./analytics/posthog";
 import type { PersonalizedContent, CaseStudyProgress, CaseStudyTierId } from "@pm-academy/shared";
-import { CATALOG, findCourse, findScenario, quizKey } from "@pm-academy/shared";
+import {
+  CATALOG,
+  findCourse,
+  findLesson,
+  findModule,
+  findScenario,
+  parseLessonId,
+  quizKey,
+} from "@pm-academy/shared";
 import { T } from "./theme";
 import Onboarding from "./components/Onboarding";
 import CatalogView from "./components/CatalogView";
@@ -210,9 +218,6 @@ function AppContent() {
     () => pathToView(window.location.hash) ?? "catalog",
   );
   const [profile, setProfile] = useState<{ domain: string | null } | null>(null);
-  const [personalizedCourses, setPersonalizedCourses] = useState<Set<string>>(
-    new Set()
-  );
   const [progress, setProgress] = useState<
     Record<string, { completed: boolean; quizScore?: number; quizTotal?: number }>
   >({});
@@ -339,53 +344,73 @@ function AppContent() {
     init();
   }, [isAuthenticated, user]);
 
-  const personalizeCourseLessons = useCallback(
-    (courseId: string) => {
-      if (personalizedCourses.has(courseId)) return;
-      const course = findCourse(courseId);
+  const inFlightLessonsRef = useRef<Set<string>>(new Set());
+
+  const ensurePersonalizedForLesson = useCallback(
+    (lessonId: string) => {
+      if (!profile?.domain) return;
+      if (inFlightLessonsRef.current.has(lessonId)) return;
+      if (personalizedContentRef.current.some((c) => c.lessonId === lessonId)) return;
+
+      const lesson = findLesson(lessonId);
+      if (!lesson) return;
+      const parsed = parseLessonId(lessonId);
+      if (!parsed) return;
+      const course = findCourse(parsed.courseId);
       if (!course || !course.supportsTailoring) return;
-      // Skip lessons we already have cached content for (loaded from
-      // /api/personalized at app init) so we don't burn rate-limit budget
-      // on every page refresh.
-      const cachedLessonIds = new Set(
-        personalizedContentRef.current.map((c) => c.lessonId)
-      );
-      setPersonalizedCourses((prev) => new Set(prev).add(courseId));
-      course.modules.forEach((mod) => {
-        mod.lessons.forEach((lesson) => {
-          if (cachedLessonIds.has(lesson.id)) return;
-          setPersonalizationStatus((prev) => ({ ...prev, [lesson.id]: "pending" }));
-          personalizeLesson(lesson.id)
-            .then((res) => {
-              setPersonalizedContent((prev) => [
-                ...prev.filter((c) => c.lessonId !== lesson.id),
-                { lessonId: lesson.id, content: res.content, exercise: res.exercise },
-              ]);
-              setPersonalizationStatus((prev) => {
-                const next = { ...prev };
-                delete next[lesson.id];
-                return next;
-              });
-            })
-            .catch((err) => {
-              console.error("Personalization failed for", lesson.id, err);
-              setPersonalizationStatus((prev) => ({ ...prev, [lesson.id]: "failed" }));
-            });
+
+      inFlightLessonsRef.current.add(lessonId);
+      setPersonalizationStatus((prev) => ({ ...prev, [lessonId]: "pending" }));
+
+      personalizeLesson(lessonId)
+        .then((res) => {
+          setPersonalizedContent((prev) => [
+            ...prev.filter((c) => c.lessonId !== lessonId),
+            { lessonId, content: res.content, exercise: res.exercise },
+          ]);
+          setPersonalizationStatus((prev) => {
+            const next = { ...prev };
+            delete next[lessonId];
+            return next;
+          });
+        })
+        .catch((err) => {
+          console.error("Personalization failed for", lessonId, err);
+          setPersonalizationStatus((prev) => ({ ...prev, [lessonId]: "failed" }));
+        })
+        .finally(() => {
+          inFlightLessonsRef.current.delete(lessonId);
         });
-      });
     },
-    [personalizedCourses]
+    [profile?.domain]
   );
+
+  // Lazily personalize the lesson the user is viewing, and prefetch the
+  // next lesson in the same module so it's already tailored when they
+  // advance. Triggered by view changes, including the initial view
+  // restored from the URL hash.
+  useEffect(() => {
+    if (!profile?.domain) return;
+    if (typeof view !== "object" || !("lesson" in view)) return;
+    ensurePersonalizedForLesson(view.lesson);
+    const parsed = parseLessonId(view.lesson);
+    if (!parsed) return;
+    const mod = findModule(parsed.courseId, parsed.moduleId);
+    if (!mod) return;
+    const idx = mod.lessons.findIndex((l) => l.id === view.lesson);
+    const next = mod.lessons[idx + 1];
+    if (next) ensurePersonalizedForLesson(next.id);
+  }, [view, profile?.domain, ensurePersonalizedForLesson]);
 
   const handleOnboardingComplete = useCallback((domain: string) => {
     const previousDomain = profile?.domain;
     if (previousDomain && previousDomain !== domain) {
       // Backend deletes personalized_content rows on domain change
-      // (see profile.ts). Mirror that locally so the next course visit
+      // (see profile.ts). Mirror that locally so the next lesson visit
       // re-fetches fresh content for the new domain.
       setPersonalizedContent([]);
-      setPersonalizedCourses(new Set());
       setPersonalizationStatus({});
+      inFlightLessonsRef.current = new Set();
     }
     setProfile({ domain: domain || null });
     identifyUser("profile", { domain, provider: user?.provider });
@@ -476,20 +501,12 @@ function AppContent() {
       if (typeof newView === "object" && "simulation" in newView) {
         if (requireAuth("Case study simulations")) return;
       }
-      // Trigger lazy personalization when entering a course for the first time
-      if (
-        profile?.domain &&
-        typeof newView === "object" &&
-        "course" in newView
-      ) {
-        personalizeCourseLessons(newView.course);
-      }
+      // Personalization is triggered lazily by a useEffect that watches
+      // the active view (current lesson + next-lesson prefetch).
       setView(newView);
     },
-    [requireAuth, profile, personalizeCourseLessons],
+    [requireAuth],
   );
-
-  const personalizingCount = personalizedContent.length;
 
   if (loading) {
     return (
@@ -605,8 +622,6 @@ function AppContent() {
           course={course}
           profile={profile}
           progress={progress}
-          personalizedContent={personalizedContent}
-          personalizingCount={personalizingCount}
           caseStudyProgress={caseStudyProgress}
           onNavigate={handleNavigate}
           onChangeDomain={isAuthenticated ? handleChangeDomain : undefined}
