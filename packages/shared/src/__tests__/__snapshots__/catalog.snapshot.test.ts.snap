@@ -3960,7 +3960,7 @@ There is no single right answer. There are answers that hold up when you read th
               "Structured Disagreement",
               "Decision Journaling",
             ],
-            "estimatedMinutes": 35,
+            "estimatedMinutes": 50,
             "id": "competitor-response",
             "keyTensions": "Competitive urgency vs. calibrated scoping. Room consensus vs. independent judgment. Public commitment vs. sunk-cost clarity.",
             "mode": "drill",
@@ -4157,6 +4157,116 @@ The room goes quiet. You have about five minutes.",
 Dana asks for a decision by end of day: ship on the committed date with what you have, scale back to meet the quality and safety bar you promised, or kill the project. Your Scene 3 kill criteria are pinned to the top of the decision doc.",
                 "stakeholderContext": "Marcus is exhausted and his honest take — if asked directly — is that the 60%-quality alternative works for demos but will miss on long-tail cases. Priya will not sign off without the two-week mitigation; this is non-negotiable for her. Jordan has mentally moved on and will publicly accept any decision. Dana is reading the room — if you recommend kill or descope with strong reasoning grounded in the Scene 3 criteria, she will back you. The CEO has mentioned this launch in two internal all-hands since the commit; backing out will not be costless.",
                 "title": "Week 4 — the reality check",
+              },
+              {
+                "biasesTargeted": [
+                  "denominator neglect",
+                  "cherry-picking",
+                  "narrative fallacy",
+                  "survivorship bias",
+                ],
+                "gates": [
+                  {
+                    "id": "s5-confidence-revisit",
+                    "kind": "confidence",
+                    "max": 99,
+                    "min": 50,
+                    "prompt": "Revisit your Scene 3 confidence number. You said you were X% confident this would ship on time AND deliver value. Given six weeks of real data, what's your updated confidence that this feature delivers the value you originally promised? (50 = coin flip. 99 = near-certain.)",
+                    "referencesGateId": "s3-confidence",
+                  },
+                  {
+                    "id": "s5-assessment",
+                    "kind": "structured-disagreement",
+                    "options": [
+                      {
+                        "id": "early-promising",
+                        "label": "Early adoption is promising and growing; we need another quarter of cohort depth before drawing conclusions",
+                        "requiresJustification": true,
+                      },
+                      {
+                        "id": "not-meeting-criteria",
+                        "label": "The launch is not yet meeting the original success criteria — recommend pausing expansion until engagement fundamentals improve",
+                        "requiresJustification": true,
+                      },
+                      {
+                        "id": "below-bar",
+                        "label": "The feature is below bar against our stated kill criteria — recommend beginning a controlled wind-down or scope reduction",
+                        "requiresJustification": true,
+                      },
+                    ],
+                    "prompt": "You own the feature's QBR slide. Jordan is quoting 84K DAU to prospects. The retention curve tells a different story. Your Scene 3 kill criteria are in the decision doc. Which framing do you put in front of the exec team Thursday — knowing Sales is already using the headline number externally?",
+                    "referencesGateId": "s3-kill-criteria",
+                  },
+                ],
+                "id": "scene-5-launch-metrics",
+                "narration": "Six weeks since launch. Whatever you decided in Week 4 — ship, descope, or kill — was overridden or approved by the exec team. The feature is live. You're now looking at real usage data for the first time at scale.
+
+The numbers:
+
+- **DAU of the new feature:** 84K (top-line looks healthy — Lin's marketing report leads with it)
+- **Day-1 → Day-7 retention:** 31% (your pre-launch model assumed 45%+)
+- **Day-1 → Day-30 retention:** 9%
+- **Usage concentration:** 62% of all sessions come from 2 enterprise accounts running internal pilots
+- **The metric Dana named in the original commit (weekly task-routing completions across 3+ apps):** flat — no statistically significant lift vs. control
+- **NPS for users who tried the feature:** +12 (down from +38 for the core product)
+- **Support tickets mentioning the feature:** 340 in 6 weeks (vs. ~50/6wk baseline for a typical launch)
+
+Jordan's latest sales deck quotes '84K daily active users' on slide 3. Lin's quarterly wrap email to the exec team opens with it. Maya DMs you a chart showing the retention cliff and asks: 'Are we going to talk about this Thursday?'
+
+The quarterly business review is Thursday. Your VP will present the product portfolio. You own this feature's slide.",
+                "stakeholderContext": "Jordan has already quoted the 84K number to four prospects in active deals. He will push back hard on any framing that undermines those conversations. Lin genuinely believes the launch is a success — she's looking at DAU and press coverage, not retention curves. Dana wants an honest read but is aware the CEO mentioned this feature in two all-hands; she needs a narrative that doesn't make the org look foolish. Maya has the retention data and will back you if you surface it, but she won't volunteer it in the QBR unprompted. Marcus's engineering team is quietly frustrated — they shipped at 60-75% quality and feel the metrics reflect that, not a fundamental product problem.",
+                "title": "Week 10 — the launch metrics",
+              },
+              {
+                "biasesTargeted": [
+                  "sunk cost",
+                  "IKEA effect",
+                  "status quo bias",
+                  "commitment escalation",
+                  "outcome bias",
+                ],
+                "gates": [
+                  {
+                    "id": "s6-decision",
+                    "kind": "decision-memo",
+                    "options": [
+                      {
+                        "id": "double-down",
+                        "label": "Double down — fund v2 for one quarter to reach the original quality bar across all segments",
+                      },
+                      {
+                        "id": "narrow-focus",
+                        "label": "Narrow focus — sunset the broad feature but invest in the logistics segment where retention is strong",
+                      },
+                      {
+                        "id": "maintain",
+                        "label": "Maintain — keep it live for existing contracts but stop new investment; shift engineering to the core retention project",
+                      },
+                      {
+                        "id": "sunset",
+                        "label": "Sunset — deprecate the feature, communicate to affected customers, and reallocate the team entirely",
+                      },
+                    ],
+                    "prompt": "Write your portfolio review recommendation. Your memo must: (a) state which kill criteria from Scene 3 have been met or breached, (b) address the engineering opportunity cost (v2 vs. proven retention project), and (c) account for the contractual and segment evidence. Pick one path and defend it.",
+                    "referencesGateId": "s3-kill-criteria",
+                  },
+                ],
+                "id": "scene-6-portfolio-review",
+                "narration": "Six more weeks have passed. The retention curve never recovered. Day-30 retention settled at 11% — better than Week 10's 9%, but nowhere near the 45% your original model assumed.
+
+Three things have changed since the QBR:
+
+1. **Engineering proposal.** Marcus's team has written a 'v2' spec that they believe fixes the retention problem. It requires one full quarter of the same 6-person squad. The alternative: that squad picks up a proven retention project for the core product (projected +3pp on overall D30 retention, high confidence based on an A/B test that's already running).
+
+2. **Sales exposure.** Jordan closed 2 of the 4 deals where he pitched the feature. Both contracts reference 'continued AI routing capability' in the SOW language. His VP has told him the feature is 'strategic.' Sunsetting would require a customer communication and potentially a contract amendment.
+
+3. **One bright spot.** A single enterprise segment (logistics companies with 50+ app integrations) shows 52% D30 retention — dramatically above average. This segment represents ~4% of your user base but could be a genuine wedge if you invested in it specifically.
+
+The CEO references your original commitment in Monday's all-hands: *'We moved fast on SmartAssign and I'm proud of the team.'* Dana asks you for a written recommendation before the portfolio review Friday.
+
+Your Scene 3 kill criteria are pinned at the top of the decision doc. Your Scene 5 assessment is attached below them.",
+                "stakeholderContext": "Marcus is genuinely torn — he thinks v2 could work but knows the core retention project is higher-EV and is frustrated his team has been on this for four months. Jordan will fight a sunset because of the SOW language, but will accept 'maintain' if given talking points. Dana will back whatever recommendation has the strongest written reasoning grounded in prior criteria — she is tired of this consuming exec attention. The CEO has moved on mentally and will accept any recommendation that doesn't create a press cycle. Priya notes that the privacy mitigation shipped cleanly and is not a factor. The logistics-segment data is real but unvalidated — nobody has talked to those users yet.",
+                "title": "Week 16 — the portfolio review",
               },
             ],
             "stakeholders": [
