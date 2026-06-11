@@ -65,6 +65,15 @@ export async function initDb(): Promise<void> {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       PRIMARY KEY (user_id, scenario_id)
     );
+
+    CREATE TABLE IF NOT EXISTS case_study_personalized_narration (
+      user_id UUID REFERENCES users(id),
+      scenario_id VARCHAR(100) NOT NULL,
+      domain_hash VARCHAR(64) NOT NULL,
+      narrations JSONB NOT NULL,
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      PRIMARY KEY (user_id, scenario_id)
+    );
   `);
 
   // Widen existing case_study columns to accommodate longer scenario/tier ids

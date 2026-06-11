@@ -134,6 +134,53 @@ At the very end, on a new line, write the literal marker "---COMPETENCIES---" fo
 Only use competency names from this list: ${scenario.competencies.join(", ")}. Include at least one and at most four.`;
 }
 
+export function getDrillNarrationPersonalizationPrompt(
+  domain: string,
+  briefing: string,
+  scenes: { sceneId: string; narration: string }[],
+): string {
+  const sceneBlocks = scenes
+    .map(
+      (s) =>
+        `<scene id="${s.sceneId}">\n${s.narration}\n</scene>`,
+    )
+    .join("\n\n");
+
+  return `You are a content adaptation engine for a PM training drill. Your task is to rewrite the briefing and scene narrations so they feel native to the learner's work context.
+
+The learner describes their context as:
+<domain>
+${domain}
+</domain>
+
+Here is the briefing shown before the drill begins:
+<briefing>
+${briefing}
+</briefing>
+
+Below are the scene narrations to rewrite. Each is wrapped in <scene> tags with an id attribute.
+
+${sceneBlocks}
+
+Rules:
+1. Adapt company names, product names, communication tools (e.g. Slack → Teams), job titles (e.g. CEO → CVP), org structure, and industry framing to match the learner's domain.
+2. DO NOT change any numbers, percentages, dates, or time references (e.g. "84K", "31%", "8 weeks", "6-person squad"). These are referenced by decision gates the learner must complete.
+3. DO NOT change stakeholder first names (Dana, Jordan, Marcus, Priya, Lin, Maya). You may adapt their titles/roles to fit the domain.
+4. Keep the same narrative structure, pacing, and emotional tone.
+5. Keep the same level of detail — do not add or remove information.
+6. The competitor and their product name (SmartAssign) can be adapted to a realistic competitor in the learner's domain.
+
+Respond with valid JSON only. Use this exact structure:
+{
+  "briefing": "<rewritten briefing>",
+  "scenes": [
+    { "sceneId": "<id>", "narration": "<rewritten narration>" }
+  ]
+}
+
+Include all ${scenes.length} scenes. Do not include any text outside the JSON object.`;
+}
+
 export function getCoachPrompt(
   domain?: string,
   topic?: string,

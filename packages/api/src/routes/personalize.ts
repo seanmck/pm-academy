@@ -67,6 +67,17 @@ router.post(
         return;
       }
 
+      // Check if already cached
+      const cached = await pool.query(
+        `SELECT content, exercise FROM personalized_content
+         WHERE user_id = $1 AND lesson_id = $2`,
+        [req.userId, lessonId],
+      );
+      if (cached.rows.length > 0) {
+        res.json({ content: cached.rows[0].content, exercise: cached.rows[0].exercise });
+        return;
+      }
+
       // Call Anthropic with a tool that forces structured output
       const message = await anthropic.messages.create({
         model: "claude-sonnet-4-20250514",

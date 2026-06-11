@@ -2,8 +2,8 @@ import { Router } from "express";
 import type { Request, Response } from "express";
 import Anthropic from "@anthropic-ai/sdk";
 import { pool } from "../db.js";
-import { getSimulationPrompt, getDrillDebriefPrompt } from "../prompts.js";
-import { coachLimiter } from "../middleware/rateLimit.js";
+import { getSimulationPrompt, getDrillDebriefPrompt, getDrillNarrationPersonalizationPrompt } from "../prompts.js";
+import { coachLimiter, personalizeLimiter } from "../middleware/rateLimit.js";
 import { findScenario } from "@pm-academy/shared";
 import type { CaseStudyArtifact } from "@pm-academy/shared";
 
@@ -298,6 +298,22 @@ router.post(
         return;
       }
 
+      // Load personalized narrations if available, so the debrief references
+      // the same text the learner actually read.
+      let personalizedNarrations: Record<string, string> = {};
+      try {
+        const pnResult = await pool.query(
+          `SELECT narrations FROM case_study_personalized_narration
+           WHERE user_id = $1 AND scenario_id = $2`,
+          [req.userId, scenarioId],
+        );
+        if (pnResult.rows.length > 0) {
+          personalizedNarrations = pnResult.rows[0].narrations;
+        }
+      } catch {
+        // Non-fatal — fall back to static narration
+      }
+
       const systemPrompt = getDrillDebriefPrompt(
         {
           title: scenario.title,
@@ -306,7 +322,7 @@ router.post(
           scenes: scenario.scenes.map((s) => ({
             id: s.id,
             title: s.title,
-            narration: s.narration,
+            narration: personalizedNarrations[s.id] ?? s.narration,
             biasesTargeted: s.biasesTargeted,
             gates: s.gates.map((g) => ({
               id: g.id,
@@ -400,6 +416,199 @@ router.post(
     } catch (err) {
       console.error("Error generating drill debrief:", err);
       res.status(500).json({ error: "Failed to generate debrief" });
+    }
+  },
+);
+
+// --- Drill narration personalization ---
+
+import { createHash } from "node:crypto";
+
+function domainHash(domain: string): string {
+  return createHash("sha256").update(domain).digest("hex");
+}
+
+// GET cached personalized narrations for a scenario
+router.get(
+  "/case-studies/personalized-narration/:scenarioId",
+  async (req: Request, res: Response) => {
+    try {
+      const { scenarioId } = req.params;
+
+      // Get user's current domain to validate cache
+      const profileResult = await pool.query(
+        "SELECT domain FROM profiles WHERE user_id = $1",
+        [req.userId],
+      );
+      const domain =
+        profileResult.rows.length > 0 ? profileResult.rows[0].domain : "";
+
+      if (!domain) {
+        res.status(404).json({ error: "No domain set" });
+        return;
+      }
+
+      const result = await pool.query(
+        `SELECT narrations FROM case_study_personalized_narration
+         WHERE user_id = $1 AND scenario_id = $2 AND domain_hash = $3`,
+        [req.userId, scenarioId, domainHash(domain)],
+      );
+
+      if (result.rows.length === 0) {
+        res.status(404).json({ error: "No personalized narration cached" });
+        return;
+      }
+
+      res.json({ narrations: result.rows[0].narrations });
+    } catch (err) {
+      console.error("Error fetching personalized narration:", err);
+      res
+        .status(500)
+        .json({ error: "Failed to fetch personalized narration" });
+    }
+  },
+);
+
+// POST trigger narration personalization for a scenario
+router.post(
+  "/case-studies/personalize-narration",
+  personalizeLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      const { scenarioId } = req.body as { scenarioId: string };
+
+      if (!scenarioId) {
+        res.status(400).json({ error: "scenarioId is required" });
+        return;
+      }
+
+      const scenario = findScenario(scenarioId);
+      if (!scenario) {
+        res.status(404).json({ error: "Scenario not found" });
+        return;
+      }
+      if (!scenario.scenes || scenario.scenes.length === 0) {
+        res.status(400).json({ error: "Scenario has no scenes to personalize" });
+        return;
+      }
+
+      // Get user's domain
+      const profileResult = await pool.query(
+        "SELECT domain FROM profiles WHERE user_id = $1",
+        [req.userId],
+      );
+      const domain =
+        profileResult.rows.length > 0 ? profileResult.rows[0].domain : "";
+
+      if (!domain) {
+        res
+          .status(400)
+          .json({ error: "Please set your domain in your profile first" });
+        return;
+      }
+
+      const dHash = domainHash(domain);
+
+      // Check cache
+      const cached = await pool.query(
+        `SELECT narrations FROM case_study_personalized_narration
+         WHERE user_id = $1 AND scenario_id = $2 AND domain_hash = $3`,
+        [req.userId, scenarioId, dHash],
+      );
+
+      if (cached.rows.length > 0) {
+        res.json({ narrations: cached.rows[0].narrations });
+        return;
+      }
+
+      // Build scene inputs
+      const sceneInputs = scenario.scenes.map((s) => ({
+        sceneId: s.id,
+        narration: s.narration,
+      }));
+
+      const systemPrompt = getDrillNarrationPersonalizationPrompt(
+        domain,
+        scenario.briefing,
+        sceneInputs,
+      );
+
+      const response = await anthropic.messages.create({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 8000,
+        system: systemPrompt,
+        messages: [
+          {
+            role: "user",
+            content: "Rewrite the briefing and all scene narrations for my domain now.",
+          },
+        ],
+      });
+
+      const textBlock = response.content.find((b) => b.type === "text");
+      if (!textBlock || textBlock.type !== "text") {
+        res.status(500).json({ error: "No text response from AI" });
+        return;
+      }
+
+      // Parse and validate
+      const rawText = textBlock.text
+        .replace(/^```(?:json)?\s*\n?/i, "")
+        .replace(/\n?```\s*$/i, "");
+      const parsed = JSON.parse(rawText) as {
+        briefing?: string;
+        scenes: { sceneId: string; narration: string }[];
+      };
+
+      if (
+        !parsed.scenes ||
+        !Array.isArray(parsed.scenes) ||
+        parsed.scenes.length !== scenario.scenes.length
+      ) {
+        console.error(
+          `Narration personalization returned ${parsed.scenes?.length ?? 0} scenes, expected ${scenario.scenes.length}`,
+        );
+        res.status(500).json({ error: "Invalid personalization response" });
+        return;
+      }
+
+      // Validate scene IDs match
+      const expectedIds = new Set(scenario.scenes.map((s) => s.id));
+      for (const scene of parsed.scenes) {
+        if (!expectedIds.has(scene.sceneId)) {
+          console.error(
+            `Unexpected scene ID in personalized narration: ${scene.sceneId}`,
+          );
+          res.status(500).json({ error: "Invalid personalization response" });
+          return;
+        }
+      }
+
+      // Build narration map keyed by scene ID, plus briefing under a reserved key
+      const narrationMap: Record<string, string> = {};
+      if (parsed.briefing) {
+        narrationMap["__briefing__"] = parsed.briefing;
+      }
+      for (const scene of parsed.scenes) {
+        narrationMap[scene.sceneId] = scene.narration;
+      }
+
+      // Cache
+      await pool.query(
+        `INSERT INTO case_study_personalized_narration
+           (user_id, scenario_id, domain_hash, narrations, created_at)
+         VALUES ($1, $2, $3, $4::jsonb, NOW())
+         ON CONFLICT (user_id, scenario_id)
+         DO UPDATE SET domain_hash = EXCLUDED.domain_hash,
+                       narrations = EXCLUDED.narrations,
+                       created_at = NOW()`,
+        [req.userId, scenarioId, dHash, JSON.stringify(narrationMap)],
+      );
+
+      res.json({ narrations: narrationMap });
+    } catch (err) {
+      console.error("Error personalizing narration:", err);
+      res.status(500).json({ error: "Failed to personalize narration" });
     }
   },
 );

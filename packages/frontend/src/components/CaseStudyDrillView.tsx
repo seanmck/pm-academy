@@ -14,6 +14,8 @@ import {
   loadDrillState,
   saveDrillState,
   requestDrillDebrief,
+  getPersonalizedNarration,
+  personalizeNarration,
 } from "../services/api";
 import { T } from "../theme";
 import { GateView, isGateComplete } from "./drill/DrillGates";
@@ -59,6 +61,9 @@ export default function CaseStudyDrillView({
   const [debriefLoading, setDebriefLoading] = useState(false);
   const [debriefError, setDebriefError] = useState<string | null>(null);
   const [stateHydrated, setStateHydrated] = useState(false);
+  const [personalizedNarrations, setPersonalizedNarrations] = useState<
+    Record<string, string>
+  >({});
 
   // Hydrate drill state from the server on mount. If the learner previously
   // finished, skip straight to the complete phase with the saved debrief.
@@ -89,6 +94,33 @@ export default function CaseStudyDrillView({
       cancelled = true;
     };
   }, [scenario.id, scenes]);
+
+  // Fetch or trigger personalized narrations (non-blocking).
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        // Try cached first
+        const cached = await getPersonalizedNarration(scenario.id);
+        if (cancelled) return;
+        if (cached) {
+          setPersonalizedNarrations(cached);
+          return;
+        }
+        // Trigger personalization in background
+        const result = await personalizeNarration(scenario.id);
+        if (cancelled) return;
+        if (result.narrations) {
+          setPersonalizedNarrations(result.narrations);
+        }
+      } catch {
+        // Non-fatal — static narration is fine
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [scenario.id]);
 
   // Debounced autosave of drill state to the server.
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -252,7 +284,7 @@ export default function CaseStudyDrillView({
               whiteSpace: "pre-line",
             }}
           >
-            {scenario.briefing}
+            {personalizedNarrations["__briefing__"] ?? scenario.briefing}
           </div>
 
           <div
@@ -454,7 +486,7 @@ export default function CaseStudyDrillView({
                 whiteSpace: "pre-line",
               }}
             >
-              {currentScene.narration}
+              {personalizedNarrations[currentScene.id] ?? currentScene.narration}
             </div>
 
             {/* Gates */}

@@ -158,3 +158,26 @@ export function requestDrillDebrief(
     body: JSON.stringify({ scenarioId, artifacts }),
   });
 }
+
+export async function getPersonalizedNarration(
+  scenarioId: string,
+): Promise<Record<string, string> | null> {
+  const token = getToken();
+  const res = await fetch(
+    `/api/case-studies/personalized-narration/${encodeURIComponent(scenarioId)}`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  if (res.status === 404) return null;
+  if (!res.ok) return null;
+  const data = await res.json();
+  return data.narrations;
+}
+
+export function personalizeNarration(
+  scenarioId: string,
+): Promise<{ narrations: Record<string, string> }> {
+  return apiFetch("/case-studies/personalize-narration", {
+    method: "POST",
+    body: JSON.stringify({ scenarioId }),
+  });
+}

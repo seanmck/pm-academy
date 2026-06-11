@@ -50,6 +50,10 @@ router.put("/profile", async (req: Request, res: Response) => {
         "DELETE FROM personalized_content WHERE user_id = $1",
         [req.userId],
       );
+      await pool.query(
+        "DELETE FROM case_study_personalized_narration WHERE user_id = $1",
+        [req.userId],
+      );
     }
 
     res.json({ domain });
