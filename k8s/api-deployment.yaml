@@ -16,6 +16,7 @@ spec:
         azure.workload.identity/use: "true"
     spec:
       nodeSelector:
+        karpenter.sh/nodepool: apps
         workload: apps
       tolerations:
         - key: workload

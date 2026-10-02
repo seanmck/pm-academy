@@ -7,6 +7,7 @@ spec:
   instances: 2
   affinity:
     nodeSelector:
+      karpenter.sh/nodepool: apps
       workload: apps
     tolerations:
       - key: workload

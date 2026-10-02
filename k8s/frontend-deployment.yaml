@@ -15,6 +15,7 @@ spec:
         app: pm-academy-frontend
     spec:
       nodeSelector:
+        karpenter.sh/nodepool: apps
         workload: apps
       tolerations:
         - key: workload
