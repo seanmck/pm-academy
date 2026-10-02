@@ -6,6 +6,7 @@ metadata:
 spec:
   instances: 2
   affinity:
+    podAntiAffinityType: required
     nodeSelector:
       karpenter.sh/nodepool: apps
       workload: apps
