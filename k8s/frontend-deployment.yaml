@@ -14,6 +14,13 @@ spec:
       labels:
         app: pm-academy-frontend
     spec:
+      nodeSelector:
+        workload: apps
+      tolerations:
+        - key: workload
+          operator: Equal
+          value: apps
+          effect: NoSchedule
       containers:
         - name: frontend
           image: seanmckplayground.azurecr.io/pm-academy-frontend:fd932cdfb66196845e337a1c07f21814d0d79a71

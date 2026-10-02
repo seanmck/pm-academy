@@ -4,7 +4,15 @@ metadata:
   name: pm-academy-db
   namespace: pm-academy
 spec:
-  instances: 1
+  instances: 2
+  affinity:
+    nodeSelector:
+      workload: apps
+    tolerations:
+      - key: workload
+        operator: Equal
+        value: apps
+        effect: NoSchedule
   bootstrap:
     initdb:
       database: pm_academy
