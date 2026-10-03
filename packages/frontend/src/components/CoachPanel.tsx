@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
 import { sendCoachMessage } from "../services/api";
 import type { CoachMessage } from "@pm-academy/shared";
 import { T } from "../theme";
@@ -8,6 +9,123 @@ interface CoachPanelProps {
   onClose: () => void;
   context?: { topic?: string; exercise?: string; domain?: string };
   profile: { domain: string | null } | null;
+}
+
+function AssistantMessage({ content }: { content: string }) {
+  return (
+    <ReactMarkdown
+      components={{
+        p: ({ children }) => (
+          <p style={{ margin: "0 0 12px" }}>{children}</p>
+        ),
+        h1: ({ children }) => (
+          <h1
+            style={{
+              color: T.ink,
+              fontFamily: T.fontDisplay,
+              fontSize: 24,
+              lineHeight: 1.2,
+              margin: "20px 0 10px",
+            }}
+          >
+            {children}
+          </h1>
+        ),
+        h2: ({ children }) => (
+          <h2
+            style={{
+              color: T.ink,
+              fontFamily: T.fontDisplay,
+              fontSize: 20,
+              lineHeight: 1.25,
+              margin: "18px 0 8px",
+            }}
+          >
+            {children}
+          </h2>
+        ),
+        h3: ({ children }) => (
+          <h3
+            style={{
+              color: T.ink,
+              fontFamily: T.fontSerif,
+              fontSize: 16,
+              lineHeight: 1.3,
+              margin: "16px 0 8px",
+            }}
+          >
+            {children}
+          </h3>
+        ),
+        ul: ({ children }) => (
+          <ul style={{ margin: "0 0 12px", paddingLeft: 24 }}>{children}</ul>
+        ),
+        ol: ({ children }) => (
+          <ol style={{ margin: "0 0 12px", paddingLeft: 24 }}>{children}</ol>
+        ),
+        li: ({ children }) => (
+          <li style={{ marginBottom: 6, paddingLeft: 2 }}>{children}</li>
+        ),
+        strong: ({ children }) => (
+          <strong style={{ color: T.ink, fontWeight: 600 }}>{children}</strong>
+        ),
+        blockquote: ({ children }) => (
+          <blockquote
+            style={{
+              borderLeft: `3px solid ${T.accentSoft}`,
+              color: T.inkSoft,
+              margin: "4px 0 12px",
+              paddingLeft: 14,
+            }}
+          >
+            {children}
+          </blockquote>
+        ),
+        a: ({ children, href }) => (
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            style={{ color: T.accentDark }}
+          >
+            {children}
+          </a>
+        ),
+        pre: ({ children }) => (
+          <pre
+            style={{
+              background: T.paperAlt,
+              border: `0.5px solid ${T.paperRule}`,
+              borderRadius: 6,
+              fontFamily: T.fontMono,
+              fontSize: 12,
+              lineHeight: 1.5,
+              margin: "0 0 12px",
+              overflowX: "auto",
+              padding: 12,
+            }}
+          >
+            {children}
+          </pre>
+        ),
+        code: ({ children }) => (
+          <code
+            style={{
+              background: T.paperAlt,
+              borderRadius: 3,
+              fontFamily: T.fontMono,
+              fontSize: "0.88em",
+              padding: "1px 4px",
+            }}
+          >
+            {children}
+          </code>
+        ),
+      }}
+    >
+      {content}
+    </ReactMarkdown>
+  );
 }
 
 export default function CoachPanel({
@@ -20,6 +138,7 @@ export default function CoachPanel({
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [initialized, setInitialized] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const prevContextRef = useRef(context);
 
@@ -54,6 +173,7 @@ export default function CoachPanel({
     if (!isOpen) {
       setInitialized(false);
       setMessages([]);
+      setIsExpanded(false);
     }
   }, [isOpen]);
 
@@ -61,7 +181,7 @@ export default function CoachPanel({
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isExpanded]);
 
   const handleSend = async () => {
     const text = input.trim();
@@ -104,18 +224,21 @@ export default function CoachPanel({
     <div
       style={{
         position: "fixed",
-        bottom: 0,
-        right: 0,
-        width: 420,
-        height: 520,
+        top: isExpanded ? 16 : "auto",
+        bottom: isExpanded ? 16 : 0,
+        left: isExpanded ? 16 : "auto",
+        right: isExpanded ? 16 : 0,
+        width: isExpanded ? "auto" : "min(420px, 100vw)",
+        height: isExpanded ? "auto" : "min(520px, calc(100vh - 16px))",
         background: T.paper,
         border: `0.5px solid ${T.paperRule}`,
-        borderTopLeftRadius: 16,
+        borderRadius: isExpanded ? 16 : "16px 0 0 0",
         boxShadow: "-4px -4px 20px rgba(0,0,0,0.08)",
         display: "flex",
         flexDirection: "column",
         zIndex: 1000,
         fontFamily: T.fontSerif,
+        transition: "inset 180ms ease, width 180ms ease, height 180ms ease",
       }}
     >
       {/* Header */}
@@ -137,17 +260,43 @@ export default function CoachPanel({
         >
           Tutor
         </span>
-        <span
-          onClick={onClose}
-          style={{
-            color: T.inkMuted,
-            cursor: "pointer",
-            fontSize: 22,
-            lineHeight: 1,
-          }}
-        >
-          ×
-        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <button
+            type="button"
+            onClick={() => setIsExpanded((expanded) => !expanded)}
+            aria-label={isExpanded ? "Restore tutor panel" : "Expand tutor"}
+            title={isExpanded ? "Restore tutor panel" : "Expand tutor"}
+            style={{
+              background: "transparent",
+              border: `0.5px solid ${T.paperRule}`,
+              borderRadius: 6,
+              color: T.inkLight,
+              cursor: "pointer",
+              fontFamily: T.fontSans,
+              fontSize: 11,
+              padding: "5px 9px",
+            }}
+          >
+            {isExpanded ? "Restore" : "Expand"}
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close tutor"
+            title="Close tutor"
+            style={{
+              background: "transparent",
+              border: "none",
+              color: T.inkMuted,
+              cursor: "pointer",
+              fontSize: 22,
+              lineHeight: 1,
+              padding: "2px 0 2px 8px",
+            }}
+          >
+            ×
+          </button>
+        </div>
       </div>
 
       {/* Messages */}
@@ -177,11 +326,10 @@ export default function CoachPanel({
                   fontSize: 14,
                   lineHeight: 1.6,
                   fontFamily: T.fontSerif,
-                  whiteSpace: "pre-wrap",
                   marginBottom: 12,
                 }}
               >
-                {msg.content}
+                <AssistantMessage content={msg.content} />
               </div>
             </div>
           ) : (
