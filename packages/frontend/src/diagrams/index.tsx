@@ -15,9 +15,9 @@ function Diagram1_1() {
       <circle cx="210" cy="180" r="110" fill="none" stroke="#E07A5F" strokeWidth="2" opacity="0.6" />
       <circle cx="290" cy="180" r="110" fill="none" stroke="#E07A5F" strokeWidth="2" opacity="0.6" />
       <circle cx="250" cy="260" r="110" fill="none" stroke="#E07A5F" strokeWidth="2" opacity="0.6" />
-      <text x="160" y="140" fill="#E07A5F" fontSize="14" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">Business</text>
-      <text x="340" y="140" fill="#E07A5F" fontSize="14" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">Technology</text>
-      <text x="250" y="340" fill="#E07A5F" fontSize="14" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">UX</text>
+      <text x="145" y="150" fill="#E07A5F" fontSize="14" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">Business</text>
+      <text x="355" y="150" fill="#E07A5F" fontSize="14" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">Technology</text>
+      <text x="250" y="315" fill="#E07A5F" fontSize="14" fontFamily="DM Sans" fontWeight="600" textAnchor="middle">UX</text>
       <text x="250" y="210" fill="white" fontSize="20" fontFamily="Playfair Display" fontWeight="700" textAnchor="middle">PM</text>
     </svg>
   );
