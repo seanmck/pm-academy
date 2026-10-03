@@ -24,7 +24,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: frontend
-          image: seanmckplayground.azurecr.io/pm-academy-frontend:a911c778b4bc19c46bcb5d18a2c5e7786c85d048
+          image: seanmckplayground.azurecr.io/pm-academy-frontend:655e1dd3ab21d3634f3afe6a0e28fc5ec800fb97
           ports:
             - containerPort: 80
           readinessProbe:
