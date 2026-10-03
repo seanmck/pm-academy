@@ -1,16 +1,12 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import Anthropic from "@anthropic-ai/sdk";
 import { findCourse, findLesson } from "@pm-academy/shared";
+import { anthropic, anthropicModel } from "../anthropic.js";
 import { pool } from "../db.js";
 import { getPersonalizationPrompt } from "../prompts.js";
 import { personalizeLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
-
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
 
 // GET /personalized — fetch all personalized content for the user
 router.get("/personalized", async (req: Request, res: Response) => {
@@ -69,7 +65,7 @@ router.post(
 
       // Call Anthropic with a tool that forces structured output
       const message = await anthropic.messages.create({
-        model: "claude-sonnet-4-20250514",
+        model: anthropicModel,
         max_tokens: 4000,
         system: getPersonalizationPrompt(domain),
         tools: [

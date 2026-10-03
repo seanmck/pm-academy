@@ -1,16 +1,12 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import Anthropic from "@anthropic-ai/sdk";
+import { anthropic, anthropicModel } from "../anthropic.js";
 import { pool } from "../db.js";
 import { getSimulationPrompt } from "../prompts.js";
 import { coachLimiter } from "../middleware/rateLimit.js";
 import { findScenario } from "@pm-academy/shared";
 
 const router = Router();
-
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
 
 // Get all case study progress for the user
 router.get("/case-studies/progress", async (req: Request, res: Response) => {
@@ -138,7 +134,7 @@ router.post(
       );
 
       const response = await anthropic.messages.create({
-        model: "claude-sonnet-4-20250514",
+        model: anthropicModel,
         max_tokens: 1500,
         system: systemPrompt,
         messages: messages.map((m) => ({

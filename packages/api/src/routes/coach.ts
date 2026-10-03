@@ -1,15 +1,11 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
-import Anthropic from "@anthropic-ai/sdk";
+import { anthropic, anthropicModel } from "../anthropic.js";
 import { pool } from "../db.js";
 import { getCoachPrompt } from "../prompts.js";
 import { coachLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
-
-const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
 
 router.post(
   "/coach",
@@ -66,7 +62,7 @@ router.post(
       );
 
       const response = await anthropic.messages.create({
-        model: "claude-sonnet-4-20250514",
+        model: anthropicModel,
         max_tokens: 1000,
         system: systemPrompt,
         messages: messages.map((m) => ({
