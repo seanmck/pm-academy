@@ -103,6 +103,7 @@ npm run dev
 | Variable | Where | Required | Description |
 |----------|-------|----------|-------------|
 | `ANTHROPIC_API_KEY` | API | Yes | Anthropic API key for personalization and coaching |
+| `ANTHROPIC_MODEL` | API | No | Anthropic model ID (defaults to `claude-sonnet-5-5`) |
 | `DATABASE_URL` | API | Yes | PostgreSQL connection string |
 | `AUTH_DISABLED` | API | No | Set `true` to skip JWT validation (local dev only) |
 | `AZURE_TENANT_ID` | API | Prod | Entra ID tenant ID |
