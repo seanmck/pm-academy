@@ -78,24 +78,29 @@ npm run dev
 
 1. **AKS cluster** with nginx ingress controller
 2. **Azure Database for PostgreSQL**
-3. **Entra ID app registration** — copy the client ID and tenant ID
+3. **Proxima OAuth app** — register it on `msft.ghe.com` with the deployed
+   application URL as its callback URL
 
 ### Deploy
 
-1. Update `k8s/config.yaml` with your tenant ID, client ID, database URL, and Anthropic API key
+1. Update `k8s/base/config.yaml` with your tenant ID and Proxima OAuth client ID,
+   and configure the referenced Key Vault secrets.
 2. Build and push container images:
    ```bash
    docker build -f Dockerfile.frontend \
-     --build-arg VITE_AZURE_CLIENT_ID=<your-client-id> \
-     --build-arg VITE_AZURE_TENANT_ID=<your-tenant-id> \
+     --build-arg VITE_GITHUB_CLIENT_ID=<your-proxima-oauth-client-id> \
+     --build-arg VITE_GITHUB_WEB_URL=https://msft.ghe.com \
+     --build-arg VITE_GITHUB_OAUTH_SCOPES=read:user,user:email,read:org \
+     --build-arg VITE_AUTH_PROVIDERS=github \
+     --build-arg VITE_ALLOW_GUEST=false \
      -t <your-registry>/pm-academy-frontend .
 
    docker build -f Dockerfile.api -t <your-registry>/pm-academy-api .
    ```
-3. Update image references in `k8s/*-deployment.yaml`
+3. Update image references in `k8s/base/*-deployment.yaml`
 4. Apply manifests:
    ```bash
-   kubectl apply -f k8s/
+   kubectl apply -k k8s
    ```
 
 ## Environment Variables
@@ -111,6 +116,55 @@ npm run dev
 | `VITE_AUTH_DISABLED` | Frontend | No | Set `true` to skip MSAL login (local dev only) |
 | `VITE_AZURE_TENANT_ID` | Frontend | Prod | Entra ID tenant ID |
 | `VITE_AZURE_CLIENT_ID` | Frontend | Prod | Entra ID app client ID |
+| `AUTH_PROVIDERS` | API | No | Comma-separated enabled token issuers; production uses `github` |
+| `GITHUB_CLIENT_ID` | API | GitHub auth | OAuth app client ID from the configured GitHub host |
+| `GITHUB_CLIENT_SECRET` | API | GitHub auth | OAuth app client secret |
+| `GITHUB_WEB_URL` | API | No | GitHub web root; Proxima uses `https://msft.ghe.com` |
+| `GITHUB_API_URL` | API | No | GitHub API root; Proxima uses `https://msft.ghe.com/api/v3` |
+| `GITHUB_ALLOWED_ORGANIZATION` | API | Internal auth | Required active organization membership; production uses `azure-cloud-native` |
+| `VITE_GITHUB_CLIENT_ID` | Frontend | GitHub auth | OAuth app client ID |
+| `VITE_GITHUB_WEB_URL` | Frontend | No | GitHub authorization host |
+| `VITE_GITHUB_OAUTH_SCOPES` | Frontend | No | OAuth scopes; organization checks require `read:org` |
+| `VITE_AUTH_PROVIDERS` | Frontend | No | Sign-in choices to display; production uses `github` |
+| `VITE_ALLOW_GUEST` | Frontend | No | Set `false` for the internal-only production build |
+
+The production manifests target the Proxima organization
+`azure-cloud-native`. Replace the existing public-GitHub OAuth client ID and
+secret with an OAuth app registered on `msft.ghe.com`; the authorization
+callback URL is `https://pm-academy.seanmck.dev/`.
+
+### Staging in the production AKS cluster
+
+The `k8s/overlays/staging` Kustomize overlay creates an isolated staging environment in
+the `pm-academy-staging` namespace:
+
+- URL: `https://staging.pm-academy.seanmck.dev`
+- Separate CloudNativePG database and database credentials
+- Separate JWT signing secret and Proxima OAuth app
+- Separate API and frontend images
+- Shared AKS cluster, gateway, ACR, node pool, Key Vault, and workload identity
+
+Before the first deployment:
+
+1. Register a second Proxima OAuth app with callback URL
+   `https://staging.pm-academy.seanmck.dev/`.
+2. Add its client ID as the GitHub repository variable
+   `OAUTH_GITHUB_CLIENT_ID_STAGING`.
+3. Store its client secret in Key Vault as
+   `pm-academy-staging-github-client-secret`.
+4. Create a separate random JWT secret in Key Vault as
+   `pm-academy-staging-jwt-secret`.
+5. Add a federated credential to the existing workload identity for subject
+   `system:serviceaccount:pm-academy-staging:pm-academy-api`.
+6. Point `staging.pm-academy.seanmck.dev` at the existing gateway.
+7. Run the **Build Staging** workflow once, then deploy:
+
+   ```bash
+   kubectl apply -k k8s/overlays/staging
+   ```
+
+The staging API enforces the same active `azure-cloud-native` organization
+membership as production.
 
 ## API Endpoints
 

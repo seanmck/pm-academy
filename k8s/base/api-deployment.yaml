@@ -60,6 +60,26 @@ spec:
                 secretKeyRef:
                   name: pm-academy-secrets
                   key: github-client-secret
+            - name: GITHUB_WEB_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: pm-academy-config
+                  key: github-web-url
+            - name: GITHUB_API_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: pm-academy-config
+                  key: github-api-url
+            - name: GITHUB_ALLOWED_ORGANIZATION
+              valueFrom:
+                configMapKeyRef:
+                  name: pm-academy-config
+                  key: github-allowed-organization
+            - name: AUTH_PROVIDERS
+              valueFrom:
+                configMapKeyRef:
+                  name: pm-academy-config
+                  key: auth-providers
           volumeMounts:
             - name: secrets-store
               mountPath: /mnt/secrets-store

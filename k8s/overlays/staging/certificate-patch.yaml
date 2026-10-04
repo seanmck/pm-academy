@@ -1,0 +1,9 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: pm-academy-tls
+  namespace: pm-academy
+spec:
+  secretName: pm-academy-staging-tls
+  dnsNames:
+    - staging.pm-academy.seanmck.dev
