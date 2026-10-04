@@ -3,4 +3,4 @@ kind: ConfigMap
 metadata:
   name: pm-academy-config
 data:
-  github-client-id: "REPLACE_WITH_STAGING_PROXIMA_OAUTH_CLIENT_ID"
+  github-client-id: ""
