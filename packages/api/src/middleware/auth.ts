@@ -1,6 +1,10 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { pool } from "../db.js";
+import {
+  getEnabledAuthProviders,
+  isAuthProviderEnabled,
+} from "../authProviders.js";
 
 declare global {
   namespace Express {
@@ -12,6 +16,7 @@ declare global {
 
 const authDisabled = process.env.AUTH_DISABLED === "true";
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
+const enabledAuthProviders = getEnabledAuthProviders();
 
 // Dev-mode bypass: skip JWT validation and use a fixed local user
 async function devAuthMiddleware(
@@ -47,6 +52,15 @@ function appJwtMiddleware(
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET) as jwt.JwtPayload;
+    const provider = decoded.provider;
+    if (
+      typeof provider !== "string" ||
+      !isAuthProviderEnabled(provider, enabledAuthProviders)
+    ) {
+      res.status(403).json({ error: "Authentication provider is not allowed" });
+      return;
+    }
+
     req.userId = decoded.userId as string;
     next();
   } catch {

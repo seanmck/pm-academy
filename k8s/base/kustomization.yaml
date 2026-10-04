@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - postgres.yaml
+  - frontend-service.yaml
+  - api-deployment.yaml
+  - service-account.yaml
+  - frontend-deployment.yaml
+  - httproute.yaml
+  - cluster-issuer.yaml
+  - secret-provider.yaml
+  - reference-grant.yaml
+  - api-service.yaml
+  - certificate.yaml
+  - config.yaml

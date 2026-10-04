@@ -1,0 +1,10 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pm-academy-frontend
+spec:
+  template:
+    spec:
+      containers:
+        - name: frontend
+          image: seanmckplayground.azurecr.io/pm-academy-frontend-staging:replace-me

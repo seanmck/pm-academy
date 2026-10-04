@@ -3,6 +3,15 @@ import type { Request, Response } from "express";
 import jwt from "jsonwebtoken";
 import jwksRsa from "jwks-rsa";
 import { pool } from "../db.js";
+import { getEnabledAuthProviders } from "../authProviders.js";
+import {
+  exchangeGitHubCode,
+  fetchGitHubIdentity,
+  getGitHubConfig,
+  getGitHubProvider,
+  GitHubAccessError,
+  requireGitHubOrganizationAccess,
+} from "../github.js";
 
 const router = Router();
 
@@ -23,8 +32,8 @@ function getJwtSecret(): string {
 const JWT_SECRET = getJwtSecret();
 const JWT_EXPIRY = "7d";
 
-const GITHUB_CLIENT_ID = process.env.GITHUB_CLIENT_ID;
-const GITHUB_CLIENT_SECRET = process.env.GITHUB_CLIENT_SECRET;
+const GITHUB_CONFIG = getGitHubConfig();
+const ENABLED_AUTH_PROVIDERS = getEnabledAuthProviders();
 
 // --- Entra ID JWKS setup (moved from middleware/auth.ts) ---
 
@@ -85,6 +94,11 @@ async function upsertUser(
 
 router.post("/microsoft", async (req: Request, res: Response) => {
   try {
+    if (!ENABLED_AUTH_PROVIDERS.has("microsoft")) {
+      res.status(403).json({ error: "Microsoft authentication is disabled" });
+      return;
+    }
+
     const { token } = req.body as { token: string };
     if (!token) {
       res.status(400).json({ error: "token is required" });
@@ -140,67 +154,35 @@ router.post("/microsoft", async (req: Request, res: Response) => {
 
 router.post("/github", async (req: Request, res: Response) => {
   try {
+    if (!ENABLED_AUTH_PROVIDERS.has("github")) {
+      res.status(403).json({ error: "GitHub authentication is disabled" });
+      return;
+    }
+
     const { code } = req.body as { code: string };
     if (!code) {
       res.status(400).json({ error: "code is required" });
       return;
     }
 
-    if (!GITHUB_CLIENT_ID || !GITHUB_CLIENT_SECRET) {
+    if (!GITHUB_CONFIG.clientId || !GITHUB_CONFIG.clientSecret) {
       res.status(500).json({ error: "GitHub OAuth not configured" });
       return;
     }
 
-    // Exchange code for access token
-    const tokenRes = await fetch(
-      "https://github.com/login/oauth/access_token",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          client_id: GITHUB_CLIENT_ID,
-          client_secret: GITHUB_CLIENT_SECRET,
-          code,
-        }),
+    const ghToken = await exchangeGitHubCode(GITHUB_CONFIG, code);
+    const ghUser = await fetchGitHubIdentity(GITHUB_CONFIG, ghToken);
+    await requireGitHubOrganizationAccess(GITHUB_CONFIG, ghToken);
+
+    const emailsRes = await fetch(`${GITHUB_CONFIG.apiBaseUrl}/user/emails`, {
+      headers: {
+        Authorization: `Bearer ${ghToken}`,
+        Accept: "application/json",
       },
-    );
-
-    const tokenData = (await tokenRes.json()) as {
-      access_token?: string;
-      error?: string;
-      error_description?: string;
-    };
-
-    if (tokenData.error || !tokenData.access_token) {
-      res.status(401).json({
-        error: tokenData.error_description || "Failed to exchange GitHub code",
-      });
-      return;
-    }
-
-    const ghToken = tokenData.access_token;
-
-    // Fetch user info from GitHub
-    const [userRes, emailsRes] = await Promise.all([
-      fetch("https://api.github.com/user", {
-        headers: { Authorization: `Bearer ${ghToken}`, Accept: "application/json" },
-      }),
-      fetch("https://api.github.com/user/emails", {
-        headers: { Authorization: `Bearer ${ghToken}`, Accept: "application/json" },
-      }),
-    ]);
-
-    const ghUser = (await userRes.json()) as {
-      id: number;
-      login: string;
-      name: string | null;
-    };
+    });
 
     let email: string | null = null;
-    try {
+    if (emailsRes.ok) {
       const emails = (await emailsRes.json()) as Array<{
         email: string;
         primary: boolean;
@@ -208,18 +190,25 @@ router.post("/github", async (req: Request, res: Response) => {
       }>;
       const primary = emails.find((e) => e.primary && e.verified);
       email = primary?.email || emails[0]?.email || null;
-    } catch {
-      // Email scope may not be granted
     }
 
     const providerId = String(ghUser.id);
     const displayName = ghUser.name || ghUser.login;
+    const provider = getGitHubProvider(GITHUB_CONFIG);
 
-    const user = await upsertUser("github", providerId, email, displayName);
-    const appToken = signAppToken(user.id, "github");
+    const user = await upsertUser(provider, providerId, email, displayName);
+    const appToken = signAppToken(user.id, provider);
 
     res.json({ token: appToken, user });
   } catch (err) {
+    if (err instanceof GitHubAccessError) {
+      if (err.status === 502) {
+        console.error("GitHub authorization dependency error:", err);
+      }
+      res.status(err.status).json({ error: err.message });
+      return;
+    }
+
     console.error("GitHub auth error:", err);
     res.status(500).json({ error: "Failed to authenticate with GitHub" });
   }
