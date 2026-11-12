@@ -7,4 +7,4 @@ spec:
     spec:
       containers:
         - name: api
-          image: seanmckplayground.azurecr.io/pm-academy-api-staging:4eaa6cf8e7915de59ee0832c36ae69e1d007c81e
+          image: seanmckplayground.azurecr.io/pm-academy-api-staging:275c57e4e16f77393a5e1e4e85b846d807772cb8
