@@ -44,7 +44,7 @@ jobs:
       - name: Build and push frontend image
         run: |
           TAG="${{ vars.ACR_LOGIN_SERVER }}/${{ env.FRONTEND_IMAGE_NAME }}:${{ github.sha }}"
-          docker build -f Dockerfile.frontend \
+          docker build --pull -f Dockerfile.frontend \
             --build-arg VITE_GITHUB_CLIENT_ID=${{ vars.OAUTH_GITHUB_CLIENT_ID_STAGING }} \
             --build-arg VITE_GITHUB_WEB_URL=https://msft.ghe.com \
             --build-arg VITE_GITHUB_OAUTH_SCOPES=read:user,user:email,read:org \
