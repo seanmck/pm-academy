@@ -35,7 +35,7 @@ jobs:
       - name: Build and push image
         run: |
           TAG="${{ vars.ACR_LOGIN_SERVER }}/${{ env.IMAGE_NAME }}:${{ github.sha }}"
-          docker build -f Dockerfile.frontend \
+          docker build --pull -f Dockerfile.frontend \
             --build-arg VITE_AZURE_CLIENT_ID=${{ vars.AZURE_CLIENT_ID }} \
             --build-arg VITE_AZURE_TENANT_ID=${{ vars.AZURE_TENANT_ID }} \
             --build-arg VITE_POSTHOG_KEY=${{ secrets.POSTHOG_KEY }} \
